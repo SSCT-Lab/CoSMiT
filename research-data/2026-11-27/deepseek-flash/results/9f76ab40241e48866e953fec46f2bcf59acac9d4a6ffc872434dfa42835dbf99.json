@@ -1,0 +1,49 @@
+{
+  "job_id": "9f76ab40241e48866e953fec46f2bcf59acac9d4a6ffc872434dfa42835dbf99",
+  "candidate_id": "D0066",
+  "kind": "trace-llm",
+  "input_indices": [
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "bcc0a5daf3045ff0280e646d6c5eb4fd96ec849ecfab3da13f8c54a0a963569f",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780123.1224446,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All five assessed inputs (43-47) pass: recorded source and target outputs match within the oracle tolerances (float32 rtol 1e-5, float16 tolerance 0.01). Input 45 float16 sqrt(59552)=244.0 matches exactly; inputs 46/47 differ only at ~1.5e-5 relative, within rtol. Dense mode only; unadapted frontend modes are out of scope. Adapter correctly decodes ndarrays, converts to torch, and applies value_test. No target defect observed in the bounded claim.\",\"input_indices\":[43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 4227,
+      "completion_tokens": 160,
+      "total_tokens": 4387
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All five assessed inputs (43-47) pass: recorded source and target outputs match within the oracle tolerances (float32 rtol 1e-5, float16 tolerance 0.01). Input 45 float16 sqrt(59552)=244.0 matches exactly; inputs 46/47 differ only at ~1.5e-5 relative, within rtol. Dense mode only; unadapted frontend modes are out of scope. Adapter correctly decodes ndarrays, converts to torch, and applies value_test. No target defect observed in the bounded claim.",
+    "input_indices": [
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 1.445
+}

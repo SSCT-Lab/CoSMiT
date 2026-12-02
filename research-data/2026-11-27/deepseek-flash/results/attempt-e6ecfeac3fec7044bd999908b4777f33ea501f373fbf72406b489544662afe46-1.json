@@ -1,0 +1,43 @@
+{
+  "job_id": "e6ecfeac3fec7044bd999908b4777f33ea501f373fbf72406b489544662afe46",
+  "candidate_id": "E026",
+  "kind": "trace-llm",
+  "input_indices": [
+    10,
+    11
+  ],
+  "prompt_sha256": "d4e3e9dc2a9645395401a367a0656104db02db8799214d1763bdad1192c13ad9",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787142.3236544,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Both assessed inputs (10,11) are dense concat along axis 0 with complex64 tensors. Adapter converts numpy to torch/tf tensors, invokes torch.cat/tf.concat, and compares against recorded source outputs via value_test with matching dtype/shape checks. Observations show source and target outputs identical for both indices across repeats. The complex64 values (including large magnitudes) are handled by the same conversion path for both frameworks; no mode-specific logic (sparse/gradient) applies. The bounded claim is that the adapter preserves the recorded native-output behavior for these inputs, which holds. Unadapted frontend modes are out of scope.\",\"input_indices\":[10,11]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7520,
+      "completion_tokens": 168,
+      "total_tokens": 7688
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Both assessed inputs (10,11) are dense concat along axis 0 with complex64 tensors. Adapter converts numpy to torch/tf tensors, invokes torch.cat/tf.concat, and compares against recorded source outputs via value_test with matching dtype/shape checks. Observations show source and target outputs identical for both indices across repeats. The complex64 values (including large magnitudes) are handled by the same conversion path for both frameworks; no mode-specific logic (sparse/gradient) applies. The bounded claim is that the adapter preserves the recorded native-output behavior for these inputs, which holds. Unadapted frontend modes are out of scope.",
+    "input_indices": [
+      10,
+      11
+    ]
+  },
+  "seconds": 2.191
+}

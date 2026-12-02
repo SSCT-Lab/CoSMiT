@@ -1,0 +1,83 @@
+{
+  "job_id": "15349fa29d124bd9d9d969a86e02e75cbf025dfef2872a78231306a2a6fcc768",
+  "candidate_id": "H004",
+  "kind": "trace-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+  ],
+  "prompt_sha256": "ffb86dd9f7b3781f01e5cbfc8624e2c09e71233db4924cfc9d02f16a89b53973",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795783048.575396,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"violated\",\"behavior_verdict\":\"violated\",\"intent_verdict\":\"undetermined\",\"reason\":\"The adapter's value_test enforces dtype equality (test_dtypes=true). For integer inputs, torch.trace returns int64 while tf.linalg.trace returns the input dtype (uint8/int8/int16/int32). Observations show dtype mismatches at indices 2,3,4,5,12,13,14,15,19,20,21 (e.g. int64 vs uint8/int8/int16/int32), and value mismatches at 3 (975 vs 207) and 15 (-93554 vs -28018) due to overflow. These target tests fail, so the bounded adapter-test preservation claim is violated. Intent (whether tf.linalg.trace should match torch.trace dtype semantics) is not established by these recorded outputs alone.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7841,
+      "completion_tokens": 235,
+      "total_tokens": 8076
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "violated",
+    "behavior_verdict": "violated",
+    "intent_verdict": "undetermined",
+    "reason": "The adapter's value_test enforces dtype equality (test_dtypes=true). For integer inputs, torch.trace returns int64 while tf.linalg.trace returns the input dtype (uint8/int8/int16/int32). Observations show dtype mismatches at indices 2,3,4,5,12,13,14,15,19,20,21 (e.g. int64 vs uint8/int8/int16/int32), and value mismatches at 3 (975 vs 207) and 15 (-93554 vs -28018) due to overflow. These target tests fail, so the bounded adapter-test preservation claim is violated. Intent (whether tf.linalg.trace should match torch.trace dtype semantics) is not established by these recorded outputs alone.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ]
+  },
+  "seconds": 2.423
+}

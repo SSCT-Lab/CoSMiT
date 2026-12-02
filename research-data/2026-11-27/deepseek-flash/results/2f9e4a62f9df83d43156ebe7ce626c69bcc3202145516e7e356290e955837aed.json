@@ -1,0 +1,87 @@
+{
+  "job_id": "2f9e4a62f9df83d43156ebe7ce626c69bcc3202145516e7e356290e955837aed",
+  "candidate_id": "D0049",
+  "kind": "trace-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "prompt_sha256": "53c1b92c5ba3ad6960dbb449fa3409fddde43b511c3f05f5a7336094526aa271",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795782949.8773134,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 24 assessed inputs are dense negations; recorded source and target outputs match the expected negated values (including float16/bfloat16/int dtypes and sign flips). The adapter converts inputs per framework, invokes torch.neg/tf.math.negative, and compares against the recorded source_reference with the shared oracle settings. No sparse or gradient cases appear in this batch, and unadapted frontend modes are out of scope. No target defect is evidenced.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7661,
+      "completion_tokens": 174,
+      "total_tokens": 7835
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 24 assessed inputs are dense negations; recorded source and target outputs match the expected negated values (including float16/bfloat16/int dtypes and sign flips). The adapter converts inputs per framework, invokes torch.neg/tf.math.negative, and compares against the recorded source_reference with the shared oracle settings. No sparse or gradient cases appear in this batch, and unadapted frontend modes are out of scope. No target defect is evidenced.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ]
+  },
+  "seconds": 1.316
+}

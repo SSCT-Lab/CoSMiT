@@ -1,0 +1,41 @@
+{
+  "job_id": "8cb400435d2c367cfb357744ddb55f12a7ef36438dc500160bd6fc2f9e74731e",
+  "candidate_id": "D0043",
+  "kind": "trace-llm",
+  "input_indices": [
+    11
+  ],
+  "prompt_sha256": "d6bc85d98d8fa862e40055f9618bc339a6e58311b20427229438074ccde3ba17",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795779704.5192475,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Batch index 11 is a dense-mode case for cosh. The adapter decodes the float64 input, converts it to the target framework, calls torch.cosh, and compares against the recorded source reference via value_test with atol=1e-06. The recorded target output matches the source reference (both are cosh of the input, with large magnitudes saturating to inf), and the observation shows no source or target error. The controlled adapter faithfully replays the captured input and oracle for this index; no defect in the bounded preservation claim is evident. Unadapted frontend modes are out of scope.\",\"input_indices\":[11]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8555,
+      "completion_tokens": 157,
+      "total_tokens": 8712
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Batch index 11 is a dense-mode case for cosh. The adapter decodes the float64 input, converts it to the target framework, calls torch.cosh, and compares against the recorded source reference via value_test with atol=1e-06. The recorded target output matches the source reference (both are cosh of the input, with large magnitudes saturating to inf), and the observation shows no source or target error. The controlled adapter faithfully replays the captured input and oracle for this index; no defect in the bounded preservation claim is evident. Unadapted frontend modes are out of scope.",
+    "input_indices": [
+      11
+    ]
+  },
+  "seconds": 1.35
+}

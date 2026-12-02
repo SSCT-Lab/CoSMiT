@@ -1,0 +1,39 @@
+{
+  "job_id": "ae9241abec6492c5f3985989c7e871657c58416a33b0dd0183e88cb968a0a307",
+  "candidate_id": "D0021",
+  "kind": "intenttester-target-api",
+  "input_indices": [
+    47
+  ],
+  "prompt_sha256": "a18ba574423b376225f367506413640af3f323a59efbf03860b0f0e74ad78dca",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787219.819021,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"The adapter test code parses and uses APIs correctly for the assessed batch. invoke_test loads case/inputs/protocol, decodes the dense int64 input, calls tf.sign via tensorflow_call, and compares against the recorded source_reference using value_test with valid parameters. No syntax errors or incorrect API usages found.\",\"input_indices\":[47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 3368,
+      "completion_tokens": 80,
+      "total_tokens": 3448
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "The adapter test code parses and uses APIs correctly for the assessed batch. invoke_test loads case/inputs/protocol, decodes the dense int64 input, calls tf.sign via tensorflow_call, and compares against the recorded source_reference using value_test with valid parameters. No syntax errors or incorrect API usages found.",
+    "input_indices": [
+      47
+    ]
+  },
+  "seconds": 1.379
+}

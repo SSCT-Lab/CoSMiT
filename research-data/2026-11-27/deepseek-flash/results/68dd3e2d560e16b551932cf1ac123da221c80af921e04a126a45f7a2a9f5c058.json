@@ -1,0 +1,45 @@
+{
+  "job_id": "68dd3e2d560e16b551932cf1ac123da221c80af921e04a126a45f7a2a9f5c058",
+  "candidate_id": "D0050",
+  "kind": "trace-llm",
+  "input_indices": [
+    41,
+    42,
+    43
+  ],
+  "prompt_sha256": "991385ced9158ff1cf4ce418a16aa017bb81666f7808932efd838226fd6a8b7d",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795785739.2093186,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All three assessed inputs (41,42,43) are dense complex128 scalars. Input 41 has x = -2.4476e-308 - 2.4476e-308j; its source_reference is shared s0 = -2.0428e307 + 2.0428e307j, and the recorded source/target outputs both equal s0, so the adapter's value_test passes. Inputs 42 and 43 share arguments x = 1.6343e308 + 1.6343e308j with source_reference 0-0j; recorded source and target outputs are both 0 (imag sign differs but nan_to_num/allclose treats them equal). The adapter converts complex arrays to torch/tf tensors, computes 1/x, and compares against the recorded oracle with rtol/atol 0.001; no shape or gradient checks apply (official_sign false, no source_gradient). No evidence of a preservation defect within the bounded controlled adapter scope.\",\"input_indices\":[41,42,43]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 3981,
+      "completion_tokens": 249,
+      "total_tokens": 4230
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All three assessed inputs (41,42,43) are dense complex128 scalars. Input 41 has x = -2.4476e-308 - 2.4476e-308j; its source_reference is shared s0 = -2.0428e307 + 2.0428e307j, and the recorded source/target outputs both equal s0, so the adapter's value_test passes. Inputs 42 and 43 share arguments x = 1.6343e308 + 1.6343e308j with source_reference 0-0j; recorded source and target outputs are both 0 (imag sign differs but nan_to_num/allclose treats them equal). The adapter converts complex arrays to torch/tf tensors, computes 1/x, and compares against the recorded oracle with rtol/atol 0.001; no shape or gradient checks apply (official_sign false, no source_gradient). No evidence of a preservation defect within the bounded controlled adapter scope.",
+    "input_indices": [
+      41,
+      42,
+      43
+    ]
+  },
+  "seconds": 2.595
+}

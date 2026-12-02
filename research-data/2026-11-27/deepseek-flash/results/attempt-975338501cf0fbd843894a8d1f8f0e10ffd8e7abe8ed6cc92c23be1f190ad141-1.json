@@ -1,0 +1,73 @@
+{
+  "job_id": "975338501cf0fbd843894a8d1f8f0e10ffd8e7abe8ed6cc92c23be1f190ad141",
+  "candidate_id": "E004",
+  "kind": "trace-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "prompt_sha256": "e4c3ba87465cd4095d0ae38071f51876483b0b452459b2f9c2f1798444cfc937",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795783051.8119493,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"violated\",\"behavior_verdict\":\"violated\",\"intent_verdict\":\"undetermined\",\"reason\":\"Input 15 (uint32 subtraction) fails on target with NotImplementedError 'add_stub' not implemented for UInt32, while source succeeds and produces the recorded uint32 result. The adapter test therefore does not preserve the bounded behavior for this batch: a supported source dtype is unsupported by the target call. Other indices match. Intent is undetermined because the failure is a target framework dtype limitation, not evidence the adapter's intent was lost.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7840,
+      "completion_tokens": 155,
+      "total_tokens": 7995
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "violated",
+    "behavior_verdict": "violated",
+    "intent_verdict": "undetermined",
+    "reason": "Input 15 (uint32 subtraction) fails on target with NotImplementedError 'add_stub' not implemented for UInt32, while source succeeds and produces the recorded uint32 result. The adapter test therefore does not preserve the bounded behavior for this batch: a supported source dtype is unsupported by the target call. Other indices match. Intent is undetermined because the failure is a target framework dtype limitation, not evidence the adapter's intent was lost.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ]
+  },
+  "seconds": 1.36
+}

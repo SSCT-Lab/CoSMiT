@@ -1,0 +1,41 @@
+{
+  "job_id": "bd6abc4daa49f8f113be8a265e2f1d79455f42db487107852948dc281475f138",
+  "candidate_id": "D0065",
+  "kind": "direct-llm",
+  "input_indices": [
+    45
+  ],
+  "prompt_sha256": "595e9f995c9d3a064bc2eb29e93a4282b8edd55d3560c2fa28f60c26de76e82b",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780091.4134338,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Batch index 45 is a dense complex128 sinh case. The adapter decodes the recorded input, converts it to the target framework, calls torch.sinh, and compares against the recorded TensorFlow source reference via value_test with the recorded tolerances. The source reference contains inf/-inf encodings, which the runtime's decode handles as IEEE values; the comparison uses nan_to_num and allclose, so infinities are compared consistently. No adapter defect is evident for this controlled dense case. Sparse, gradient, and other modes are not exercised here and are outside this batch claim.\",\"input_indices\":[45]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 12286,
+      "completion_tokens": 151,
+      "total_tokens": 12437
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Batch index 45 is a dense complex128 sinh case. The adapter decodes the recorded input, converts it to the target framework, calls torch.sinh, and compares against the recorded TensorFlow source reference via value_test with the recorded tolerances. The source reference contains inf/-inf encodings, which the runtime's decode handles as IEEE values; the comparison uses nan_to_num and allclose, so infinities are compared consistently. No adapter defect is evident for this controlled dense case. Sparse, gradient, and other modes are not exercised here and are outside this batch claim.",
+    "input_indices": [
+      45
+    ]
+  },
+  "seconds": 1.594
+}

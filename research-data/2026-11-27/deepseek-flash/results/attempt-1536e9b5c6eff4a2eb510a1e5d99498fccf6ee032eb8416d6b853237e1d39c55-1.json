@@ -1,0 +1,81 @@
+{
+  "job_id": "1536e9b5c6eff4a2eb510a1e5d99498fccf6ee032eb8416d6b853237e1d39c55",
+  "candidate_id": "E028",
+  "kind": "intenttester-target-tdl-extension",
+  "input_indices": [
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45
+  ],
+  "prompt_sha256": "bfa019e76246e34a4a6510485fbda693518d277616ac0fd1d0d46b8682e32b36",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787375.2101035,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"TDL matches the adapter: for indices 24-45 it requires dtype/shape identity via value_test(test_dtypes=True) and value comparison against frozen source references with the listed tolerances. Inputs are dense stack cases; sparse/gradient branches are not triggered. Scope correctly excludes unimplemented frontend modes.\",\"input_indices\":[24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8279,
+      "completion_tokens": 120,
+      "total_tokens": 8399
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "TDL matches the adapter: for indices 24-45 it requires dtype/shape identity via value_test(test_dtypes=True) and value comparison against frozen source references with the listed tolerances. Inputs are dense stack cases; sparse/gradient branches are not triggered. Scope correctly excludes unimplemented frontend modes.",
+    "input_indices": [
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45
+    ]
+  },
+  "seconds": 1.515
+}

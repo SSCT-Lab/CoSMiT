@@ -1,0 +1,89 @@
+{
+  "job_id": "1b4aff08b5708d20285715f8042dc5142bc9c191830fc8f48a82d6a93ea0c10f",
+  "candidate_id": "D0033",
+  "kind": "trace-llm",
+  "input_indices": [
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41
+  ],
+  "prompt_sha256": "d2295118d366df68771a70b6aedec1b5f18d0db296984dc728180b008fb78eb9",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795782949.726881,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 25 assessed inputs (17-41) replay dense cos cases. Recorded source and target outputs match within the oracle tolerances for every index, including bfloat16/float16/float32/float64 dtypes and the multi-element cases (23, 38, 40). The only apparent discrepancy is index 27/28 where source_reference is 0.5403022766113281 but observed target is 0.5403023362159729; this is within float32 rtol/atol and the source observation itself is 0.5403022766113281, so value_test passes. No sparse or gradient paths are exercised in this batch. Adapter faithfully converts dtypes and compares against recorded oracles.\",\"input_indices\":[17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7708,
+      "completion_tokens": 234,
+      "total_tokens": 7942
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 25 assessed inputs (17-41) replay dense cos cases. Recorded source and target outputs match within the oracle tolerances for every index, including bfloat16/float16/float32/float64 dtypes and the multi-element cases (23, 38, 40). The only apparent discrepancy is index 27/28 where source_reference is 0.5403022766113281 but observed target is 0.5403023362159729; this is within float32 rtol/atol and the source observation itself is 0.5403022766113281, so value_test passes. No sparse or gradient paths are exercised in this batch. Adapter faithfully converts dtypes and compares against recorded oracles.",
+    "input_indices": [
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41
+    ]
+  },
+  "seconds": 2.278
+}

@@ -1,0 +1,67 @@
+{
+  "job_id": "04d1416ed3a642c5c338889c78156286d3463272a4918826143e3fcafec0922c",
+  "candidate_id": "E001",
+  "kind": "intenttester-target-tdl-extension",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "prompt_sha256": "b0465758d931efda4d6fe6f314657db006a36b480447398108165fecc15d26a2",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787225.1087182,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"TDL matches the adapter: value_test with test_dtypes=True enforces dtype and shape equality, and value comparison uses the listed rtol/atol/tolerance_dict across all 15 batch inputs. Scope correctly excludes unimplemented frontend modes.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 5249,
+      "completion_tokens": 93,
+      "total_tokens": 5342
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "TDL matches the adapter: value_test with test_dtypes=True enforces dtype and shape equality, and value comparison uses the listed rtol/atol/tolerance_dict across all 15 batch inputs. Scope correctly excludes unimplemented frontend modes.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ]
+  },
+  "seconds": 1.219
+}

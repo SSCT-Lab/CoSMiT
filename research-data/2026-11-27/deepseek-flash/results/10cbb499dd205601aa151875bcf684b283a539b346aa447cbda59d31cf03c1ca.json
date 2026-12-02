@@ -1,0 +1,61 @@
+{
+  "job_id": "10cbb499dd205601aa151875bcf684b283a539b346aa447cbda59d31cf03c1ca",
+  "candidate_id": "E003",
+  "kind": "direct-llm",
+  "input_indices": [
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "fb0445a7581a306e74b4fcaaced411adf4febf6cf02bc6646a9c49a1642daf4d",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795785714.9925733,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"violated\",\"behavior_verdict\":\"violated\",\"intent_verdict\":\"undetermined\",\"reason\":\"Target adapter casts `other` to `input.dtype` before subtracting, which changes results for mixed-dtype inputs. Indices 37-39, 42, 44, 47 have differing input/other dtypes; e.g. index 39: input uint8=3, other complex64=-2-0.99999j; torch.sub promotes to complex64 giving 5+0.99999j (matches oracle), but tf.cast(other,uint8) truncates to 254 then subtracts, yielding wrong value/dtype. Index 47: int8=1, int16=0; torch gives int16 1, tf.cast to int8 gives int8 1, dtype mismatch fails value_test. Indices 40,41,43,45,46 use same-dtype or shared refs and likely pass. The cast is a deliberate adapter behavior that breaks the recorded source outputs, so the bounded preservation claim is violated. Intent (whether original frontend semantics required promotion) is not established from these samples alone.\",\"input_indices\":[37,38,39,40,41,42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 4662,
+      "completion_tokens": 271,
+      "total_tokens": 4933
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "violated",
+    "behavior_verdict": "violated",
+    "intent_verdict": "undetermined",
+    "reason": "Target adapter casts `other` to `input.dtype` before subtracting, which changes results for mixed-dtype inputs. Indices 37-39, 42, 44, 47 have differing input/other dtypes; e.g. index 39: input uint8=3, other complex64=-2-0.99999j; torch.sub promotes to complex64 giving 5+0.99999j (matches oracle), but tf.cast(other,uint8) truncates to 254 then subtracts, yielding wrong value/dtype. Index 47: int8=1, int16=0; torch gives int16 1, tf.cast to int8 gives int8 1, dtype mismatch fails value_test. Indices 40,41,43,45,46 use same-dtype or shared refs and likely pass. The cast is a deliberate adapter behavior that breaks the recorded source outputs, so the bounded preservation claim is violated. Intent (whether original frontend semantics required promotion) is not established from these samples alone.",
+    "input_indices": [
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 1.953
+}

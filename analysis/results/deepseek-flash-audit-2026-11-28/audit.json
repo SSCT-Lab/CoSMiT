@@ -1,0 +1,2231 @@
+{
+  "requests": 1428,
+  "candidates": 110,
+  "unique_fixture_inputs": 5188,
+  "candidate_method_partitions": 550,
+  "shared_encoding_requests": 1315,
+  "issues": [],
+  "methods": {
+    "direct-llm": {
+      "requests": 260,
+      "finish_stop": 260,
+      "parsed_valid_n/a": 260
+    },
+    "trace-llm": {
+      "requests": 369,
+      "finish_stop": 369,
+      "parsed_valid_n/a": 369
+    },
+    "intenttester-source-tdl": {
+      "requests": 274,
+      "finish_stop": 274,
+      "parsed_valid_True": 274
+    },
+    "intenttester-target-api": {
+      "requests": 255,
+      "finish_stop": 255,
+      "parsed_valid_True": 237,
+      "parsed_valid_False": 18
+    },
+    "intenttester-target-tdl-extension": {
+      "requests": 270,
+      "finish_stop": 270,
+      "parsed_valid_True": 270
+    }
+  },
+  "final_lengths": {
+    "prompt_tokens": {
+      "min": 3368,
+      "median": 7724,
+      "p95": 12051,
+      "max": 17026,
+      "sum": 10332307
+    },
+    "completion_tokens": {
+      "min": 54,
+      "median": 139,
+      "p95": 227,
+      "max": 657,
+      "sum": 203115
+    },
+    "total_tokens": {
+      "min": 3438,
+      "median": 7889,
+      "p95": 12125,
+      "max": 17175,
+      "sum": 10535422
+    },
+    "prompt_characters": {
+      "min": 11319,
+      "median": 23374,
+      "p95": 28940,
+      "max": 38893,
+      "sum": 30290332
+    }
+  },
+  "attempts": 1433,
+  "attempt_finish_reasons": {
+    "stop": 1429,
+    "None": 4
+  },
+  "historical_failures": [
+    {
+      "job_id": "5b82d7c82b14cdd3045ff413eaa7dc2822646a8cc8b5f76f472af0f8d370f368",
+      "candidate_id": "E008",
+      "kind": "intenttester-target-api",
+      "attempt": 1,
+      "error_type": "URLError",
+      "error": null,
+      "finish_reason": null
+    },
+    {
+      "job_id": "75eb2e7fff6471eb426ae4cd93fb9cd52bc453a648cbca36257cac3dad9f012b",
+      "candidate_id": "E004",
+      "kind": "intenttester-target-api",
+      "attempt": 1,
+      "error_type": "RemoteDisconnected",
+      "error": null,
+      "finish_reason": null
+    },
+    {
+      "job_id": "8dca2d1ef9d3163dd8569e9577073d9111a699f97a4ce52619903896be90de25",
+      "candidate_id": "D0054",
+      "kind": "intenttester-target-api",
+      "attempt": 1,
+      "error_type": "RemoteDisconnected",
+      "error": null,
+      "finish_reason": null
+    },
+    {
+      "job_id": "a314583a2f7af22a7694f79bc398d1e0526caf9631127b82fa2e4147c3f5971e",
+      "candidate_id": "H011",
+      "kind": "trace-llm",
+      "attempt": 1,
+      "error_type": "JSONDecodeError",
+      "error": null,
+      "finish_reason": null
+    },
+    {
+      "job_id": "f4df635634f0e30787aa9a33cd4dcf3e952d51ca67a13febd468116a0a07a873",
+      "candidate_id": "D0062",
+      "kind": "intenttester-target-api",
+      "attempt": 1,
+      "error_type": "RejectedResponse",
+      "error": null,
+      "finish_reason": null
+    }
+  ],
+  "trace_execution_errors": [
+    {
+      "candidate": "D0009",
+      "input_index": 1,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of int32 is not in the list of allowed values: bfloat16, half, float, double, complex64, complex128\n\t; NodeDef: {{node Cos}}; Op<name=Cos; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_COMPLEX64, DT_COMPLEX128]> [Op:Cos] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0009",
+      "input_index": 2,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of int32 is not in the list of allowed values: bfloat16, half, float, double, complex64, complex128\n\t; NodeDef: {{node Cos}}; Op<name=Cos; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_COMPLEX64, DT_COMPLEX128]> [Op:Cos] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0009",
+      "input_index": 4,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of int16 is not in the list of allowed values: bfloat16, half, float, double, complex64, complex128\n\t; NodeDef: {{node Cos}}; Op<name=Cos; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_COMPLEX64, DT_COMPLEX128]> [Op:Cos] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0009",
+      "input_index": 5,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of int32 is not in the list of allowed values: bfloat16, half, float, double, complex64, complex128\n\t; NodeDef: {{node Cos}}; Op<name=Cos; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_COMPLEX64, DT_COMPLEX128]> [Op:Cos] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0009",
+      "input_index": 6,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of int32 is not in the list of allowed values: bfloat16, half, float, double, complex64, complex128\n\t; NodeDef: {{node Cos}}; Op<name=Cos; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_COMPLEX64, DT_COMPLEX128]> [Op:Cos] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0009",
+      "input_index": 7,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of uint8 is not in the list of allowed values: bfloat16, half, float, double, complex64, complex128\n\t; NodeDef: {{node Cos}}; Op<name=Cos; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_COMPLEX64, DT_COMPLEX128]> [Op:Cos] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0009",
+      "input_index": 8,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of uint8 is not in the list of allowed values: bfloat16, half, float, double, complex64, complex128\n\t; NodeDef: {{node Cos}}; Op<name=Cos; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_COMPLEX64, DT_COMPLEX128]> [Op:Cos] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0009",
+      "input_index": 17,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of int32 is not in the list of allowed values: bfloat16, half, float, double, complex64, complex128\n\t; NodeDef: {{node Cos}}; Op<name=Cos; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_COMPLEX64, DT_COMPLEX128]> [Op:Cos] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0009",
+      "input_index": 24,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of int64 is not in the list of allowed values: bfloat16, half, float, double, complex64, complex128\n\t; NodeDef: {{node Cos}}; Op<name=Cos; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_COMPLEX64, DT_COMPLEX128]> [Op:Cos] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0009",
+      "input_index": 25,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of int64 is not in the list of allowed values: bfloat16, half, float, double, complex64, complex128\n\t; NodeDef: {{node Cos}}; Op<name=Cos; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_COMPLEX64, DT_COMPLEX128]> [Op:Cos] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0009",
+      "input_index": 26,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of int64 is not in the list of allowed values: bfloat16, half, float, double, complex64, complex128\n\t; NodeDef: {{node Cos}}; Op<name=Cos; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_COMPLEX64, DT_COMPLEX128]> [Op:Cos] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0009",
+      "input_index": 27,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of int64 is not in the list of allowed values: bfloat16, half, float, double, complex64, complex128\n\t; NodeDef: {{node Cos}}; Op<name=Cos; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_COMPLEX64, DT_COMPLEX128]> [Op:Cos] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0009",
+      "input_index": 28,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of int64 is not in the list of allowed values: bfloat16, half, float, double, complex64, complex128\n\t; NodeDef: {{node Cos}}; Op<name=Cos; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_COMPLEX64, DT_COMPLEX128]> [Op:Cos] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0009",
+      "input_index": 29,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of int16 is not in the list of allowed values: bfloat16, half, float, double, complex64, complex128\n\t; NodeDef: {{node Cos}}; Op<name=Cos; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_COMPLEX64, DT_COMPLEX128]> [Op:Cos] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0009",
+      "input_index": 30,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of int16 is not in the list of allowed values: bfloat16, half, float, double, complex64, complex128\n\t; NodeDef: {{node Cos}}; Op<name=Cos; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_COMPLEX64, DT_COMPLEX128]> [Op:Cos] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0009",
+      "input_index": 31,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of int16 is not in the list of allowed values: bfloat16, half, float, double, complex64, complex128\n\t; NodeDef: {{node Cos}}; Op<name=Cos; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_COMPLEX64, DT_COMPLEX128]> [Op:Cos] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0009",
+      "input_index": 34,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of int64 is not in the list of allowed values: bfloat16, half, float, double, complex64, complex128\n\t; NodeDef: {{node Cos}}; Op<name=Cos; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_COMPLEX64, DT_COMPLEX128]> [Op:Cos] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0009",
+      "input_index": 35,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of int16 is not in the list of allowed values: bfloat16, half, float, double, complex64, complex128\n\t; NodeDef: {{node Cos}}; Op<name=Cos; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_COMPLEX64, DT_COMPLEX128]> [Op:Cos] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0009",
+      "input_index": 36,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of int16 is not in the list of allowed values: bfloat16, half, float, double, complex64, complex128\n\t; NodeDef: {{node Cos}}; Op<name=Cos; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_COMPLEX64, DT_COMPLEX128]> [Op:Cos] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0009",
+      "input_index": 41,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of int32 is not in the list of allowed values: bfloat16, half, float, double, complex64, complex128\n\t; NodeDef: {{node Cos}}; Op<name=Cos; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_COMPLEX64, DT_COMPLEX128]> [Op:Cos] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0009",
+      "input_index": 42,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of int32 is not in the list of allowed values: bfloat16, half, float, double, complex64, complex128\n\t; NodeDef: {{node Cos}}; Op<name=Cos; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_COMPLEX64, DT_COMPLEX128]> [Op:Cos] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0009",
+      "input_index": 43,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of int8 is not in the list of allowed values: bfloat16, half, float, double, complex64, complex128\n\t; NodeDef: {{node Cos}}; Op<name=Cos; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_COMPLEX64, DT_COMPLEX128]> [Op:Cos] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0009",
+      "input_index": 44,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of int8 is not in the list of allowed values: bfloat16, half, float, double, complex64, complex128\n\t; NodeDef: {{node Cos}}; Op<name=Cos; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_COMPLEX64, DT_COMPLEX128]> [Op:Cos] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0009",
+      "input_index": 45,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of int8 is not in the list of allowed values: bfloat16, half, float, double, complex64, complex128\n\t; NodeDef: {{node Cos}}; Op<name=Cos; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_COMPLEX64, DT_COMPLEX128]> [Op:Cos] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0009",
+      "input_index": 47,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of int32 is not in the list of allowed values: bfloat16, half, float, double, complex64, complex128\n\t; NodeDef: {{node Cos}}; Op<name=Cos; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_COMPLEX64, DT_COMPLEX128]> [Op:Cos] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0011",
+      "input_index": 1,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of int32 is not in the list of allowed values: bfloat16, half, float, double, complex64, complex128\n\t; NodeDef: {{node Exp}}; Op<name=Exp; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_COMPLEX64, DT_COMPLEX128]> [Op:Exp] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0011",
+      "input_index": 2,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of int32 is not in the list of allowed values: bfloat16, half, float, double, complex64, complex128\n\t; NodeDef: {{node Exp}}; Op<name=Exp; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_COMPLEX64, DT_COMPLEX128]> [Op:Exp] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0011",
+      "input_index": 5,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of bool is not in the list of allowed values: bfloat16, half, float, double, complex64, complex128\n\t; NodeDef: {{node Exp}}; Op<name=Exp; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_COMPLEX64, DT_COMPLEX128]> [Op:Exp] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0011",
+      "input_index": 6,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of bool is not in the list of allowed values: bfloat16, half, float, double, complex64, complex128\n\t; NodeDef: {{node Exp}}; Op<name=Exp; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_COMPLEX64, DT_COMPLEX128]> [Op:Exp] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0011",
+      "input_index": 7,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of int8 is not in the list of allowed values: bfloat16, half, float, double, complex64, complex128\n\t; NodeDef: {{node Exp}}; Op<name=Exp; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_COMPLEX64, DT_COMPLEX128]> [Op:Exp] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0011",
+      "input_index": 8,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of int8 is not in the list of allowed values: bfloat16, half, float, double, complex64, complex128\n\t; NodeDef: {{node Exp}}; Op<name=Exp; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_COMPLEX64, DT_COMPLEX128]> [Op:Exp] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0011",
+      "input_index": 9,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of bool is not in the list of allowed values: bfloat16, half, float, double, complex64, complex128\n\t; NodeDef: {{node Exp}}; Op<name=Exp; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_COMPLEX64, DT_COMPLEX128]> [Op:Exp] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0011",
+      "input_index": 10,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of bool is not in the list of allowed values: bfloat16, half, float, double, complex64, complex128\n\t; NodeDef: {{node Exp}}; Op<name=Exp; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_COMPLEX64, DT_COMPLEX128]> [Op:Exp] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0011",
+      "input_index": 11,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of bool is not in the list of allowed values: bfloat16, half, float, double, complex64, complex128\n\t; NodeDef: {{node Exp}}; Op<name=Exp; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_COMPLEX64, DT_COMPLEX128]> [Op:Exp] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0011",
+      "input_index": 12,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of uint8 is not in the list of allowed values: bfloat16, half, float, double, complex64, complex128\n\t; NodeDef: {{node Exp}}; Op<name=Exp; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_COMPLEX64, DT_COMPLEX128]> [Op:Exp] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0011",
+      "input_index": 20,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of int64 is not in the list of allowed values: bfloat16, half, float, double, complex64, complex128\n\t; NodeDef: {{node Exp}}; Op<name=Exp; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_COMPLEX64, DT_COMPLEX128]> [Op:Exp] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0011",
+      "input_index": 21,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of int64 is not in the list of allowed values: bfloat16, half, float, double, complex64, complex128\n\t; NodeDef: {{node Exp}}; Op<name=Exp; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_COMPLEX64, DT_COMPLEX128]> [Op:Exp] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0011",
+      "input_index": 22,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of int32 is not in the list of allowed values: bfloat16, half, float, double, complex64, complex128\n\t; NodeDef: {{node Exp}}; Op<name=Exp; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_COMPLEX64, DT_COMPLEX128]> [Op:Exp] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0011",
+      "input_index": 23,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of int32 is not in the list of allowed values: bfloat16, half, float, double, complex64, complex128\n\t; NodeDef: {{node Exp}}; Op<name=Exp; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_COMPLEX64, DT_COMPLEX128]> [Op:Exp] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0011",
+      "input_index": 24,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of int8 is not in the list of allowed values: bfloat16, half, float, double, complex64, complex128\n\t; NodeDef: {{node Exp}}; Op<name=Exp; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_COMPLEX64, DT_COMPLEX128]> [Op:Exp] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0011",
+      "input_index": 25,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of int8 is not in the list of allowed values: bfloat16, half, float, double, complex64, complex128\n\t; NodeDef: {{node Exp}}; Op<name=Exp; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_COMPLEX64, DT_COMPLEX128]> [Op:Exp] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0011",
+      "input_index": 26,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of int16 is not in the list of allowed values: bfloat16, half, float, double, complex64, complex128\n\t; NodeDef: {{node Exp}}; Op<name=Exp; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_COMPLEX64, DT_COMPLEX128]> [Op:Exp] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0011",
+      "input_index": 27,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of int16 is not in the list of allowed values: bfloat16, half, float, double, complex64, complex128\n\t; NodeDef: {{node Exp}}; Op<name=Exp; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_COMPLEX64, DT_COMPLEX128]> [Op:Exp] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0011",
+      "input_index": 34,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of bool is not in the list of allowed values: bfloat16, half, float, double, complex64, complex128\n\t; NodeDef: {{node Exp}}; Op<name=Exp; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_COMPLEX64, DT_COMPLEX128]> [Op:Exp] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0011",
+      "input_index": 35,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of bool is not in the list of allowed values: bfloat16, half, float, double, complex64, complex128\n\t; NodeDef: {{node Exp}}; Op<name=Exp; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_COMPLEX64, DT_COMPLEX128]> [Op:Exp] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0011",
+      "input_index": 36,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of int8 is not in the list of allowed values: bfloat16, half, float, double, complex64, complex128\n\t; NodeDef: {{node Exp}}; Op<name=Exp; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_COMPLEX64, DT_COMPLEX128]> [Op:Exp] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0011",
+      "input_index": 37,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of int8 is not in the list of allowed values: bfloat16, half, float, double, complex64, complex128\n\t; NodeDef: {{node Exp}}; Op<name=Exp; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_COMPLEX64, DT_COMPLEX128]> [Op:Exp] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0011",
+      "input_index": 38,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of int8 is not in the list of allowed values: bfloat16, half, float, double, complex64, complex128\n\t; NodeDef: {{node Exp}}; Op<name=Exp; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_COMPLEX64, DT_COMPLEX128]> [Op:Exp] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0011",
+      "input_index": 39,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of int32 is not in the list of allowed values: bfloat16, half, float, double, complex64, complex128\n\t; NodeDef: {{node Exp}}; Op<name=Exp; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_COMPLEX64, DT_COMPLEX128]> [Op:Exp] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0011",
+      "input_index": 40,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of int32 is not in the list of allowed values: bfloat16, half, float, double, complex64, complex128\n\t; NodeDef: {{node Exp}}; Op<name=Exp; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_COMPLEX64, DT_COMPLEX128]> [Op:Exp] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0011",
+      "input_index": 41,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of bool is not in the list of allowed values: bfloat16, half, float, double, complex64, complex128\n\t; NodeDef: {{node Exp}}; Op<name=Exp; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_COMPLEX64, DT_COMPLEX128]> [Op:Exp] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0011",
+      "input_index": 42,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of bool is not in the list of allowed values: bfloat16, half, float, double, complex64, complex128\n\t; NodeDef: {{node Exp}}; Op<name=Exp; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_COMPLEX64, DT_COMPLEX128]> [Op:Exp] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0011",
+      "input_index": 43,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of bool is not in the list of allowed values: bfloat16, half, float, double, complex64, complex128\n\t; NodeDef: {{node Exp}}; Op<name=Exp; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_COMPLEX64, DT_COMPLEX128]> [Op:Exp] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0011",
+      "input_index": 44,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of bool is not in the list of allowed values: bfloat16, half, float, double, complex64, complex128\n\t; NodeDef: {{node Exp}}; Op<name=Exp; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_COMPLEX64, DT_COMPLEX128]> [Op:Exp] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0011",
+      "input_index": 45,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of bool is not in the list of allowed values: bfloat16, half, float, double, complex64, complex128\n\t; NodeDef: {{node Exp}}; Op<name=Exp; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_COMPLEX64, DT_COMPLEX128]> [Op:Exp] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0011",
+      "input_index": 46,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of bool is not in the list of allowed values: bfloat16, half, float, double, complex64, complex128\n\t; NodeDef: {{node Exp}}; Op<name=Exp; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_COMPLEX64, DT_COMPLEX128]> [Op:Exp] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0011",
+      "input_index": 47,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of bool is not in the list of allowed values: bfloat16, half, float, double, complex64, complex128\n\t; NodeDef: {{node Exp}}; Op<name=Exp; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_COMPLEX64, DT_COMPLEX128]> [Op:Exp] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0016",
+      "input_index": 3,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of uint8 is not in the list of allowed values: bfloat16, half, float, double, int8, int16, int32, int64, complex64, complex128\n\t; NodeDef: {{node Neg}}; Op<name=Neg; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_INT8, DT_INT16, DT_INT32, DT_INT64, DT_COMPLEX64, DT_COMPLEX128]> [Op:Neg] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0016",
+      "input_index": 8,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of uint8 is not in the list of allowed values: bfloat16, half, float, double, int8, int16, int32, int64, complex64, complex128\n\t; NodeDef: {{node Neg}}; Op<name=Neg; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_INT8, DT_INT16, DT_INT32, DT_INT64, DT_COMPLEX64, DT_COMPLEX128]> [Op:Neg] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0016",
+      "input_index": 9,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of uint8 is not in the list of allowed values: bfloat16, half, float, double, int8, int16, int32, int64, complex64, complex128\n\t; NodeDef: {{node Neg}}; Op<name=Neg; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_INT8, DT_INT16, DT_INT32, DT_INT64, DT_COMPLEX64, DT_COMPLEX128]> [Op:Neg] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0016",
+      "input_index": 34,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of uint8 is not in the list of allowed values: bfloat16, half, float, double, int8, int16, int32, int64, complex64, complex128\n\t; NodeDef: {{node Neg}}; Op<name=Neg; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_INT8, DT_INT16, DT_INT32, DT_INT64, DT_COMPLEX64, DT_COMPLEX128]> [Op:Neg] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0016",
+      "input_index": 35,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of uint8 is not in the list of allowed values: bfloat16, half, float, double, int8, int16, int32, int64, complex64, complex128\n\t; NodeDef: {{node Neg}}; Op<name=Neg; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_INT8, DT_INT16, DT_INT32, DT_INT64, DT_COMPLEX64, DT_COMPLEX128]> [Op:Neg] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0016",
+      "input_index": 36,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of uint8 is not in the list of allowed values: bfloat16, half, float, double, int8, int16, int32, int64, complex64, complex128\n\t; NodeDef: {{node Neg}}; Op<name=Neg; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_INT8, DT_INT16, DT_INT32, DT_INT64, DT_COMPLEX64, DT_COMPLEX128]> [Op:Neg] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0017",
+      "input_index": 3,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of uint8 is not in the list of allowed values: bfloat16, half, float, double, int8, int16, int32, int64, complex64, complex128\n\t; NodeDef: {{node Neg}}; Op<name=Neg; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_INT8, DT_INT16, DT_INT32, DT_INT64, DT_COMPLEX64, DT_COMPLEX128]> [Op:Neg] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0017",
+      "input_index": 8,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of uint8 is not in the list of allowed values: bfloat16, half, float, double, int8, int16, int32, int64, complex64, complex128\n\t; NodeDef: {{node Neg}}; Op<name=Neg; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_INT8, DT_INT16, DT_INT32, DT_INT64, DT_COMPLEX64, DT_COMPLEX128]> [Op:Neg] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0017",
+      "input_index": 9,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of uint8 is not in the list of allowed values: bfloat16, half, float, double, int8, int16, int32, int64, complex64, complex128\n\t; NodeDef: {{node Neg}}; Op<name=Neg; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_INT8, DT_INT16, DT_INT32, DT_INT64, DT_COMPLEX64, DT_COMPLEX128]> [Op:Neg] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0017",
+      "input_index": 34,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of uint8 is not in the list of allowed values: bfloat16, half, float, double, int8, int16, int32, int64, complex64, complex128\n\t; NodeDef: {{node Neg}}; Op<name=Neg; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_INT8, DT_INT16, DT_INT32, DT_INT64, DT_COMPLEX64, DT_COMPLEX128]> [Op:Neg] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0017",
+      "input_index": 35,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of uint8 is not in the list of allowed values: bfloat16, half, float, double, int8, int16, int32, int64, complex64, complex128\n\t; NodeDef: {{node Neg}}; Op<name=Neg; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_INT8, DT_INT16, DT_INT32, DT_INT64, DT_COMPLEX64, DT_COMPLEX128]> [Op:Neg] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0017",
+      "input_index": 36,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of uint8 is not in the list of allowed values: bfloat16, half, float, double, int8, int16, int32, int64, complex64, complex128\n\t; NodeDef: {{node Neg}}; Op<name=Neg; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_INT8, DT_INT16, DT_INT32, DT_INT64, DT_COMPLEX64, DT_COMPLEX128]> [Op:Neg] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0021",
+      "input_index": 33,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of uint8 is not in the list of allowed values: bfloat16, half, float, double, int8, int16, int32, int64, complex64, complex128\n\t; NodeDef: {{node Sign}}; Op<name=Sign; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_INT8, DT_INT16, DT_INT32, DT_INT64, DT_COMPLEX64, DT_COMPLEX128]> [Op:Sign] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0021",
+      "input_index": 34,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of uint8 is not in the list of allowed values: bfloat16, half, float, double, int8, int16, int32, int64, complex64, complex128\n\t; NodeDef: {{node Sign}}; Op<name=Sign; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_INT8, DT_INT16, DT_INT32, DT_INT64, DT_COMPLEX64, DT_COMPLEX128]> [Op:Sign] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "D0021",
+      "input_index": 35,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of uint8 is not in the list of allowed values: bfloat16, half, float, double, int8, int16, int32, int64, complex64, complex128\n\t; NodeDef: {{node Sign}}; Op<name=Sign; signature=x:T -> y:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_INT8, DT_INT16, DT_INT32, DT_INT64, DT_COMPLEX64, DT_COMPLEX128]> [Op:Sign] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "E002",
+      "input_index": 15,
+      "field": "target_error",
+      "error": {
+        "message": "\"add_stub\" not implemented for 'UInt32'",
+        "type": "NotImplementedError"
+      }
+    },
+    {
+      "candidate": "E002",
+      "input_index": 18,
+      "field": "target_error",
+      "error": {
+        "message": "\"add_stub\" not implemented for 'UInt16'",
+        "type": "NotImplementedError"
+      }
+    },
+    {
+      "candidate": "E002",
+      "input_index": 19,
+      "field": "target_error",
+      "error": {
+        "message": "\"add_stub\" not implemented for 'UInt16'",
+        "type": "NotImplementedError"
+      }
+    },
+    {
+      "candidate": "E002",
+      "input_index": 22,
+      "field": "target_error",
+      "error": {
+        "message": "\"add_stub\" not implemented for 'UInt64'",
+        "type": "NotImplementedError"
+      }
+    },
+    {
+      "candidate": "E002",
+      "input_index": 23,
+      "field": "target_error",
+      "error": {
+        "message": "\"add_stub\" not implemented for 'UInt64'",
+        "type": "NotImplementedError"
+      }
+    },
+    {
+      "candidate": "E004",
+      "input_index": 15,
+      "field": "target_error",
+      "error": {
+        "message": "\"add_stub\" not implemented for 'UInt32'",
+        "type": "NotImplementedError"
+      }
+    },
+    {
+      "candidate": "E004",
+      "input_index": 18,
+      "field": "target_error",
+      "error": {
+        "message": "\"add_stub\" not implemented for 'UInt16'",
+        "type": "NotImplementedError"
+      }
+    },
+    {
+      "candidate": "E004",
+      "input_index": 19,
+      "field": "target_error",
+      "error": {
+        "message": "\"add_stub\" not implemented for 'UInt16'",
+        "type": "NotImplementedError"
+      }
+    },
+    {
+      "candidate": "E004",
+      "input_index": 22,
+      "field": "target_error",
+      "error": {
+        "message": "\"add_stub\" not implemented for 'UInt64'",
+        "type": "NotImplementedError"
+      }
+    },
+    {
+      "candidate": "E004",
+      "input_index": 23,
+      "field": "target_error",
+      "error": {
+        "message": "\"add_stub\" not implemented for 'UInt64'",
+        "type": "NotImplementedError"
+      }
+    },
+    {
+      "candidate": "E009",
+      "input_index": 26,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of bool is not in the list of allowed values: bfloat16, half, float, double, int8, uint8, int16, uint16, int32, uint32, int64, uint64\n\t; NodeDef: {{node Maximum}}; Op<name=Maximum; signature=x:T, y:T -> z:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_INT8, DT_UINT8, DT_INT16, DT_UINT16, DT_INT32, DT_UINT32, DT_INT64, DT_UINT64]> [Op:Maximum] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "E009",
+      "input_index": 32,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of bool is not in the list of allowed values: bfloat16, half, float, double, int8, uint8, int16, uint16, int32, uint32, int64, uint64\n\t; NodeDef: {{node Maximum}}; Op<name=Maximum; signature=x:T, y:T -> z:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_INT8, DT_UINT8, DT_INT16, DT_UINT16, DT_INT32, DT_UINT32, DT_INT64, DT_UINT64]> [Op:Maximum] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "E010",
+      "input_index": 5,
+      "field": "target_error",
+      "error": {
+        "message": "\"maximum_cpu\" not implemented for 'UInt32'",
+        "type": "NotImplementedError"
+      }
+    },
+    {
+      "candidate": "E010",
+      "input_index": 10,
+      "field": "target_error",
+      "error": {
+        "message": "\"maximum_cpu\" not implemented for 'UInt32'",
+        "type": "NotImplementedError"
+      }
+    },
+    {
+      "candidate": "E010",
+      "input_index": 11,
+      "field": "target_error",
+      "error": {
+        "message": "\"maximum_cpu\" not implemented for 'UInt32'",
+        "type": "NotImplementedError"
+      }
+    },
+    {
+      "candidate": "E010",
+      "input_index": 12,
+      "field": "target_error",
+      "error": {
+        "message": "\"maximum_cpu\" not implemented for 'UInt32'",
+        "type": "NotImplementedError"
+      }
+    },
+    {
+      "candidate": "E010",
+      "input_index": 13,
+      "field": "target_error",
+      "error": {
+        "message": "\"maximum_cpu\" not implemented for 'UInt32'",
+        "type": "NotImplementedError"
+      }
+    },
+    {
+      "candidate": "E010",
+      "input_index": 14,
+      "field": "target_error",
+      "error": {
+        "message": "\"maximum_cpu\" not implemented for 'UInt32'",
+        "type": "NotImplementedError"
+      }
+    },
+    {
+      "candidate": "E010",
+      "input_index": 18,
+      "field": "target_error",
+      "error": {
+        "message": "\"maximum_cpu\" not implemented for 'UInt32'",
+        "type": "NotImplementedError"
+      }
+    },
+    {
+      "candidate": "E010",
+      "input_index": 19,
+      "field": "target_error",
+      "error": {
+        "message": "\"maximum_cpu\" not implemented for 'UInt32'",
+        "type": "NotImplementedError"
+      }
+    },
+    {
+      "candidate": "E011",
+      "input_index": 26,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of bool is not in the list of allowed values: bfloat16, half, float, double, int8, uint8, int16, uint16, int32, uint32, int64, uint64\n\t; NodeDef: {{node Minimum}}; Op<name=Minimum; signature=x:T, y:T -> z:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_INT8, DT_UINT8, DT_INT16, DT_UINT16, DT_INT32, DT_UINT32, DT_INT64, DT_UINT64]> [Op:Minimum] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "E011",
+      "input_index": 32,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of bool is not in the list of allowed values: bfloat16, half, float, double, int8, uint8, int16, uint16, int32, uint32, int64, uint64\n\t; NodeDef: {{node Minimum}}; Op<name=Minimum; signature=x:T, y:T -> z:T; attr=T:type,allowed=[DT_BFLOAT16, DT_HALF, DT_FLOAT, DT_DOUBLE, DT_INT8, DT_UINT8, DT_INT16, DT_UINT16, DT_INT32, DT_UINT32, DT_INT64, DT_UINT64]> [Op:Minimum] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "E012",
+      "input_index": 22,
+      "field": "target_error",
+      "error": {
+        "message": "\"minimum_cpu\" not implemented for 'UInt32'",
+        "type": "NotImplementedError"
+      }
+    },
+    {
+      "candidate": "E012",
+      "input_index": 23,
+      "field": "target_error",
+      "error": {
+        "message": "\"minimum_cpu\" not implemented for 'UInt32'",
+        "type": "NotImplementedError"
+      }
+    },
+    {
+      "candidate": "E012",
+      "input_index": 24,
+      "field": "target_error",
+      "error": {
+        "message": "\"minimum_cpu\" not implemented for 'UInt16'",
+        "type": "NotImplementedError"
+      }
+    },
+    {
+      "candidate": "E012",
+      "input_index": 25,
+      "field": "target_error",
+      "error": {
+        "message": "\"minimum_cpu\" not implemented for 'UInt16'",
+        "type": "NotImplementedError"
+      }
+    },
+    {
+      "candidate": "E012",
+      "input_index": 37,
+      "field": "target_error",
+      "error": {
+        "message": "\"minimum_cpu\" not implemented for 'UInt32'",
+        "type": "NotImplementedError"
+      }
+    },
+    {
+      "candidate": "E012",
+      "input_index": 38,
+      "field": "target_error",
+      "error": {
+        "message": "\"minimum_cpu\" not implemented for 'UInt32'",
+        "type": "NotImplementedError"
+      }
+    },
+    {
+      "candidate": "E012",
+      "input_index": 40,
+      "field": "target_error",
+      "error": {
+        "message": "\"minimum_cpu\" not implemented for 'UInt64'",
+        "type": "NotImplementedError"
+      }
+    },
+    {
+      "candidate": "E013",
+      "input_index": 3,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of uint8 is not in the list of allowed values: bfloat16, float, half, double, int8, int16, int32, int64, complex64, complex128\n\t; NodeDef: {{node Pow}}; Op<name=Pow; signature=x:T, y:T -> z:T; attr=T:type,allowed=[DT_BFLOAT16, DT_FLOAT, DT_HALF, DT_DOUBLE, DT_INT8, DT_INT16, DT_INT32, DT_INT64, DT_COMPLEX64, DT_COMPLEX128]> [Op:Pow] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "E013",
+      "input_index": 18,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of uint8 is not in the list of allowed values: bfloat16, float, half, double, int8, int16, int32, int64, complex64, complex128\n\t; NodeDef: {{node Pow}}; Op<name=Pow; signature=x:T, y:T -> z:T; attr=T:type,allowed=[DT_BFLOAT16, DT_FLOAT, DT_HALF, DT_DOUBLE, DT_INT8, DT_INT16, DT_INT32, DT_INT64, DT_COMPLEX64, DT_COMPLEX128]> [Op:Pow] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "E013",
+      "input_index": 19,
+      "field": "target_error",
+      "error": {
+        "message": "Value for attr 'T' of uint8 is not in the list of allowed values: bfloat16, float, half, double, int8, int16, int32, int64, complex64, complex128\n\t; NodeDef: {{node Pow}}; Op<name=Pow; signature=x:T, y:T -> z:T; attr=T:type,allowed=[DT_BFLOAT16, DT_FLOAT, DT_HALF, DT_DOUBLE, DT_INT8, DT_INT16, DT_INT32, DT_INT64, DT_COMPLEX64, DT_COMPLEX128]> [Op:Pow] name: ",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "E025",
+      "input_index": 11,
+      "field": "target_error",
+      "error": {
+        "message": "cannot compute ConcatV2 as input #1(zero-based) was expected to be a half tensor but is a double tensor [Op:ConcatV2] name: concat",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "E025",
+      "input_index": 12,
+      "field": "target_error",
+      "error": {
+        "message": "cannot compute ConcatV2 as input #1(zero-based) was expected to be a half tensor but is a double tensor [Op:ConcatV2] name: concat",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "E025",
+      "input_index": 13,
+      "field": "target_error",
+      "error": {
+        "message": "cannot compute ConcatV2 as input #1(zero-based) was expected to be a half tensor but is a double tensor [Op:ConcatV2] name: concat",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "E025",
+      "input_index": 14,
+      "field": "target_error",
+      "error": {
+        "message": "cannot compute ConcatV2 as input #1(zero-based) was expected to be a half tensor but is a double tensor [Op:ConcatV2] name: concat",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "E025",
+      "input_index": 15,
+      "field": "target_error",
+      "error": {
+        "message": "cannot compute ConcatV2 as input #1(zero-based) was expected to be a half tensor but is a double tensor [Op:ConcatV2] name: concat",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "E025",
+      "input_index": 18,
+      "field": "target_error",
+      "error": {
+        "message": "cannot compute ConcatV2 as input #1(zero-based) was expected to be a float tensor but is a double tensor [Op:ConcatV2] name: concat",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "E025",
+      "input_index": 23,
+      "field": "target_error",
+      "error": {
+        "message": "cannot compute ConcatV2 as input #1(zero-based) was expected to be a half tensor but is a float tensor [Op:ConcatV2] name: concat",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "E025",
+      "input_index": 25,
+      "field": "target_error",
+      "error": {
+        "message": "cannot compute ConcatV2 as input #1(zero-based) was expected to be a bfloat16 tensor but is a half tensor [Op:ConcatV2] name: concat",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "E025",
+      "input_index": 27,
+      "field": "target_error",
+      "error": {
+        "message": "cannot compute ConcatV2 as input #1(zero-based) was expected to be a half tensor but is a bfloat16 tensor [Op:ConcatV2] name: concat",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "E025",
+      "input_index": 28,
+      "field": "target_error",
+      "error": {
+        "message": "cannot compute ConcatV2 as input #1(zero-based) was expected to be a half tensor but is a float tensor [Op:ConcatV2] name: concat",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "E025",
+      "input_index": 36,
+      "field": "target_error",
+      "error": {
+        "message": "cannot compute ConcatV2 as input #1(zero-based) was expected to be a half tensor but is a float tensor [Op:ConcatV2] name: concat",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "E025",
+      "input_index": 40,
+      "field": "target_error",
+      "error": {
+        "message": "cannot compute ConcatV2 as input #1(zero-based) was expected to be a bfloat16 tensor but is a half tensor [Op:ConcatV2] name: concat",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "E025",
+      "input_index": 45,
+      "field": "target_error",
+      "error": {
+        "message": "cannot compute ConcatV2 as input #1(zero-based) was expected to be a half tensor but is a float tensor [Op:ConcatV2] name: concat",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "E027",
+      "input_index": 9,
+      "field": "target_error",
+      "error": {
+        "message": "cannot compute Pack as input #1(zero-based) was expected to be a float tensor but is a double tensor [Op:Pack] name: stack",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "E027",
+      "input_index": 12,
+      "field": "target_error",
+      "error": {
+        "message": "cannot compute Pack as input #1(zero-based) was expected to be a half tensor but is a double tensor [Op:Pack] name: stack",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "E027",
+      "input_index": 13,
+      "field": "target_error",
+      "error": {
+        "message": "cannot compute Pack as input #1(zero-based) was expected to be a half tensor but is a double tensor [Op:Pack] name: stack",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "E027",
+      "input_index": 14,
+      "field": "target_error",
+      "error": {
+        "message": "cannot compute Pack as input #1(zero-based) was expected to be a half tensor but is a double tensor [Op:Pack] name: stack",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "E027",
+      "input_index": 15,
+      "field": "target_error",
+      "error": {
+        "message": "cannot compute Pack as input #1(zero-based) was expected to be a half tensor but is a double tensor [Op:Pack] name: stack",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "E027",
+      "input_index": 18,
+      "field": "target_error",
+      "error": {
+        "message": "cannot compute Pack as input #1(zero-based) was expected to be a bfloat16 tensor but is a double tensor [Op:Pack] name: stack",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "E027",
+      "input_index": 20,
+      "field": "target_error",
+      "error": {
+        "message": "cannot compute Pack as input #1(zero-based) was expected to be a bfloat16 tensor but is a double tensor [Op:Pack] name: stack",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "E027",
+      "input_index": 27,
+      "field": "target_error",
+      "error": {
+        "message": "cannot compute Pack as input #1(zero-based) was expected to be a bfloat16 tensor but is a half tensor [Op:Pack] name: stack",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "E027",
+      "input_index": 28,
+      "field": "target_error",
+      "error": {
+        "message": "cannot compute Pack as input #1(zero-based) was expected to be a bfloat16 tensor but is a half tensor [Op:Pack] name: stack",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "E027",
+      "input_index": 29,
+      "field": "target_error",
+      "error": {
+        "message": "cannot compute Pack as input #1(zero-based) was expected to be a bfloat16 tensor but is a half tensor [Op:Pack] name: stack",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "E027",
+      "input_index": 30,
+      "field": "target_error",
+      "error": {
+        "message": "cannot compute Pack as input #1(zero-based) was expected to be a bfloat16 tensor but is a half tensor [Op:Pack] name: stack",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "E027",
+      "input_index": 31,
+      "field": "target_error",
+      "error": {
+        "message": "cannot compute Pack as input #1(zero-based) was expected to be a bfloat16 tensor but is a half tensor [Op:Pack] name: stack",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "E027",
+      "input_index": 38,
+      "field": "target_error",
+      "error": {
+        "message": "cannot compute Pack as input #1(zero-based) was expected to be a half tensor but is a float tensor [Op:Pack] name: stack",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "E027",
+      "input_index": 39,
+      "field": "target_error",
+      "error": {
+        "message": "cannot compute Pack as input #1(zero-based) was expected to be a bfloat16 tensor but is a double tensor [Op:Pack] name: stack",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "E027",
+      "input_index": 40,
+      "field": "target_error",
+      "error": {
+        "message": "cannot compute Pack as input #1(zero-based) was expected to be a bfloat16 tensor but is a double tensor [Op:Pack] name: stack",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "E027",
+      "input_index": 41,
+      "field": "target_error",
+      "error": {
+        "message": "cannot compute Pack as input #1(zero-based) was expected to be a float tensor but is a double tensor [Op:Pack] name: stack",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "E027",
+      "input_index": 43,
+      "field": "target_error",
+      "error": {
+        "message": "cannot compute Pack as input #1(zero-based) was expected to be a float tensor but is a double tensor [Op:Pack] name: stack",
+        "type": "InvalidArgumentError"
+      }
+    },
+    {
+      "candidate": "E029",
+      "input_index": 0,
+      "field": "target_error",
+      "error": {
+        "message": "Attempt to convert a value (None) with an unsupported type (<class 'NoneType'>) to a Tensor.",
+        "type": "ValueError"
+      }
+    },
+    {
+      "candidate": "E029",
+      "input_index": 1,
+      "field": "target_error",
+      "error": {
+        "message": "Attempt to convert a value (None) with an unsupported type (<class 'NoneType'>) to a Tensor.",
+        "type": "ValueError"
+      }
+    },
+    {
+      "candidate": "E029",
+      "input_index": 2,
+      "field": "target_error",
+      "error": {
+        "message": "Attempt to convert a value (None) with an unsupported type (<class 'NoneType'>) to a Tensor.",
+        "type": "ValueError"
+      }
+    },
+    {
+      "candidate": "E029",
+      "input_index": 4,
+      "field": "target_error",
+      "error": {
+        "message": "Attempt to convert a value (None) with an unsupported type (<class 'NoneType'>) to a Tensor.",
+        "type": "ValueError"
+      }
+    },
+    {
+      "candidate": "E029",
+      "input_index": 5,
+      "field": "target_error",
+      "error": {
+        "message": "Attempt to convert a value (None) with an unsupported type (<class 'NoneType'>) to a Tensor.",
+        "type": "ValueError"
+      }
+    },
+    {
+      "candidate": "E029",
+      "input_index": 6,
+      "field": "target_error",
+      "error": {
+        "message": "Attempt to convert a value (None) with an unsupported type (<class 'NoneType'>) to a Tensor.",
+        "type": "ValueError"
+      }
+    },
+    {
+      "candidate": "E029",
+      "input_index": 7,
+      "field": "target_error",
+      "error": {
+        "message": "Attempt to convert a value (None) with an unsupported type (<class 'NoneType'>) to a Tensor.",
+        "type": "ValueError"
+      }
+    },
+    {
+      "candidate": "E029",
+      "input_index": 8,
+      "field": "target_error",
+      "error": {
+        "message": "Attempt to convert a value (None) with an unsupported type (<class 'NoneType'>) to a Tensor.",
+        "type": "ValueError"
+      }
+    },
+    {
+      "candidate": "E029",
+      "input_index": 9,
+      "field": "target_error",
+      "error": {
+        "message": "Attempt to convert a value (None) with an unsupported type (<class 'NoneType'>) to a Tensor.",
+        "type": "ValueError"
+      }
+    },
+    {
+      "candidate": "E029",
+      "input_index": 10,
+      "field": "target_error",
+      "error": {
+        "message": "Attempt to convert a value (None) with an unsupported type (<class 'NoneType'>) to a Tensor.",
+        "type": "ValueError"
+      }
+    },
+    {
+      "candidate": "E029",
+      "input_index": 11,
+      "field": "target_error",
+      "error": {
+        "message": "Attempt to convert a value (None) with an unsupported type (<class 'NoneType'>) to a Tensor.",
+        "type": "ValueError"
+      }
+    },
+    {
+      "candidate": "E029",
+      "input_index": 12,
+      "field": "target_error",
+      "error": {
+        "message": "Attempt to convert a value (None) with an unsupported type (<class 'NoneType'>) to a Tensor.",
+        "type": "ValueError"
+      }
+    },
+    {
+      "candidate": "E029",
+      "input_index": 13,
+      "field": "target_error",
+      "error": {
+        "message": "Attempt to convert a value (None) with an unsupported type (<class 'NoneType'>) to a Tensor.",
+        "type": "ValueError"
+      }
+    },
+    {
+      "candidate": "E029",
+      "input_index": 14,
+      "field": "target_error",
+      "error": {
+        "message": "Attempt to convert a value (None) with an unsupported type (<class 'NoneType'>) to a Tensor.",
+        "type": "ValueError"
+      }
+    },
+    {
+      "candidate": "E029",
+      "input_index": 15,
+      "field": "target_error",
+      "error": {
+        "message": "Attempt to convert a value (None) with an unsupported type (<class 'NoneType'>) to a Tensor.",
+        "type": "ValueError"
+      }
+    },
+    {
+      "candidate": "E029",
+      "input_index": 16,
+      "field": "target_error",
+      "error": {
+        "message": "Attempt to convert a value (None) with an unsupported type (<class 'NoneType'>) to a Tensor.",
+        "type": "ValueError"
+      }
+    },
+    {
+      "candidate": "E029",
+      "input_index": 17,
+      "field": "target_error",
+      "error": {
+        "message": "Attempt to convert a value (None) with an unsupported type (<class 'NoneType'>) to a Tensor.",
+        "type": "ValueError"
+      }
+    },
+    {
+      "candidate": "E029",
+      "input_index": 19,
+      "field": "target_error",
+      "error": {
+        "message": "Attempt to convert a value (None) with an unsupported type (<class 'NoneType'>) to a Tensor.",
+        "type": "ValueError"
+      }
+    },
+    {
+      "candidate": "E029",
+      "input_index": 21,
+      "field": "target_error",
+      "error": {
+        "message": "Attempt to convert a value (None) with an unsupported type (<class 'NoneType'>) to a Tensor.",
+        "type": "ValueError"
+      }
+    },
+    {
+      "candidate": "E029",
+      "input_index": 23,
+      "field": "target_error",
+      "error": {
+        "message": "Attempt to convert a value (None) with an unsupported type (<class 'NoneType'>) to a Tensor.",
+        "type": "ValueError"
+      }
+    },
+    {
+      "candidate": "E029",
+      "input_index": 24,
+      "field": "target_error",
+      "error": {
+        "message": "Attempt to convert a value (None) with an unsupported type (<class 'NoneType'>) to a Tensor.",
+        "type": "ValueError"
+      }
+    },
+    {
+      "candidate": "E029",
+      "input_index": 25,
+      "field": "target_error",
+      "error": {
+        "message": "Attempt to convert a value (None) with an unsupported type (<class 'NoneType'>) to a Tensor.",
+        "type": "ValueError"
+      }
+    },
+    {
+      "candidate": "E029",
+      "input_index": 27,
+      "field": "target_error",
+      "error": {
+        "message": "Attempt to convert a value (None) with an unsupported type (<class 'NoneType'>) to a Tensor.",
+        "type": "ValueError"
+      }
+    },
+    {
+      "candidate": "E029",
+      "input_index": 28,
+      "field": "target_error",
+      "error": {
+        "message": "Attempt to convert a value (None) with an unsupported type (<class 'NoneType'>) to a Tensor.",
+        "type": "ValueError"
+      }
+    },
+    {
+      "candidate": "E029",
+      "input_index": 29,
+      "field": "target_error",
+      "error": {
+        "message": "Attempt to convert a value (None) with an unsupported type (<class 'NoneType'>) to a Tensor.",
+        "type": "ValueError"
+      }
+    },
+    {
+      "candidate": "E029",
+      "input_index": 30,
+      "field": "target_error",
+      "error": {
+        "message": "Attempt to convert a value (None) with an unsupported type (<class 'NoneType'>) to a Tensor.",
+        "type": "ValueError"
+      }
+    },
+    {
+      "candidate": "E029",
+      "input_index": 31,
+      "field": "target_error",
+      "error": {
+        "message": "Attempt to convert a value (None) with an unsupported type (<class 'NoneType'>) to a Tensor.",
+        "type": "ValueError"
+      }
+    },
+    {
+      "candidate": "E029",
+      "input_index": 32,
+      "field": "target_error",
+      "error": {
+        "message": "Attempt to convert a value (None) with an unsupported type (<class 'NoneType'>) to a Tensor.",
+        "type": "ValueError"
+      }
+    },
+    {
+      "candidate": "E029",
+      "input_index": 33,
+      "field": "target_error",
+      "error": {
+        "message": "Attempt to convert a value (None) with an unsupported type (<class 'NoneType'>) to a Tensor.",
+        "type": "ValueError"
+      }
+    },
+    {
+      "candidate": "E029",
+      "input_index": 34,
+      "field": "target_error",
+      "error": {
+        "message": "Attempt to convert a value (None) with an unsupported type (<class 'NoneType'>) to a Tensor.",
+        "type": "ValueError"
+      }
+    },
+    {
+      "candidate": "E029",
+      "input_index": 35,
+      "field": "target_error",
+      "error": {
+        "message": "Attempt to convert a value (None) with an unsupported type (<class 'NoneType'>) to a Tensor.",
+        "type": "ValueError"
+      }
+    },
+    {
+      "candidate": "E029",
+      "input_index": 36,
+      "field": "target_error",
+      "error": {
+        "message": "Attempt to convert a value (None) with an unsupported type (<class 'NoneType'>) to a Tensor.",
+        "type": "ValueError"
+      }
+    },
+    {
+      "candidate": "E029",
+      "input_index": 37,
+      "field": "target_error",
+      "error": {
+        "message": "Attempt to convert a value (None) with an unsupported type (<class 'NoneType'>) to a Tensor.",
+        "type": "ValueError"
+      }
+    },
+    {
+      "candidate": "E029",
+      "input_index": 38,
+      "field": "target_error",
+      "error": {
+        "message": "Attempt to convert a value (None) with an unsupported type (<class 'NoneType'>) to a Tensor.",
+        "type": "ValueError"
+      }
+    },
+    {
+      "candidate": "E029",
+      "input_index": 39,
+      "field": "target_error",
+      "error": {
+        "message": "Attempt to convert a value (None) with an unsupported type (<class 'NoneType'>) to a Tensor.",
+        "type": "ValueError"
+      }
+    },
+    {
+      "candidate": "E029",
+      "input_index": 40,
+      "field": "target_error",
+      "error": {
+        "message": "Attempt to convert a value (None) with an unsupported type (<class 'NoneType'>) to a Tensor.",
+        "type": "ValueError"
+      }
+    },
+    {
+      "candidate": "E029",
+      "input_index": 41,
+      "field": "target_error",
+      "error": {
+        "message": "Attempt to convert a value (None) with an unsupported type (<class 'NoneType'>) to a Tensor.",
+        "type": "ValueError"
+      }
+    },
+    {
+      "candidate": "E029",
+      "input_index": 42,
+      "field": "target_error",
+      "error": {
+        "message": "Attempt to convert a value (None) with an unsupported type (<class 'NoneType'>) to a Tensor.",
+        "type": "ValueError"
+      }
+    },
+    {
+      "candidate": "E029",
+      "input_index": 43,
+      "field": "target_error",
+      "error": {
+        "message": "Attempt to convert a value (None) with an unsupported type (<class 'NoneType'>) to a Tensor.",
+        "type": "ValueError"
+      }
+    },
+    {
+      "candidate": "E029",
+      "input_index": 44,
+      "field": "target_error",
+      "error": {
+        "message": "Attempt to convert a value (None) with an unsupported type (<class 'NoneType'>) to a Tensor.",
+        "type": "ValueError"
+      }
+    },
+    {
+      "candidate": "E029",
+      "input_index": 45,
+      "field": "target_error",
+      "error": {
+        "message": "Attempt to convert a value (None) with an unsupported type (<class 'NoneType'>) to a Tensor.",
+        "type": "ValueError"
+      }
+    },
+    {
+      "candidate": "E029",
+      "input_index": 46,
+      "field": "target_error",
+      "error": {
+        "message": "Attempt to convert a value (None) with an unsupported type (<class 'NoneType'>) to a Tensor.",
+        "type": "ValueError"
+      }
+    },
+    {
+      "candidate": "E029",
+      "input_index": 47,
+      "field": "target_error",
+      "error": {
+        "message": "Attempt to convert a value (None) with an unsupported type (<class 'NoneType'>) to a Tensor.",
+        "type": "ValueError"
+      }
+    },
+    {
+      "candidate": "H007",
+      "input_index": 0,
+      "field": "target_error",
+      "error": {
+        "message": "Please look up dimensions by name, got: name = None.",
+        "type": "RuntimeError"
+      }
+    },
+    {
+      "candidate": "H007",
+      "input_index": 1,
+      "field": "target_error",
+      "error": {
+        "message": "Please look up dimensions by name, got: name = None.",
+        "type": "RuntimeError"
+      }
+    },
+    {
+      "candidate": "H007",
+      "input_index": 2,
+      "field": "target_error",
+      "error": {
+        "message": "Please look up dimensions by name, got: name = None.",
+        "type": "RuntimeError"
+      }
+    },
+    {
+      "candidate": "H007",
+      "input_index": 3,
+      "field": "target_error",
+      "error": {
+        "message": "Please look up dimensions by name, got: name = None.",
+        "type": "RuntimeError"
+      }
+    },
+    {
+      "candidate": "H007",
+      "input_index": 4,
+      "field": "target_error",
+      "error": {
+        "message": "Please look up dimensions by name, got: name = None.",
+        "type": "RuntimeError"
+      }
+    },
+    {
+      "candidate": "H007",
+      "input_index": 5,
+      "field": "target_error",
+      "error": {
+        "message": "Please look up dimensions by name, got: name = None.",
+        "type": "RuntimeError"
+      }
+    },
+    {
+      "candidate": "H007",
+      "input_index": 6,
+      "field": "target_error",
+      "error": {
+        "message": "Please look up dimensions by name, got: name = None.",
+        "type": "RuntimeError"
+      }
+    },
+    {
+      "candidate": "H007",
+      "input_index": 7,
+      "field": "target_error",
+      "error": {
+        "message": "Please look up dimensions by name, got: name = None.",
+        "type": "RuntimeError"
+      }
+    },
+    {
+      "candidate": "H007",
+      "input_index": 8,
+      "field": "target_error",
+      "error": {
+        "message": "Please look up dimensions by name, got: name = None.",
+        "type": "RuntimeError"
+      }
+    },
+    {
+      "candidate": "H007",
+      "input_index": 9,
+      "field": "target_error",
+      "error": {
+        "message": "Please look up dimensions by name, got: name = None.",
+        "type": "RuntimeError"
+      }
+    },
+    {
+      "candidate": "H007",
+      "input_index": 10,
+      "field": "target_error",
+      "error": {
+        "message": "Please look up dimensions by name, got: name = None.",
+        "type": "RuntimeError"
+      }
+    },
+    {
+      "candidate": "H007",
+      "input_index": 11,
+      "field": "target_error",
+      "error": {
+        "message": "Please look up dimensions by name, got: name = None.",
+        "type": "RuntimeError"
+      }
+    },
+    {
+      "candidate": "H007",
+      "input_index": 12,
+      "field": "target_error",
+      "error": {
+        "message": "Please look up dimensions by name, got: name = None.",
+        "type": "RuntimeError"
+      }
+    },
+    {
+      "candidate": "H007",
+      "input_index": 13,
+      "field": "target_error",
+      "error": {
+        "message": "Please look up dimensions by name, got: name = None.",
+        "type": "RuntimeError"
+      }
+    },
+    {
+      "candidate": "H007",
+      "input_index": 14,
+      "field": "target_error",
+      "error": {
+        "message": "Please look up dimensions by name, got: name = None.",
+        "type": "RuntimeError"
+      }
+    },
+    {
+      "candidate": "H007",
+      "input_index": 15,
+      "field": "target_error",
+      "error": {
+        "message": "Please look up dimensions by name, got: name = None.",
+        "type": "RuntimeError"
+      }
+    },
+    {
+      "candidate": "H007",
+      "input_index": 16,
+      "field": "target_error",
+      "error": {
+        "message": "Please look up dimensions by name, got: name = None.",
+        "type": "RuntimeError"
+      }
+    },
+    {
+      "candidate": "H007",
+      "input_index": 17,
+      "field": "target_error",
+      "error": {
+        "message": "Please look up dimensions by name, got: name = None.",
+        "type": "RuntimeError"
+      }
+    },
+    {
+      "candidate": "H007",
+      "input_index": 18,
+      "field": "target_error",
+      "error": {
+        "message": "Please look up dimensions by name, got: name = None.",
+        "type": "RuntimeError"
+      }
+    },
+    {
+      "candidate": "H007",
+      "input_index": 19,
+      "field": "target_error",
+      "error": {
+        "message": "Please look up dimensions by name, got: name = None.",
+        "type": "RuntimeError"
+      }
+    },
+    {
+      "candidate": "H007",
+      "input_index": 20,
+      "field": "target_error",
+      "error": {
+        "message": "Please look up dimensions by name, got: name = None.",
+        "type": "RuntimeError"
+      }
+    },
+    {
+      "candidate": "H007",
+      "input_index": 21,
+      "field": "target_error",
+      "error": {
+        "message": "Please look up dimensions by name, got: name = None.",
+        "type": "RuntimeError"
+      }
+    },
+    {
+      "candidate": "H007",
+      "input_index": 22,
+      "field": "target_error",
+      "error": {
+        "message": "Please look up dimensions by name, got: name = None.",
+        "type": "RuntimeError"
+      }
+    },
+    {
+      "candidate": "H007",
+      "input_index": 23,
+      "field": "target_error",
+      "error": {
+        "message": "Please look up dimensions by name, got: name = None.",
+        "type": "RuntimeError"
+      }
+    },
+    {
+      "candidate": "H007",
+      "input_index": 24,
+      "field": "target_error",
+      "error": {
+        "message": "Please look up dimensions by name, got: name = None.",
+        "type": "RuntimeError"
+      }
+    },
+    {
+      "candidate": "H007",
+      "input_index": 25,
+      "field": "target_error",
+      "error": {
+        "message": "Please look up dimensions by name, got: name = None.",
+        "type": "RuntimeError"
+      }
+    },
+    {
+      "candidate": "H007",
+      "input_index": 26,
+      "field": "target_error",
+      "error": {
+        "message": "Please look up dimensions by name, got: name = None.",
+        "type": "RuntimeError"
+      }
+    },
+    {
+      "candidate": "H007",
+      "input_index": 27,
+      "field": "target_error",
+      "error": {
+        "message": "Please look up dimensions by name, got: name = None.",
+        "type": "RuntimeError"
+      }
+    },
+    {
+      "candidate": "H007",
+      "input_index": 28,
+      "field": "target_error",
+      "error": {
+        "message": "Please look up dimensions by name, got: name = None.",
+        "type": "RuntimeError"
+      }
+    },
+    {
+      "candidate": "H007",
+      "input_index": 29,
+      "field": "target_error",
+      "error": {
+        "message": "Please look up dimensions by name, got: name = None.",
+        "type": "RuntimeError"
+      }
+    },
+    {
+      "candidate": "H007",
+      "input_index": 30,
+      "field": "target_error",
+      "error": {
+        "message": "Please look up dimensions by name, got: name = None.",
+        "type": "RuntimeError"
+      }
+    },
+    {
+      "candidate": "H007",
+      "input_index": 31,
+      "field": "target_error",
+      "error": {
+        "message": "Please look up dimensions by name, got: name = None.",
+        "type": "RuntimeError"
+      }
+    },
+    {
+      "candidate": "H007",
+      "input_index": 32,
+      "field": "target_error",
+      "error": {
+        "message": "Please look up dimensions by name, got: name = None.",
+        "type": "RuntimeError"
+      }
+    },
+    {
+      "candidate": "H007",
+      "input_index": 33,
+      "field": "target_error",
+      "error": {
+        "message": "Please look up dimensions by name, got: name = None.",
+        "type": "RuntimeError"
+      }
+    },
+    {
+      "candidate": "H007",
+      "input_index": 34,
+      "field": "target_error",
+      "error": {
+        "message": "Please look up dimensions by name, got: name = None.",
+        "type": "RuntimeError"
+      }
+    },
+    {
+      "candidate": "H007",
+      "input_index": 35,
+      "field": "target_error",
+      "error": {
+        "message": "Please look up dimensions by name, got: name = None.",
+        "type": "RuntimeError"
+      }
+    },
+    {
+      "candidate": "H007",
+      "input_index": 36,
+      "field": "target_error",
+      "error": {
+        "message": "Please look up dimensions by name, got: name = None.",
+        "type": "RuntimeError"
+      }
+    },
+    {
+      "candidate": "H007",
+      "input_index": 37,
+      "field": "target_error",
+      "error": {
+        "message": "Please look up dimensions by name, got: name = None.",
+        "type": "RuntimeError"
+      }
+    },
+    {
+      "candidate": "H007",
+      "input_index": 38,
+      "field": "target_error",
+      "error": {
+        "message": "Please look up dimensions by name, got: name = None.",
+        "type": "RuntimeError"
+      }
+    },
+    {
+      "candidate": "H007",
+      "input_index": 39,
+      "field": "target_error",
+      "error": {
+        "message": "Please look up dimensions by name, got: name = None.",
+        "type": "RuntimeError"
+      }
+    },
+    {
+      "candidate": "H007",
+      "input_index": 40,
+      "field": "target_error",
+      "error": {
+        "message": "Please look up dimensions by name, got: name = None.",
+        "type": "RuntimeError"
+      }
+    },
+    {
+      "candidate": "H007",
+      "input_index": 41,
+      "field": "target_error",
+      "error": {
+        "message": "Please look up dimensions by name, got: name = None.",
+        "type": "RuntimeError"
+      }
+    },
+    {
+      "candidate": "H007",
+      "input_index": 42,
+      "field": "target_error",
+      "error": {
+        "message": "Please look up dimensions by name, got: name = None.",
+        "type": "RuntimeError"
+      }
+    },
+    {
+      "candidate": "H007",
+      "input_index": 43,
+      "field": "target_error",
+      "error": {
+        "message": "Please look up dimensions by name, got: name = None.",
+        "type": "RuntimeError"
+      }
+    },
+    {
+      "candidate": "H007",
+      "input_index": 44,
+      "field": "target_error",
+      "error": {
+        "message": "Please look up dimensions by name, got: name = None.",
+        "type": "RuntimeError"
+      }
+    },
+    {
+      "candidate": "H007",
+      "input_index": 45,
+      "field": "target_error",
+      "error": {
+        "message": "Please look up dimensions by name, got: name = None.",
+        "type": "RuntimeError"
+      }
+    },
+    {
+      "candidate": "H007",
+      "input_index": 46,
+      "field": "target_error",
+      "error": {
+        "message": "Please look up dimensions by name, got: name = None.",
+        "type": "RuntimeError"
+      }
+    },
+    {
+      "candidate": "H007",
+      "input_index": 47,
+      "field": "target_error",
+      "error": {
+        "message": "Please look up dimensions by name, got: name = None.",
+        "type": "RuntimeError"
+      }
+    },
+    {
+      "candidate": "H011",
+      "input_index": 24,
+      "field": "target_error",
+      "error": {
+        "message": "Promotion for uint16, uint32, uint64 types is not supported, attempted to promote Long and UInt64",
+        "type": "RuntimeError"
+      }
+    },
+    {
+      "candidate": "H012",
+      "input_index": 6,
+      "field": "target_error",
+      "error": {
+        "message": "Sizes of tensors must match except in dimension 2. Expected size 1 but got size 0 for tensor number 1 in the list.",
+        "type": "RuntimeError"
+      }
+    },
+    {
+      "candidate": "H012",
+      "input_index": 8,
+      "field": "target_error",
+      "error": {
+        "message": "Promotion for uint16, uint32, uint64 types is not supported, attempted to promote UInt32 and Long",
+        "type": "RuntimeError"
+      }
+    },
+    {
+      "candidate": "H012",
+      "input_index": 27,
+      "field": "target_error",
+      "error": {
+        "message": "Sizes of tensors must match except in dimension 1. Expected size 2 but got size 1 for tensor number 1 in the list.",
+        "type": "RuntimeError"
+      }
+    },
+    {
+      "candidate": "H012",
+      "input_index": 28,
+      "field": "target_error",
+      "error": {
+        "message": "Sizes of tensors must match except in dimension 1. Expected size 2 but got size 1 for tensor number 1 in the list.",
+        "type": "RuntimeError"
+      }
+    },
+    {
+      "candidate": "H012",
+      "input_index": 29,
+      "field": "target_error",
+      "error": {
+        "message": "Sizes of tensors must match except in dimension 1. Expected size 2 but got size 1 for tensor number 1 in the list.",
+        "type": "RuntimeError"
+      }
+    },
+    {
+      "candidate": "H012",
+      "input_index": 38,
+      "field": "target_error",
+      "error": {
+        "message": "Sizes of tensors must match except in dimension 1. Expected size 2 but got size 1 for tensor number 1 in the list.",
+        "type": "RuntimeError"
+      }
+    },
+    {
+      "candidate": "H012",
+      "input_index": 43,
+      "field": "target_error",
+      "error": {
+        "message": "Sizes of tensors must match except in dimension 1. Expected size 4 but got size 3 for tensor number 1 in the list.",
+        "type": "RuntimeError"
+      }
+    },
+    {
+      "candidate": "H012",
+      "input_index": 44,
+      "field": "target_error",
+      "error": {
+        "message": "Sizes of tensors must match except in dimension 1. Expected size 4 but got size 3 for tensor number 1 in the list.",
+        "type": "RuntimeError"
+      }
+    }
+  ],
+  "limitations": [
+    "Structural integrity and source material consistency do not prove model comprehension or all API preconditions.",
+    "Recorded traces inspected; frameworks were not rerun.",
+    "TDL faithfully reflects bounded adapter obligations, not every original-test intent property."
+  ]
+}

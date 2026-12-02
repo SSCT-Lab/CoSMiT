@@ -1,0 +1,79 @@
+{
+  "job_id": "47073c6721c06686e6e9cb969bf0a31696e497b07a0ce5da018d50312079fcbb",
+  "candidate_id": "E003",
+  "kind": "trace-llm",
+  "input_indices": [
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38
+  ],
+  "prompt_sha256": "ef6a1ab24000bcc3dfe82480c269ae1876c6ca87894114156012a204c35bde0c",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787206.2433326,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"violated\",\"behavior_verdict\":\"violated\",\"intent_verdict\":\"undetermined\",\"reason\":\"Target adapter casts `other` to `input.dtype` before subtracting, so results differ from torch.sub's type promotion. Inputs 19, 21, 23, 31, 35 show target outputs with input dtype (uint8/int16/int32/int8) rather than promoted source dtype (float16/float32/float64/int16). E.g. index 19 target uint8 [255,5,0,4,226,...] vs source float16 [-1,87.5625,...]; index 23 target int32 overflow vs source float64. The value_test dtype assertion would fail for these, so the controlled adapter tests do not preserve the source behavior. Intent (torch.sub semantics) is also not preserved by the cast, but since the claim is about adapter-test preservation and the tests encode source outputs, behavior is violated; intent verdict left undetermined as the frozen oracle is not a human label.\",\"input_indices\":[19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7602,
+      "completion_tokens": 263,
+      "total_tokens": 7865
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "violated",
+    "behavior_verdict": "violated",
+    "intent_verdict": "undetermined",
+    "reason": "Target adapter casts `other` to `input.dtype` before subtracting, so results differ from torch.sub's type promotion. Inputs 19, 21, 23, 31, 35 show target outputs with input dtype (uint8/int16/int32/int8) rather than promoted source dtype (float16/float32/float64/int16). E.g. index 19 target uint8 [255,5,0,4,226,...] vs source float16 [-1,87.5625,...]; index 23 target int32 overflow vs source float64. The value_test dtype assertion would fail for these, so the controlled adapter tests do not preserve the source behavior. Intent (torch.sub semantics) is also not preserved by the cast, but since the claim is about adapter-test preservation and the tests encode source outputs, behavior is violated; intent verdict left undetermined as the frozen oracle is not a human label.",
+    "input_indices": [
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38
+    ]
+  },
+  "seconds": 1.88
+}

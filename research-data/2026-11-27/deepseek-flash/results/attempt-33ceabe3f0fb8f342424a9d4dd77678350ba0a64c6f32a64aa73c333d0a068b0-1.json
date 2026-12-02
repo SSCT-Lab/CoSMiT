@@ -1,0 +1,43 @@
+{
+  "job_id": "33ceabe3f0fb8f342424a9d4dd77678350ba0a64c6f32a64aa73c333d0a068b0",
+  "candidate_id": "E019",
+  "kind": "direct-llm",
+  "input_indices": [
+    46,
+    47
+  ],
+  "prompt_sha256": "5c7a1c50f069096ab0448e02dc6982c60501522f0d25400e9f7f7dc27f9627b2",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787215.7007027,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Both batch inputs (46,47) share identical arguments: a 1x1 bfloat16 array with dim0=dim1=0. Source torch.transpose and target tf.transpose with perm swapping index 0 with itself both return the input unchanged. The adapter converts bfloat16 correctly for both frameworks and compares via value_test with matching dtype/shape. No gradient or sparse mode applies. The recorded source reference is the same 1x1 bfloat16 value, so the target output matches. The controlled adapter faithfully replays these inputs; no defect in the bounded claim.\",\"input_indices\":[46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 3663,
+      "completion_tokens": 154,
+      "total_tokens": 3817
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Both batch inputs (46,47) share identical arguments: a 1x1 bfloat16 array with dim0=dim1=0. Source torch.transpose and target tf.transpose with perm swapping index 0 with itself both return the input unchanged. The adapter converts bfloat16 correctly for both frameworks and compares via value_test with matching dtype/shape. No gradient or sparse mode applies. The recorded source reference is the same 1x1 bfloat16 value, so the target output matches. The controlled adapter faithfully replays these inputs; no defect in the bounded claim.",
+    "input_indices": [
+      46,
+      47
+    ]
+  },
+  "seconds": 1.51
+}

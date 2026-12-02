@@ -1,0 +1,69 @@
+{
+  "job_id": "cd5f9e4dcb1cebea35dc7df1e5ea51a68c6e7943f495aadd8c839e2a8d21fa38",
+  "candidate_id": "D0007",
+  "kind": "intenttester-target-api",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "prompt_sha256": "5e06742c01ced8ed7e39143c2025d29cfb81a7b277a12619a0495c719e8db62a",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795779686.834854,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":false,\"reason\":\"The adapter's sparse-mode branch builds kwargs as {'x': ...}, but the target operation tensorflow_call(input) requires an 'input' keyword, so sparse cases would raise a TypeError. Also, the gradient branch calls fn(x=v) while the operation signature uses 'input', causing an unexpected keyword argument error.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 9143,
+      "completion_tokens": 107,
+      "total_tokens": 9250
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": false,
+    "reason": "The adapter's sparse-mode branch builds kwargs as {'x': ...}, but the target operation tensorflow_call(input) requires an 'input' keyword, so sparse cases would raise a TypeError. Also, the gradient branch calls fn(x=v) while the operation signature uses 'input', causing an unexpected keyword argument error.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  "seconds": 1.142
+}

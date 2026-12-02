@@ -1,0 +1,81 @@
+{
+  "job_id": "9bd6b1082e3c7f00a6c82beac1cdb609d0fabc6a12fae16508139649c00b2187",
+  "candidate_id": "D0047",
+  "kind": "trace-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "prompt_sha256": "3755b7c1f7b6ac6185b5e2d34a2e0e44a4f5cd517750f911dc4b547bf6c24773",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780109.9039872,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 21 assessed inputs are dense-mode log cases. The adapter decodes shared refs, converts to torch/tf, and compares against recorded source outputs via value_test with nan_to_num, so NaN mismatches are tolerated. Observations show source and target outputs matching for every input (including NaN cases and the large-value case at index 2). No sparse or gradient paths are exercised. The bounded claim is that the controlled adapter tests preserve the recorded behavior; this holds. Unadapted frontend modes are out of scope.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7642,
+      "completion_tokens": 178,
+      "total_tokens": 7820
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 21 assessed inputs are dense-mode log cases. The adapter decodes shared refs, converts to torch/tf, and compares against recorded source outputs via value_test with nan_to_num, so NaN mismatches are tolerated. Observations show source and target outputs matching for every input (including NaN cases and the large-value case at index 2). No sparse or gradient paths are exercised. The bounded claim is that the controlled adapter tests preserve the recorded behavior; this holds. Unadapted frontend modes are out of scope.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ]
+  },
+  "seconds": 1.516
+}

@@ -1,0 +1,43 @@
+{
+  "job_id": "64b0938643607936d75957ce970e1d7a288a7ebec6173e562c347b91617754a8",
+  "candidate_id": "D0053",
+  "kind": "trace-llm",
+  "input_indices": [
+    0,
+    1
+  ],
+  "prompt_sha256": "1d6b650b35c2a2fafa7b7ab1c6ac6031e5c91f0fca94697694d3d3f03ce53520",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795783066.387107,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Both controlled inputs (dense index 0, sparse index 1) replay recorded source outputs as expectations. Dense: torch.sign matches tf.math.sign on the given values, gradient zero matches. Sparse: adapter builds sparse input, torch.sign returns sparse with indices/shape matching the recorded reference. value_test tolerances and official_sign shape check pass. No target defect observed within the bounded adapter claim; unadapted frontend modes are out of scope.\",\"input_indices\":[0,1]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 3999,
+      "completion_tokens": 127,
+      "total_tokens": 4126
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Both controlled inputs (dense index 0, sparse index 1) replay recorded source outputs as expectations. Dense: torch.sign matches tf.math.sign on the given values, gradient zero matches. Sparse: adapter builds sparse input, torch.sign returns sparse with indices/shape matching the recorded reference. value_test tolerances and official_sign shape check pass. No target defect observed within the bounded adapter claim; unadapted frontend modes are out of scope.",
+    "input_indices": [
+      0,
+      1
+    ]
+  },
+  "seconds": 1.229
+}

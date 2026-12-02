@@ -1,0 +1,73 @@
+{
+  "job_id": "a79272b95aa51ce4eee87eb813f2ea96c499a1c27cf78934efd7375e5a64221a",
+  "candidate_id": "E019",
+  "kind": "trace-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "prompt_sha256": "7a17d769bb80ccb7ea7fcc8e3b41671f7791bcfa45fd1eb4274ac09b4ab48515",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780488.0509186,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 17 assessed inputs (0-16) are dense transpose cases. The target adapter implements torch.transpose semantics via tf.transpose with a swapped permutation, handling negative dims by normalizing against rank. Recorded observations show source and target outputs match for every input, including negative dims (-1,-1; -2,-1; -2,-2), 0/1 swaps, and multi-dim tensors. The value_test oracle compares dtype/shape and values with configured tolerances; no mismatches appear. Unadapted modes (out buffer identity, inplace/copy, frontend wrappers, precision_mode) are explicitly out of scope. No target defect is evidenced within the bounded claim.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8357,
+      "completion_tokens": 208,
+      "total_tokens": 8565
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 17 assessed inputs (0-16) are dense transpose cases. The target adapter implements torch.transpose semantics via tf.transpose with a swapped permutation, handling negative dims by normalizing against rank. Recorded observations show source and target outputs match for every input, including negative dims (-1,-1; -2,-1; -2,-2), 0/1 swaps, and multi-dim tensors. The value_test oracle compares dtype/shape and values with configured tolerances; no mismatches appear. Unadapted modes (out buffer identity, inplace/copy, frontend wrappers, precision_mode) are explicitly out of scope. No target defect is evidenced within the bounded claim.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ]
+  },
+  "seconds": 1.637
+}

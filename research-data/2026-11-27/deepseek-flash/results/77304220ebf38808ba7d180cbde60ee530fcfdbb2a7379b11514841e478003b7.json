@@ -1,0 +1,41 @@
+{
+  "job_id": "77304220ebf38808ba7d180cbde60ee530fcfdbb2a7379b11514841e478003b7",
+  "candidate_id": "D0034",
+  "kind": "trace-llm",
+  "input_indices": [
+    46
+  ],
+  "prompt_sha256": "438d314e888c46a7739832d11208ea0f65232f0f2d1bbb79f27331f4398dd4e1",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795779990.4117854,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Batch index 46 is a dense complex128 cosh case. The target adapter converts the complex input to torch, calls torch.cosh, and compares against the recorded source reference via value_test with atol=1e-06. The observed target output matches the source reference structure (shape [2,2,1,6,10], complex128, matching real/imag values including inf/nan encodings). No target error is reported. The controlled adapter test faithfully replays the captured input and oracle for this index; unadapted frontend modes are out of scope.\",\"input_indices\":[46]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 14462,
+      "completion_tokens": 150,
+      "total_tokens": 14612
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Batch index 46 is a dense complex128 cosh case. The target adapter converts the complex input to torch, calls torch.cosh, and compares against the recorded source reference via value_test with atol=1e-06. The observed target output matches the source reference structure (shape [2,2,1,6,10], complex128, matching real/imag values including inf/nan encodings). No target error is reported. The controlled adapter test faithfully replays the captured input and oracle for this index; unadapted frontend modes are out of scope.",
+    "input_indices": [
+      46
+    ]
+  },
+  "seconds": 2.803
+}

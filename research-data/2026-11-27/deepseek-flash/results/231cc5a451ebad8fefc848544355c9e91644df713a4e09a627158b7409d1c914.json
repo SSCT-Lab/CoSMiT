@@ -1,0 +1,53 @@
+{
+  "job_id": "231cc5a451ebad8fefc848544355c9e91644df713a4e09a627158b7409d1c914",
+  "candidate_id": "H007",
+  "kind": "intenttester-source-tdl",
+  "input_indices": [
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "ba5093ae92806af827e82bfdea217a957d8191e51521dd4daf3107ab913ac8cc",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795786857.5723152,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"TDL matches the adapter: for indices 40-47 it requires dtype/shape identity via value_test(test_dtypes=True) and value comparison against frozen source references with the shared tolerances (atol 1e-6, rtol null, tolerance_dict null). Scope correctly excludes unimplemented frontend modes.\",\"input_indices\":[40,41,42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 4685,
+      "completion_tokens": 93,
+      "total_tokens": 4778
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "TDL matches the adapter: for indices 40-47 it requires dtype/shape identity via value_test(test_dtypes=True) and value comparison against frozen source references with the shared tolerances (atol 1e-6, rtol null, tolerance_dict null). Scope correctly excludes unimplemented frontend modes.",
+    "input_indices": [
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 1.428
+}

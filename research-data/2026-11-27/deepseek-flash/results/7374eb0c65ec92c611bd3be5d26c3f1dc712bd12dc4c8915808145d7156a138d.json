@@ -1,0 +1,39 @@
+{
+  "job_id": "7374eb0c65ec92c611bd3be5d26c3f1dc712bd12dc4c8915808145d7156a138d",
+  "candidate_id": "D0065",
+  "kind": "intenttester-source-tdl",
+  "input_indices": [
+    46
+  ],
+  "prompt_sha256": "9905a7a2f6d50211006ce5f1339cd067a6d32b8274ba9328266254e24ab789a6",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780042.3054752,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"TDL matches the adapter test: input 46 is the only batch index, and value_test(test_dtypes=True) enforces dtype/shape via assert_same_type_and_shape plus value comparison with the listed tolerances. Scope correctly excludes unimplemented frontend modes.\",\"input_indices\":[46]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 12581,
+      "completion_tokens": 69,
+      "total_tokens": 12650
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "TDL matches the adapter test: input 46 is the only batch index, and value_test(test_dtypes=True) enforces dtype/shape via assert_same_type_and_shape plus value comparison with the listed tolerances. Scope correctly excludes unimplemented frontend modes.",
+    "input_indices": [
+      46
+    ]
+  },
+  "seconds": 0.904
+}

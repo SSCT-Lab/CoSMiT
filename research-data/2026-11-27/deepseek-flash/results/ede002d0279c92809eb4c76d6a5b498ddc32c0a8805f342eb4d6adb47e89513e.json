@@ -1,0 +1,39 @@
+{
+  "job_id": "ede002d0279c92809eb4c76d6a5b498ddc32c0a8805f342eb4d6adb47e89513e",
+  "candidate_id": "H007",
+  "kind": "intenttester-target-api",
+  "input_indices": [
+    47
+  ],
+  "prompt_sha256": "1dfc7b4b2dae1318f006ee4fa828154650483115f09efc107d28b8172c9c2035",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795783332.2351143,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"Adapter test code parses and uses APIs consistently: decode/convert/array helpers, value_test signature, torch.prod/tf.reduce_prod invocation, and sparse/gradient branches are syntactically valid. No incorrect API usage found for the assessed batch index 47.\",\"input_indices\":[47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 3574,
+      "completion_tokens": 69,
+      "total_tokens": 3643
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "Adapter test code parses and uses APIs consistently: decode/convert/array helpers, value_test signature, torch.prod/tf.reduce_prod invocation, and sparse/gradient branches are syntactically valid. No incorrect API usage found for the assessed batch index 47.",
+    "input_indices": [
+      47
+    ]
+  },
+  "seconds": 1.038
+}

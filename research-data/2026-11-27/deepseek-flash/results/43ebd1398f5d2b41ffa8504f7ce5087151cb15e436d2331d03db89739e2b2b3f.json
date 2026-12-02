@@ -1,0 +1,51 @@
+{
+  "job_id": "43ebd1398f5d2b41ffa8504f7ce5087151cb15e436d2331d03db89739e2b2b3f",
+  "candidate_id": "D0054",
+  "kind": "intenttester-target-api",
+  "input_indices": [
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "cb155157ebd8c34771489aa14e60648b00296b981a96aa6279b34084d31e80e5",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795784926.831669,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"Adapter test code parses and uses APIs consistently: decode/convert/array helpers handle ndarray, sparse, and bfloat16 cases; value_test signature matches the helper; torch.sin and tf.SparseTensor paths are valid. Batch inputs 41-47 are dense float16/float32 scalars/arrays with matching oracle settings, no syntax or API errors found.\",\"input_indices\":[41,42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 3996,
+      "completion_tokens": 101,
+      "total_tokens": 4097
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "Adapter test code parses and uses APIs consistently: decode/convert/array helpers handle ndarray, sparse, and bfloat16 cases; value_test signature matches the helper; torch.sin and tf.SparseTensor paths are valid. Batch inputs 41-47 are dense float16/float32 scalars/arrays with matching oracle settings, no syntax or API errors found.",
+    "input_indices": [
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 1.318
+}

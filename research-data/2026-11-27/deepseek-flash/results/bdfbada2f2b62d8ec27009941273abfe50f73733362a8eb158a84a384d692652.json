@@ -1,0 +1,83 @@
+{
+  "job_id": "bdfbada2f2b62d8ec27009941273abfe50f73733362a8eb158a84a384d692652",
+  "candidate_id": "H006",
+  "kind": "trace-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+  ],
+  "prompt_sha256": "00a0e478bd41271600b1d0dbcad11f839cc1f28901803a32e00b0a4b0b5d0776",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795782954.965259,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"violated\",\"behavior_verdict\":\"violated\",\"intent_verdict\":\"undetermined\",\"reason\":\"The adapter's value_test enforces dtype equality (test_dtypes=true). Several recorded target outputs differ in dtype from source references: indices 1,2,4,9,17 (int16/int32/int8 vs int64), 10 (int32 vs int64), 11-13 (int32 vs int64), 14-15 (int32 vs int64), 18 (int8 vs int64). These would fail assert_same_type_and_shape, so the controlled target tests do not preserve the recorded source outputs. Additionally, index 10 and 18 target values differ numerically from source references (e.g., 16 vs 16? index10 target [4,16,-48,-144,1008,-5040,...] matches s5; but index18 target differs from s11), indicating genuine behavioral divergence. Intent (whether original frontend semantics were lost) is not established from these samples.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7600,
+      "completion_tokens": 265,
+      "total_tokens": 7865
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "violated",
+    "behavior_verdict": "violated",
+    "intent_verdict": "undetermined",
+    "reason": "The adapter's value_test enforces dtype equality (test_dtypes=true). Several recorded target outputs differ in dtype from source references: indices 1,2,4,9,17 (int16/int32/int8 vs int64), 10 (int32 vs int64), 11-13 (int32 vs int64), 14-15 (int32 vs int64), 18 (int8 vs int64). These would fail assert_same_type_and_shape, so the controlled target tests do not preserve the recorded source outputs. Additionally, index 10 and 18 target values differ numerically from source references (e.g., 16 vs 16? index10 target [4,16,-48,-144,1008,-5040,...] matches s5; but index18 target differs from s11), indicating genuine behavioral divergence. Intent (whether original frontend semantics were lost) is not established from these samples.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ]
+  },
+  "seconds": 3.249
+}

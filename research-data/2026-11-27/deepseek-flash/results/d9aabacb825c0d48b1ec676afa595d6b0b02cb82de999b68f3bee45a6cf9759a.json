@@ -1,0 +1,51 @@
+{
+  "job_id": "d9aabacb825c0d48b1ec676afa595d6b0b02cb82de999b68f3bee45a6cf9759a",
+  "candidate_id": "D0007",
+  "kind": "trace-llm",
+  "input_indices": [
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+  ],
+  "prompt_sha256": "6dd550507b60e97a8907e853c96f84215680892933ff161e2a0063bc079f8fa4",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795784905.544564,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All six assessed inputs (13-18) show source and target outputs matching exactly across three repeats, with no errors. The adapter invokes torch.atan vs tf.math.atan and compares via value_test with recorded source references. Inputs include bfloat16 arrays, scalars, and float64 subnormals; outputs match. No target test failure observed. Unadapted frontend modes are out of scope. Bounded adapter-test preservation claim holds for these indices.\",\"input_indices\":[13,14,15,16,17,18]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 9019,
+      "completion_tokens": 137,
+      "total_tokens": 9156
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All six assessed inputs (13-18) show source and target outputs matching exactly across three repeats, with no errors. The adapter invokes torch.atan vs tf.math.atan and compares via value_test with recorded source references. Inputs include bfloat16 arrays, scalars, and float64 subnormals; outputs match. No target test failure observed. Unadapted frontend modes are out of scope. Bounded adapter-test preservation claim holds for these indices.",
+    "input_indices": [
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ]
+  },
+  "seconds": 1.674
+}

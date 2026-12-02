@@ -1,0 +1,63 @@
+{
+  "job_id": "dfb0f1a5e82776056f94e8c668f6fbacb32542aac268a1fe3a8dca1f2e4b267a",
+  "candidate_id": "H012",
+  "kind": "trace-llm",
+  "input_indices": [
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "464e8a666f131600cf5c844166116fc02f52dd30a734ebec35276c98f02da5b9",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787381.0680296,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"violated\",\"behavior_verdict\":\"violated\",\"intent_verdict\":\"undetermined\",\"reason\":\"Target adapter fails on exclusive+reverse cases (indices 38, 43, 44) with RuntimeError from torch.cat shape mismatch: ones_tensor has size 1 along axis while cumprod[:-1] has size n-1, so cat fails for n>1. Source succeeds and produces correct exclusive-reverse cumprod. This is a genuine target defect in the adapter's exclusive branch, not an invalid test. Dense non-exclusive cases pass. Intent of the original cumprod exclusive/reverse semantics is not preserved by the target implementation, but since intent is a separate claim and the adapter only covers native-output replay, intent is undetermined rather than definitively violated.\",\"input_indices\":[36,37,38,39,40,41,42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 6375,
+      "completion_tokens": 195,
+      "total_tokens": 6570
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "violated",
+    "behavior_verdict": "violated",
+    "intent_verdict": "undetermined",
+    "reason": "Target adapter fails on exclusive+reverse cases (indices 38, 43, 44) with RuntimeError from torch.cat shape mismatch: ones_tensor has size 1 along axis while cumprod[:-1] has size n-1, so cat fails for n>1. Source succeeds and produces correct exclusive-reverse cumprod. This is a genuine target defect in the adapter's exclusive branch, not an invalid test. Dense non-exclusive cases pass. Intent of the original cumprod exclusive/reverse semantics is not preserved by the target implementation, but since intent is a separate claim and the adapter only covers native-output replay, intent is undetermined rather than definitively violated.",
+    "input_indices": [
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 2.434
+}

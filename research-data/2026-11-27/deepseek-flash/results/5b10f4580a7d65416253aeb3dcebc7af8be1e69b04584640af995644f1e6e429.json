@@ -1,0 +1,61 @@
+{
+  "job_id": "5b10f4580a7d65416253aeb3dcebc7af8be1e69b04584640af995644f1e6e429",
+  "candidate_id": "D0043",
+  "kind": "trace-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "prompt_sha256": "75907261b0ae477195a5e8437b070d3af0705f8fdf1f2f09489ae36bcc47dc64",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795786852.1365545,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 11 assessed inputs show source and target outputs matching the recorded source_reference oracles (cosh of tiny negatives -> 1.0, large values -> inf, complex/float32/bfloat16/float64 dtypes preserved). The adapter replays captured inputs and compares native outputs via value_test with dtype/shape checks; observations show no source or target errors and identical outputs across repeats. No target defect is evidenced in this bounded batch. Unadapted frontend modes are out of scope.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 5468,
+      "completion_tokens": 154,
+      "total_tokens": 5622
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 11 assessed inputs show source and target outputs matching the recorded source_reference oracles (cosh of tiny negatives -> 1.0, large values -> inf, complex/float32/bfloat16/float64 dtypes preserved). The adapter replays captured inputs and compares native outputs via value_test with dtype/shape checks; observations show no source or target errors and identical outputs across repeats. No target defect is evidenced in this bounded batch. Unadapted frontend modes are out of scope.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  "seconds": 2.5
+}

@@ -1,0 +1,77 @@
+{
+  "job_id": "51e7c0011b929c1b31a38b24ce710c2bf8e781d75d3ad7ed0800d8e702589384",
+  "candidate_id": "E003",
+  "kind": "trace-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+  ],
+  "prompt_sha256": "f0c1f297ed362e1491e461b77bc53f126ffc88d52cfe1a8a6acce758d37c77ec",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795783313.1402953,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"violated\",\"behavior_verdict\":\"violated\",\"intent_verdict\":\"undetermined\",\"reason\":\"Target adapter casts `other` to `input.dtype` before tf.subtract, while source torch.sub promotes dtypes. Several recorded target outputs diverge from source references: index 2 target -16 vs source -3.4e55; index 6 target [[-56,-55,-7,-53,4],[18,9,-24,-63,38]] vs source [[-56,-56,-7,-53,5],[18,10,-24,-63,38]]; index 18 target uint8 0 vs source float16 0.0136. These are dtype-promotion losses, so the bounded adapter-test preservation claim is violated. Intent (matching torch.sub semantics) is not established as lost from samples alone.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7593,
+      "completion_tokens": 223,
+      "total_tokens": 7816
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "violated",
+    "behavior_verdict": "violated",
+    "intent_verdict": "undetermined",
+    "reason": "Target adapter casts `other` to `input.dtype` before tf.subtract, while source torch.sub promotes dtypes. Several recorded target outputs diverge from source references: index 2 target -16 vs source -3.4e55; index 6 target [[-56,-55,-7,-53,4],[18,9,-24,-63,38]] vs source [[-56,-56,-7,-53,5],[18,10,-24,-63,38]]; index 18 target uint8 0 vs source float16 0.0136. These are dtype-promotion losses, so the bounded adapter-test preservation claim is violated. Intent (matching torch.sub semantics) is not established as lost from samples alone.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ]
+  },
+  "seconds": 1.474
+}

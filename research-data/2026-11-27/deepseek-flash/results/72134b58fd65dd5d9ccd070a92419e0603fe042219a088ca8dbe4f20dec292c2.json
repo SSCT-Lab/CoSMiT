@@ -1,0 +1,65 @@
+{
+  "job_id": "72134b58fd65dd5d9ccd070a92419e0603fe042219a088ca8dbe4f20dec292c2",
+  "candidate_id": "E002",
+  "kind": "direct-llm",
+  "input_indices": [
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "16736fd7176f39e6176b6e9ae5be4bb7e596c030c65f227d7be31373c41919ab",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795782944.2479877,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"The adapter replays the listed dense inputs through torch.add and compares against recorded source references with the shared oracle settings. Spot-checking the arithmetic (int32/int64 wraparound, float64, bfloat16 cases including shared refs) shows the expected values are consistent with elementwise addition, and the adapter's conversion/array handling preserves dtypes and shapes. No target defect is evident in the assessed batch; unadapted frontend modes are out of scope.\",\"input_indices\":[35,36,37,38,39,40,41,42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 4963,
+      "completion_tokens": 151,
+      "total_tokens": 5114
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "The adapter replays the listed dense inputs through torch.add and compares against recorded source references with the shared oracle settings. Spot-checking the arithmetic (int32/int64 wraparound, float64, bfloat16 cases including shared refs) shows the expected values are consistent with elementwise addition, and the adapter's conversion/array handling preserves dtypes and shapes. No target defect is evident in the assessed batch; unadapted frontend modes are out of scope.",
+    "input_indices": [
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 1.273
+}

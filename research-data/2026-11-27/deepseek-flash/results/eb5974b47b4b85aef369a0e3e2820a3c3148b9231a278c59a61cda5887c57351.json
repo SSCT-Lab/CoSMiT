@@ -1,0 +1,77 @@
+{
+  "job_id": "eb5974b47b4b85aef369a0e3e2820a3c3148b9231a278c59a61cda5887c57351",
+  "candidate_id": "D0020",
+  "kind": "trace-llm",
+  "input_indices": [
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42
+  ],
+  "prompt_sha256": "e951b5ad3b5ef9ae24927153aa8e4a89d6ee17837ac1377141ef1ed2d1a79237",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795783314.7770915,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 19 assessed inputs (24-42) replay torch.sigmoid against tf.sigmoid via the shared adapter. Recorded source and target outputs match within the oracle tolerances (rtol null -> dtype tolerance 1e-5, atol 1e-6), including float32/float64/bfloat16 dtypes and shapes. No source or target errors appear. The adapter correctly decodes ndarrays, converts to framework tensors, and compares via value_test. No target test fails, so the bounded preservation claim holds; unadapted frontend modes are out of scope.\",\"input_indices\":[24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7716,
+      "completion_tokens": 190,
+      "total_tokens": 7906
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 19 assessed inputs (24-42) replay torch.sigmoid against tf.sigmoid via the shared adapter. Recorded source and target outputs match within the oracle tolerances (rtol null -> dtype tolerance 1e-5, atol 1e-6), including float32/float64/bfloat16 dtypes and shapes. No source or target errors appear. The adapter correctly decodes ndarrays, converts to framework tensors, and compares via value_test. No target test fails, so the bounded preservation claim holds; unadapted frontend modes are out of scope.",
+    "input_indices": [
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42
+    ]
+  },
+  "seconds": 1.688
+}

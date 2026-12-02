@@ -1,0 +1,81 @@
+{
+  "job_id": "d9cb5066b15c9daa9288d11a68b393c805fb5c64678709bba27eff32dcf025d8",
+  "candidate_id": "H001",
+  "kind": "trace-llm",
+  "input_indices": [
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44
+  ],
+  "prompt_sha256": "6e636f5ee15005de708784d8e60dee83232188c531dfc5c74e9b7f5da78493ba",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795784909.3018541,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"violated\",\"behavior_verdict\":\"violated\",\"intent_verdict\":\"undetermined\",\"reason\":\"Several dense cases show target outputs differing from source references: index 27 int32 overflow values differ from int64 source; index 40 float64 shape [3,1] vs source [3,1] values differ (0.3079972408177169 vs ...696, 41642273294.40137 vs ...137); index 42 dtype int16 vs int64; index 43/44 int16 overflow values differ from int64 source. The adapter's value_test with test_dtypes=true asserts dtype equality, so these fail. The target operation uses tf.reduce_prod which accumulates in input dtype, causing overflow/dtype divergence from torch.prod's int64 accumulation. Thus the bounded adapter-test preservation claim is violated. Intent (whether original frontend semantics intended int64 accumulation) is not established from these samples alone.\",\"input_indices\":[24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7643,
+      "completion_tokens": 243,
+      "total_tokens": 7886
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "violated",
+    "behavior_verdict": "violated",
+    "intent_verdict": "undetermined",
+    "reason": "Several dense cases show target outputs differing from source references: index 27 int32 overflow values differ from int64 source; index 40 float64 shape [3,1] vs source [3,1] values differ (0.3079972408177169 vs ...696, 41642273294.40137 vs ...137); index 42 dtype int16 vs int64; index 43/44 int16 overflow values differ from int64 source. The adapter's value_test with test_dtypes=true asserts dtype equality, so these fail. The target operation uses tf.reduce_prod which accumulates in input dtype, causing overflow/dtype divergence from torch.prod's int64 accumulation. Thus the bounded adapter-test preservation claim is violated. Intent (whether original frontend semantics intended int64 accumulation) is not established from these samples alone.",
+    "input_indices": [
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44
+    ]
+  },
+  "seconds": 2.135
+}

@@ -1,0 +1,71 @@
+{
+  "job_id": "2cd03f816ec96d1d46c0c470043f39dc5b600dd749b5d67aebd1b2141ebd4ad2",
+  "candidate_id": "H009",
+  "kind": "trace-llm",
+  "input_indices": [
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36
+  ],
+  "prompt_sha256": "a2f38a1b2bbd5347e290299b15a3acab2da459a6dbfa241d9b9afe4af9fb8440",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795782958.6842432,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 16 assessed inputs (21-36) show source and target outputs matching within the configured tolerances (rtol null, atol 1e-6, test_dtypes true). Dtype and shape agree in every observation; small float32/float64 discrepancies (e.g. 1.1449e-14 vs 1.0658e-14, 35.14641 vs 35.14641) are within atol. No source or target errors. The adapter correctly decodes shared refs, converts arrays per framework, and applies value_test. The bounded claim covers only these controlled native-output tests; unadapted frontend modes are out of scope. No evidence of preservation failure.\",\"input_indices\":[21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7656,
+      "completion_tokens": 209,
+      "total_tokens": 7865
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 16 assessed inputs (21-36) show source and target outputs matching within the configured tolerances (rtol null, atol 1e-6, test_dtypes true). Dtype and shape agree in every observation; small float32/float64 discrepancies (e.g. 1.1449e-14 vs 1.0658e-14, 35.14641 vs 35.14641) are within atol. No source or target errors. The adapter correctly decodes shared refs, converts arrays per framework, and applies value_test. The bounded claim covers only these controlled native-output tests; unadapted frontend modes are out of scope. No evidence of preservation failure.",
+    "input_indices": [
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36
+    ]
+  },
+  "seconds": 1.811
+}

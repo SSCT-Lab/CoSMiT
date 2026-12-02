@@ -1,0 +1,81 @@
+{
+  "job_id": "0caea478da61073bbffe1d423fe57a764ef97e79c3386b5adb8d45f7706a2236",
+  "candidate_id": "E020",
+  "kind": "trace-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "prompt_sha256": "367d5f2b511320b2515a4c5d836fb6ab56b606ea945969b450189b8ce58b591b",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795786885.7916317,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 21 assessed inputs are dense mode with perm=[0] (or perm [2,1,0] for index 13). The target adapter applies conj() when conjugate=true then permute(*perm); for perm=[0] this is identity, and conj on real arrays is identity, matching source tf.transpose outputs recorded in observations. Index 13 uses perm [2,1,0] with conjugate=true on a real float32 array; conj is a no-op on reals, and transpose matches. Recorded source/target outputs are identical for every input. No sparse or gradient paths are exercised. The adapter faithfully preserves the bounded native-output behavior and intent for these inputs.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8210,
+      "completion_tokens": 213,
+      "total_tokens": 8423
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 21 assessed inputs are dense mode with perm=[0] (or perm [2,1,0] for index 13). The target adapter applies conj() when conjugate=true then permute(*perm); for perm=[0] this is identity, and conj on real arrays is identity, matching source tf.transpose outputs recorded in observations. Index 13 uses perm [2,1,0] with conjugate=true on a real float32 array; conj is a no-op on reals, and transpose matches. Recorded source/target outputs are identical for every input. No sparse or gradient paths are exercised. The adapter faithfully preserves the bounded native-output behavior and intent for these inputs.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ]
+  },
+  "seconds": 2.841
+}

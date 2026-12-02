@@ -1,0 +1,77 @@
+{
+  "job_id": "13c906d8404bf2ae4afee585eaaeb30382588096d9224011add71ab49f224290",
+  "candidate_id": "D0003",
+  "kind": "trace-llm",
+  "input_indices": [
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36
+  ],
+  "prompt_sha256": "4be8b98235ae6167d6186c9d7ec98869401ef1fb4a40656a6249a28a40107b37",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780055.1762023,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 19 assessed inputs (18-36) show source and target outputs matching the recorded source_reference oracles, including nan handling, bfloat16/float32/float64 dtypes, and scalar/shape cases. The adapter correctly decodes shared refs, converts dtypes, and applies value_test with the specified tolerances. No target test fails; behavior and intent are preserved within the bounded controlled adapter scope. Unadapted frontend modes are out of scope.\",\"input_indices\":[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7669,
+      "completion_tokens": 165,
+      "total_tokens": 7834
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 19 assessed inputs (18-36) show source and target outputs matching the recorded source_reference oracles, including nan handling, bfloat16/float32/float64 dtypes, and scalar/shape cases. The adapter correctly decodes shared refs, converts dtypes, and applies value_test with the specified tolerances. No target test fails; behavior and intent are preserved within the bounded controlled adapter scope. Unadapted frontend modes are out of scope.",
+    "input_indices": [
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36
+    ]
+  },
+  "seconds": 1.557
+}

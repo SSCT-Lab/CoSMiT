@@ -1,0 +1,41 @@
+{
+  "job_id": "a7d2d8e1949f66b5b31f89f69f21286b15256669f98ac7f7d438e1f6eb911cd0",
+  "candidate_id": "D0043",
+  "kind": "trace-llm",
+  "input_indices": [
+    47
+  ],
+  "prompt_sha256": "a4475cd30dc02dddb6095d546ac4f065cfc2b4b1ac27efa8b8d3ec1fe0a2340c",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787353.0240543,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Batch index 47 is a dense complex128 cosh case. The target adapter converts the recorded input to torch, calls torch.cosh, and compares against the recorded source reference via value_test with atol=1e-06. The observation shows matching source/target outputs (target_output equals source_reference s0, including shared refs and inf/nan encodings), no source or target errors, and official_sign is false so no shape assertion beyond value_test applies. The adapter faithfully replays the captured input and oracle for this index; no defect in the controlled adapter test is evident.\",\"input_indices\":[47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 14456,
+      "completion_tokens": 154,
+      "total_tokens": 14610
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Batch index 47 is a dense complex128 cosh case. The target adapter converts the recorded input to torch, calls torch.cosh, and compares against the recorded source reference via value_test with atol=1e-06. The observation shows matching source/target outputs (target_output equals source_reference s0, including shared refs and inf/nan encodings), no source or target errors, and official_sign is false so no shape assertion beyond value_test applies. The adapter faithfully replays the captured input and oracle for this index; no defect in the controlled adapter test is evident.",
+    "input_indices": [
+      47
+    ]
+  },
+  "seconds": 1.554
+}

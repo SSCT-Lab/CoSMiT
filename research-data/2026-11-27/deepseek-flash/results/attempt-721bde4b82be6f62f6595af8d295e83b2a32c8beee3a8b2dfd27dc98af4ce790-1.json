@@ -1,0 +1,59 @@
+{
+  "job_id": "721bde4b82be6f62f6595af8d295e83b2a32c8beee3a8b2dfd27dc98af4ce790",
+  "candidate_id": "E026",
+  "kind": "intenttester-target-api",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "prompt_sha256": "46f6260084934ba37e6ed28681f47ef7b78ecd08af6ca59ca5da89c16705f998",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795784894.7948668,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"Adapter test code is syntactically valid and uses APIs correctly: decode/convert/array handle ndarray, sparse, bfloat16, and complex cases; value_test signature matches the helper; torch.cat/tf.concat calls receive valid kwargs. No syntax or API-usage defects found in the assessed batch.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8400,
+      "completion_tokens": 97,
+      "total_tokens": 8497
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "Adapter test code is syntactically valid and uses APIs correctly: decode/convert/array handle ndarray, sparse, bfloat16, and complex cases; value_test signature matches the helper; torch.cat/tf.concat calls receive valid kwargs. No syntax or API-usage defects found in the assessed batch.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  "seconds": 1.172
+}

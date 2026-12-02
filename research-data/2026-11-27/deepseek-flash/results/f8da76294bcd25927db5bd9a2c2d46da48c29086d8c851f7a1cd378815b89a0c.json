@@ -1,0 +1,49 @@
+{
+  "job_id": "f8da76294bcd25927db5bd9a2c2d46da48c29086d8c851f7a1cd378815b89a0c",
+  "candidate_id": "D0032",
+  "kind": "trace-llm",
+  "input_indices": [
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "43ea2b1bf0237402fce93c0052533301510a1021dbbec58796bcd9fc00b401d8",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795786904.9155142,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All five assessed inputs (43-47) replay through the controlled adapter. Dense atan outputs match source references within tolerance: float32 1.5 -> 0.9827937 (torch 0.98279369, within rtol/atol), float16 59552 -> 1.5703125 exact, float32 59551 -> 1.57077956 exact. No errors, dtypes/shapes consistent, no gradient or sparse modes triggered. Adapter faithfully preserves the bounded native-output behavior and intent for these inputs; unadapted frontend modes are out of scope.\",\"input_indices\":[43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 4237,
+      "completion_tokens": 166,
+      "total_tokens": 4403
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All five assessed inputs (43-47) replay through the controlled adapter. Dense atan outputs match source references within tolerance: float32 1.5 -> 0.9827937 (torch 0.98279369, within rtol/atol), float16 59552 -> 1.5703125 exact, float32 59551 -> 1.57077956 exact. No errors, dtypes/shapes consistent, no gradient or sparse modes triggered. Adapter faithfully preserves the bounded native-output behavior and intent for these inputs; unadapted frontend modes are out of scope.",
+    "input_indices": [
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 1.799
+}

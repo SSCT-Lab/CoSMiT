@@ -1,0 +1,43 @@
+{
+  "job_id": "004d416b4eca1a513cc9aef8c72a1690ea24f5c3b54a5edfa09ad195cfe2b7c6",
+  "candidate_id": "D0017",
+  "kind": "trace-llm",
+  "input_indices": [
+    46,
+    47
+  ],
+  "prompt_sha256": "80e61f0c211cecddffe9962f31852fcf2a91c49b9c3123e04791ae888b397571",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787142.0347195,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Both batch inputs (46,47) share identical arguments, oracle settings, and source_reference; observations show source and target outputs equal to the recorded reference with no errors. The adapter invokes tf.negative against torch.negative reference via value_test with matching dtype/shape checks, and the recorded outputs match. No target defect is evidenced for these controlled dense cases; unadapted modes are out of scope.\",\"input_indices\":[46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7774,
+      "completion_tokens": 117,
+      "total_tokens": 7891
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Both batch inputs (46,47) share identical arguments, oracle settings, and source_reference; observations show source and target outputs equal to the recorded reference with no errors. The adapter invokes tf.negative against torch.negative reference via value_test with matching dtype/shape checks, and the recorded outputs match. No target defect is evidenced for these controlled dense cases; unadapted modes are out of scope.",
+    "input_indices": [
+      46,
+      47
+    ]
+  },
+  "seconds": 1.171
+}

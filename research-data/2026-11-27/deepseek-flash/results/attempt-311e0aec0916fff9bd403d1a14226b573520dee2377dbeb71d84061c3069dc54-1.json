@@ -1,0 +1,47 @@
+{
+  "job_id": "311e0aec0916fff9bd403d1a14226b573520dee2377dbeb71d84061c3069dc54",
+  "candidate_id": "H002",
+  "kind": "trace-llm",
+  "input_indices": [
+    36,
+    37,
+    38,
+    39
+  ],
+  "prompt_sha256": "645f8c3a90080975262498ff4731d640a4090735059b227568005955bc6981ec",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787377.8746378,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All four assessed inputs (36-39) are dense matmul cases. The adapter decodes shared refs, converts to torch/tf tensors, and compares against recorded source outputs via value_test with rtol=0.01, atol=1e-6. Observations show source and target outputs match for every input (36: batched 4x5x3 @ 4x3x3; 37/39: 2x3x2 @ 2x2x2; 38: float64 4x3x3 @ 4x3x4). The target operation tf.matmul with 1-D expansion is equivalent to torch.matmul for these batched 3-D/2-D shapes. No gradient or sparse modes are exercised here. The bounded adapter-test preservation claim holds for the listed inputs.\",\"input_indices\":[36,37,38,39]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7666,
+      "completion_tokens": 212,
+      "total_tokens": 7878
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All four assessed inputs (36-39) are dense matmul cases. The adapter decodes shared refs, converts to torch/tf tensors, and compares against recorded source outputs via value_test with rtol=0.01, atol=1e-6. Observations show source and target outputs match for every input (36: batched 4x5x3 @ 4x3x3; 37/39: 2x3x2 @ 2x2x2; 38: float64 4x3x3 @ 4x3x4). The target operation tf.matmul with 1-D expansion is equivalent to torch.matmul for these batched 3-D/2-D shapes. No gradient or sparse modes are exercised here. The bounded adapter-test preservation claim holds for the listed inputs.",
+    "input_indices": [
+      36,
+      37,
+      38,
+      39
+    ]
+  },
+  "seconds": 1.515
+}

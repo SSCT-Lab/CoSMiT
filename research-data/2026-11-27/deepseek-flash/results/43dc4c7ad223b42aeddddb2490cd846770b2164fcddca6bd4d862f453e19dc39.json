@@ -1,0 +1,51 @@
+{
+  "job_id": "43dc4c7ad223b42aeddddb2490cd846770b2164fcddca6bd4d862f453e19dc39",
+  "candidate_id": "H002",
+  "kind": "direct-llm",
+  "input_indices": [
+    28,
+    29,
+    30,
+    31,
+    32,
+    33
+  ],
+  "prompt_sha256": "6b3bceffcc70f81de1f44fb32b3620d5e0653246efd66b80a4edcf068a9b6876",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795786818.402531,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Adapter replays captured inputs through torch.matmul and tf.matmul with matching value_test tolerances; dense matmul shapes are compatible and source_reference values are consistent with the recorded inputs. No sparse/gradient branches triggered for these indices. Unadapted frontend modes are out of scope. No defect found in the bounded adapter-test claim.\",\"input_indices\":[28,29,30,31,32,33]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7920,
+      "completion_tokens": 111,
+      "total_tokens": 8031
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Adapter replays captured inputs through torch.matmul and tf.matmul with matching value_test tolerances; dense matmul shapes are compatible and source_reference values are consistent with the recorded inputs. No sparse/gradient branches triggered for these indices. Unadapted frontend modes are out of scope. No defect found in the bounded adapter-test claim.",
+    "input_indices": [
+      28,
+      29,
+      30,
+      31,
+      32,
+      33
+    ]
+  },
+  "seconds": 1.835
+}

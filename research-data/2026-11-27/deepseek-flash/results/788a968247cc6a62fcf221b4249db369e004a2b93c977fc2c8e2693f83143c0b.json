@@ -1,0 +1,57 @@
+{
+  "job_id": "788a968247cc6a62fcf221b4249db369e004a2b93c977fc2c8e2693f83143c0b",
+  "candidate_id": "D0010",
+  "kind": "direct-llm",
+  "input_indices": [
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "2d10d2b08f45750d4c257c1a2c681b943598b716828c3a25b111422e5de5b11d",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795783048.001687,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Adapter replays captured inputs through tf.cosh and compares to recorded torch.cosh references via value_test with matching tolerances. Inputs cover tiny/huge magnitudes, inf, and shared-ref arrays; decode/convert handle ndarrays and shared refs correctly. No target defect evident in the bounded claim; unadapted frontend modes are out of scope.\",\"input_indices\":[39,40,41,42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 4216,
+      "completion_tokens": 120,
+      "total_tokens": 4336
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Adapter replays captured inputs through tf.cosh and compares to recorded torch.cosh references via value_test with matching tolerances. Inputs cover tiny/huge magnitudes, inf, and shared-ref arrays; decode/convert handle ndarrays and shared refs correctly. No target defect evident in the bounded claim; unadapted frontend modes are out of scope.",
+    "input_indices": [
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 1.454
+}

@@ -1,0 +1,91 @@
+{
+  "job_id": "dccb61d3b5b4e149d313229940bc9c6469598ec2770edfe44176d7d0ae292d98",
+  "candidate_id": "E014",
+  "kind": "intenttester-source-tdl",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26
+  ],
+  "prompt_sha256": "69245836d0a8954fd056f9a0eea9f1897bd0cdb5699fad8a2ad7ca88cb3f002e",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795785722.7217884,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"TDL accurately captures the adapter's intent: for all 27 listed inputs it requires dtype equality, shape equality via assert_same_type_and_shape, and value comparison against frozen source references using the listed tolerances. This matches value_test(test_dtypes=True) and the adapter's replay of captured inputs/outputs.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 6959,
+      "completion_tokens": 129,
+      "total_tokens": 7088
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "TDL accurately captures the adapter's intent: for all 27 listed inputs it requires dtype equality, shape equality via assert_same_type_and_shape, and value comparison against frozen source references using the listed tolerances. This matches value_test(test_dtypes=True) and the adapter's replay of captured inputs/outputs.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26
+    ]
+  },
+  "seconds": 1.716
+}

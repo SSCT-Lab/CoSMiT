@@ -1,0 +1,57 @@
+{
+  "job_id": "8eb39bc0c1fca25f28601d09026a60a3c71ba2db7948f45b42d4d98e7ac9292b",
+  "candidate_id": "D0044",
+  "kind": "direct-llm",
+  "input_indices": [
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "e369a4eadc96d381aaa964d81991e040d82c37e06f5e97903f582b0163a7588f",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795779694.4243684,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Assessed indices 39-47 replay tf.math.exp against torch.exp via the controlled adapter. Inputs cover float16/float32 scalars and arrays, including overflow to inf (59552 in float16, 59551 in float32) and underflow to 0. The recorded source_reference values match expected exp behavior (e.g., exp(1.5)≈4.4817, exp(59552)=inf, exp(-9176)=0). The adapter decodes shared refs, converts dtypes, and uses value_test with dtype/shape checks; official_sign is false so no extra shape assert. No evidence of adapter defect or intent loss in these samples; unadapted frontend modes are out of scope.\",\"input_indices\":[39,40,41,42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 4270,
+      "completion_tokens": 200,
+      "total_tokens": 4470
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Assessed indices 39-47 replay tf.math.exp against torch.exp via the controlled adapter. Inputs cover float16/float32 scalars and arrays, including overflow to inf (59552 in float16, 59551 in float32) and underflow to 0. The recorded source_reference values match expected exp behavior (e.g., exp(1.5)≈4.4817, exp(59552)=inf, exp(-9176)=0). The adapter decodes shared refs, converts dtypes, and uses value_test with dtype/shape checks; official_sign is false so no extra shape assert. No evidence of adapter defect or intent loss in these samples; unadapted frontend modes are out of scope.",
+    "input_indices": [
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 2.309
+}

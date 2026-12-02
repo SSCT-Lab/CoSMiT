@@ -1,0 +1,59 @@
+{
+  "job_id": "2164577c0f3979af7108dccc1b69e6f3e099b450520371b57001b7ca408bc912",
+  "candidate_id": "D0066",
+  "kind": "direct-llm",
+  "input_indices": [
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "a693586b8b359d381d9c27ec49a065b9c3504ec02a94e5b5f89af4a2b2a2cf35",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795783047.5489655,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"The adapter replays captured inputs through torch.sqrt and compares against recorded TensorFlow sqrt outputs using value_test with nan_to_num, so NaN cases (negative inputs) are tolerated and finite values match within tolerance. Dtype/shape checks are applied. The listed inputs (38-47) are dense sqrt cases; sparse/gradient branches are not exercised here. No target defect is evidenced in these controlled tests; unadapted frontend modes are out of scope.\",\"input_indices\":[38,39,40,41,42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 4514,
+      "completion_tokens": 142,
+      "total_tokens": 4656
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "The adapter replays captured inputs through torch.sqrt and compares against recorded TensorFlow sqrt outputs using value_test with nan_to_num, so NaN cases (negative inputs) are tolerated and finite values match within tolerance. Dtype/shape checks are applied. The listed inputs (38-47) are dense sqrt cases; sparse/gradient branches are not exercised here. No target defect is evidenced in these controlled tests; unadapted frontend modes are out of scope.",
+    "input_indices": [
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 1.8
+}

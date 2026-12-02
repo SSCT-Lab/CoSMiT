@@ -1,0 +1,61 @@
+{
+  "job_id": "2fd1d2dca7e79ff0a5659f0165ce01416ecfc1ac927725ca443c9d68e178ce8d",
+  "candidate_id": "D0064",
+  "kind": "intenttester-source-tdl",
+  "input_indices": [
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "7e58890d4be9511f86275795150d9d03fe61cec92ed23d3d4d5b2b251cbeaa70",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795784927.630662,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"TDL matches the adapter: for indices 36-47 it requires dtype/shape equality via value_test(test_dtypes=True) and value comparison against frozen source_reference using the shared oracle settings (atol 1e-6, rtol null, tolerance_dict null). All listed inputs are dense mode, so sparse/gradient branches are irrelevant. Scope correctly excludes unimplemented frontend modes.\",\"input_indices\":[36,37,38,39,40,41,42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 5082,
+      "completion_tokens": 117,
+      "total_tokens": 5199
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "TDL matches the adapter: for indices 36-47 it requires dtype/shape equality via value_test(test_dtypes=True) and value comparison against frozen source_reference using the shared oracle settings (atol 1e-6, rtol null, tolerance_dict null). All listed inputs are dense mode, so sparse/gradient branches are irrelevant. Scope correctly excludes unimplemented frontend modes.",
+    "input_indices": [
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 2.3
+}

@@ -1,0 +1,51 @@
+{
+  "job_id": "91866f96442455bb5b78f65c7d7120d4c448c378386650c7822482d92f8f87eb",
+  "candidate_id": "D0050",
+  "kind": "direct-llm",
+  "input_indices": [
+    38,
+    39,
+    40,
+    41,
+    42,
+    43
+  ],
+  "prompt_sha256": "a442478ee3faa499e1f21a2c9e05e242b0539cbce9d98ce1d20c8c6eec8b6c18",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795786894.632747,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Assessed indices 38-43. Adapter replays captured inputs through tf.math.reciprocal (source) and 1/x (target), comparing to recorded source_reference with rtol/atol 0.001. Inputs cover float32 dense values, a complex128 scalar, and shared complex128 scalars; expected outputs are reciprocals (e.g. 1/0.3333≈3, 1/1e7≈1e-7, 1/6.1e-5≈16384, complex reciprocal of 1.63e308+1.63e308j ≈ 0-0j). The target 1/x matches these within tolerance. No target defect in the bounded adapter claim; unadapted modes are out of scope.\",\"input_indices\":[38,39,40,41,42,43]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 4065,
+      "completion_tokens": 204,
+      "total_tokens": 4269
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Assessed indices 38-43. Adapter replays captured inputs through tf.math.reciprocal (source) and 1/x (target), comparing to recorded source_reference with rtol/atol 0.001. Inputs cover float32 dense values, a complex128 scalar, and shared complex128 scalars; expected outputs are reciprocals (e.g. 1/0.3333≈3, 1/1e7≈1e-7, 1/6.1e-5≈16384, complex reciprocal of 1.63e308+1.63e308j ≈ 0-0j). The target 1/x matches these within tolerance. No target defect in the bounded adapter claim; unadapted modes are out of scope.",
+    "input_indices": [
+      38,
+      39,
+      40,
+      41,
+      42,
+      43
+    ]
+  },
+  "seconds": 1.562
+}

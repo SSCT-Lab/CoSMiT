@@ -1,0 +1,61 @@
+{
+  "job_id": "475931e13552e515060b95fd97a59c07a2ffd3f7735ebccc3e9ce3d6a84ed2da",
+  "candidate_id": "E026",
+  "kind": "direct-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "prompt_sha256": "e714fa3d0b39b168d15743c34e402cc5821ac5c29cfe8427128e568bf0dac277",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795784888.2023501,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Adapter replays captured inputs through tf.concat (source) and torch.cat (target), comparing against recorded source_reference with value_test tolerances. Inputs cover dense concat along axis 0/-1/-2 with complex128, uint32, bfloat16, int32, int64, complex64 dtypes; shapes and dtypes align with concat semantics. No sparse/gradient cases present. Unadapted modes (out buffer, inplace, wrappers, precision_mode) are explicitly out of scope. No evidence of defect in the bounded adapter tests.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8479,
+      "completion_tokens": 168,
+      "total_tokens": 8647
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Adapter replays captured inputs through tf.concat (source) and torch.cat (target), comparing against recorded source_reference with value_test tolerances. Inputs cover dense concat along axis 0/-1/-2 with complex128, uint32, bfloat16, int32, int64, complex64 dtypes; shapes and dtypes align with concat semantics. No sparse/gradient cases present. Unadapted modes (out buffer, inplace, wrappers, precision_mode) are explicitly out of scope. No evidence of defect in the bounded adapter tests.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  "seconds": 1.461
+}

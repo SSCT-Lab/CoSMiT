@@ -1,0 +1,63 @@
+{
+  "job_id": "a0528aa3faa038e8c320c535c37c27857dbc0850923cd7761f3e123d89b66198",
+  "candidate_id": "D0052",
+  "kind": "intenttester-source-tdl",
+  "input_indices": [
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "85a370616f433acb1878de4695d99d5e060d9c3b697890b2cfbf42b98daadae6",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780122.5732615,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"TDL matches the adapter: value_test with test_dtypes=True enforces dtype and shape via assert_same_type_and_shape, and value comparison uses the frozen source_reference with rtol/atol 0.01 from oracle_settings. All listed indices 35-47 are covered.\",\"input_indices\":[35,36,37,38,39,40,41,42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 5226,
+      "completion_tokens": 97,
+      "total_tokens": 5323
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "TDL matches the adapter: value_test with test_dtypes=True enforces dtype and shape via assert_same_type_and_shape, and value comparison uses the frozen source_reference with rtol/atol 0.01 from oracle_settings. All listed indices 35-47 are covered.",
+    "input_indices": [
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 0.992
+}

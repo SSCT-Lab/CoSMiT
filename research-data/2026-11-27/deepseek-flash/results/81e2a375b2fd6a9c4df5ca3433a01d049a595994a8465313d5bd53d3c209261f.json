@@ -1,0 +1,49 @@
+{
+  "job_id": "81e2a375b2fd6a9c4df5ca3433a01d049a595994a8465313d5bd53d3c209261f",
+  "candidate_id": "D0064",
+  "kind": "trace-llm",
+  "input_indices": [
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "1808d0e6e8d742b03cf868cc43844915650a78aba804ddcd7af408f189393fa7",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795785739.9772458,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All five assessed inputs (43-47) replay dense sin cases through the controlled adapter. Recorded observations show source and target outputs matching exactly for float32 (1.5, 59551.0) and float16 (59552.0) inputs, with no errors. The adapter converts inputs, invokes torch.sin, and compares against the recorded source reference via value_test with the shared oracle settings. No sparse, gradient, or official_sign branches are triggered. The unadapted frontend modes are explicitly out of scope. Behavior and intent are preserved for this bounded batch.\",\"input_indices\":[43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 4250,
+      "completion_tokens": 158,
+      "total_tokens": 4408
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All five assessed inputs (43-47) replay dense sin cases through the controlled adapter. Recorded observations show source and target outputs matching exactly for float32 (1.5, 59551.0) and float16 (59552.0) inputs, with no errors. The adapter converts inputs, invokes torch.sin, and compares against the recorded source reference via value_test with the shared oracle settings. No sparse, gradient, or official_sign branches are triggered. The unadapted frontend modes are explicitly out of scope. Behavior and intent are preserved for this bounded batch.",
+    "input_indices": [
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 1.665
+}

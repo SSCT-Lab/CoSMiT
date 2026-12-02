@@ -1,0 +1,63 @@
+{
+  "job_id": "da0b898994b6ade26ec78a4c60dc6e2fb1536307ce63689370dad9d6b664ac46",
+  "candidate_id": "D0034",
+  "kind": "direct-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "prompt_sha256": "cfca00e399b96854cbf0085e301865de93e85c083a1a9e91b737cf66b194e5a0",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795786872.2942853,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Assessed all 12 dense inputs for cosh adapter (tf.cosh vs torch.cosh). Inputs cover complex128, bfloat16, float32, float64 including tiny values, large values producing inf, and a large mixed array. Source references match cosh semantics (cosh(0)=1, cosh(±x)=cosh(x), overflow to inf). Adapter converts dtypes correctly (bfloat16 via float32, complex real/imag), uses value_test with shared tolerance settings, and compares against recorded source outputs. No sparse/gradient cases in this batch. No defect in the controlled adapter tests; behavior and intent preserved for the bounded claim.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8578,
+      "completion_tokens": 193,
+      "total_tokens": 8771
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Assessed all 12 dense inputs for cosh adapter (tf.cosh vs torch.cosh). Inputs cover complex128, bfloat16, float32, float64 including tiny values, large values producing inf, and a large mixed array. Source references match cosh semantics (cosh(0)=1, cosh(±x)=cosh(x), overflow to inf). Adapter converts dtypes correctly (bfloat16 via float32, complex real/imag), uses value_test with shared tolerance settings, and compares against recorded source outputs. No sparse/gradient cases in this batch. No defect in the controlled adapter tests; behavior and intent preserved for the bounded claim.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  "seconds": 1.613
+}

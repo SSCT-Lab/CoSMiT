@@ -1,0 +1,73 @@
+{
+  "job_id": "5e7bcdbe4cf99ae84f86288fbda47e510a878d03b91710582b400a2fc6f813f0",
+  "candidate_id": "E011",
+  "kind": "trace-llm",
+  "input_indices": [
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38
+  ],
+  "prompt_sha256": "9c9d5c5e1936c3a8c4d5b794bdceeab5de7ea1fa1d27008ad5385eda8cdef219",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795786835.3672926,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"violated\",\"behavior_verdict\":\"violated\",\"intent_verdict\":\"undetermined\",\"reason\":\"Indices 26 and 32 use bool inputs. The target adapter casts other to input.dtype and calls tf.minimum, which rejects bool (InvalidArgumentError), while the source torch.minimum returns false. The recorded target_error confirms this failure, so the bounded adapter-test preservation claim is violated for these inputs. Other listed indices match. Intent is undetermined because the bool failure may reflect an unadapted frontend mode rather than lost intent.\",\"input_indices\":[22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7682,
+      "completion_tokens": 155,
+      "total_tokens": 7837
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "violated",
+    "behavior_verdict": "violated",
+    "intent_verdict": "undetermined",
+    "reason": "Indices 26 and 32 use bool inputs. The target adapter casts other to input.dtype and calls tf.minimum, which rejects bool (InvalidArgumentError), while the source torch.minimum returns false. The recorded target_error confirms this failure, so the bounded adapter-test preservation claim is violated for these inputs. Other listed indices match. Intent is undetermined because the bool failure may reflect an unadapted frontend mode rather than lost intent.",
+    "input_indices": [
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38
+    ]
+  },
+  "seconds": 1.701
+}

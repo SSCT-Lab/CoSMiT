@@ -1,0 +1,53 @@
+{
+  "job_id": "98e63c8ec412e2e6941c90de4937513ff34506f3235244bee031d5573988d2ca",
+  "candidate_id": "D0060",
+  "kind": "trace-llm",
+  "input_indices": [
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "dbfaa8ad3cfc4e5bdf402286de7c85d4cccab86e8b1d652cdb22ae0707296244",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780506.0936456,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All seven assessed inputs (41-47) show source and target outputs matching the recorded source_reference expectations under the adapter's value_test. Dense int32, bfloat16 scalar, int8, and zero cases all agree; no errors or mismatches observed. The adapter correctly converts arrays per framework and compares against the frozen oracle. Unadapted frontend modes are out of scope. No evidence of behavioral or intent loss within the bounded claim.\",\"input_indices\":[41,42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 4544,
+      "completion_tokens": 135,
+      "total_tokens": 4679
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All seven assessed inputs (41-47) show source and target outputs matching the recorded source_reference expectations under the adapter's value_test. Dense int32, bfloat16 scalar, int8, and zero cases all agree; no errors or mismatches observed. The adapter correctly converts arrays per framework and compares against the frozen oracle. Unadapted frontend modes are out of scope. No evidence of behavioral or intent loss within the bounded claim.",
+    "input_indices": [
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 1.584
+}

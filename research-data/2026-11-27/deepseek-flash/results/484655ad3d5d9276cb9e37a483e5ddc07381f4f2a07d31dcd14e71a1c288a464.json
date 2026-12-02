@@ -1,0 +1,83 @@
+{
+  "job_id": "484655ad3d5d9276cb9e37a483e5ddc07381f4f2a07d31dcd14e71a1c288a464",
+  "candidate_id": "D0031",
+  "kind": "trace-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+  ],
+  "prompt_sha256": "ad5e04fc6f4a7c063fc911a51daee068159f4ef5cb887a67288307aa664738be",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795783049.6437085,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 22 assessed inputs (0-21) show source and target outputs matching the recorded source_reference within the oracle tolerances; no source/target errors. The adapter correctly replays captured inputs and oracle outputs for tf.asin vs torch.asin, including bfloat16/float16/float64 edge cases. Unadapted frontend modes are out of scope. No evidence of behavioral or intent loss in the bounded claim.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7809,
+      "completion_tokens": 162,
+      "total_tokens": 7971
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 22 assessed inputs (0-21) show source and target outputs matching the recorded source_reference within the oracle tolerances; no source/target errors. The adapter correctly replays captured inputs and oracle outputs for tf.asin vs torch.asin, including bfloat16/float16/float64 edge cases. Unadapted frontend modes are out of scope. No evidence of behavioral or intent loss in the bounded claim.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ]
+  },
+  "seconds": 1.13
+}

@@ -1,0 +1,43 @@
+{
+  "job_id": "2255aa07eefb65e5030eaefe638aa661efc6058f36f5dc1b6a7e2890daaf77d9",
+  "candidate_id": "D0034",
+  "kind": "intenttester-target-tdl-extension",
+  "input_indices": [
+    42,
+    43,
+    44
+  ],
+  "prompt_sha256": "20dadb163000291d18c10632394c97a5b86abf0b5d57160fe5db1dc98696535b",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787146.4544775,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"TDL matches the adapter test: for inputs 42-44 it requires dtype and shape equality via value_test(test_dtypes=True) and value comparison against frozen source references with the listed tolerances. Inputs 43/44 share the same complex inf argument and source reference, consistent with the fixture.\",\"input_indices\":[42,43,44]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 3829,
+      "completion_tokens": 79,
+      "total_tokens": 3908
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "TDL matches the adapter test: for inputs 42-44 it requires dtype and shape equality via value_test(test_dtypes=True) and value comparison against frozen source references with the listed tolerances. Inputs 43/44 share the same complex inf argument and source reference, consistent with the fixture.",
+    "input_indices": [
+      42,
+      43,
+      44
+    ]
+  },
+  "seconds": 0.884
+}

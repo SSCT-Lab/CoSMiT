@@ -1,0 +1,75 @@
+{
+  "job_id": "96544560d78c1b6e2d8debd3f56ea34ad293c6f5c78295422be72690e0cab5f5",
+  "candidate_id": "E030",
+  "kind": "trace-llm",
+  "input_indices": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28
+  ],
+  "prompt_sha256": "0b208ec6bc327869c8122fd192c87ddf99471aebfd8d9d733daab8cd1addde74",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787368.3099344,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"violated\",\"behavior_verdict\":\"violated\",\"intent_verdict\":\"undetermined\",\"reason\":\"Target adapter returns float32 for integer inputs (indices 18-28) while source_reference is int8/int16/int64; value_test with test_dtypes=true asserts dtype equality, so these fail. Also target_operation's clip_value_max = torch.max(clip_value_min, clip_value_max) is a bug (should be max of clip_value_max with -inf), but for these inputs min<=max so results match numerically. The dtype mismatch is a genuine behavioral divergence in the controlled adapter tests, not an unadapted mode. Intent (tf.clip_by_value semantics) is not clearly lost since values match; dtype preservation is part of the tested behavior.\",\"input_indices\":[11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8076,
+      "completion_tokens": 203,
+      "total_tokens": 8279
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "violated",
+    "behavior_verdict": "violated",
+    "intent_verdict": "undetermined",
+    "reason": "Target adapter returns float32 for integer inputs (indices 18-28) while source_reference is int8/int16/int64; value_test with test_dtypes=true asserts dtype equality, so these fail. Also target_operation's clip_value_max = torch.max(clip_value_min, clip_value_max) is a bug (should be max of clip_value_max with -inf), but for these inputs min<=max so results match numerically. The dtype mismatch is a genuine behavioral divergence in the controlled adapter tests, not an unadapted mode. Intent (tf.clip_by_value semantics) is not clearly lost since values match; dtype preservation is part of the tested behavior.",
+    "input_indices": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28
+    ]
+  },
+  "seconds": 2.149
+}

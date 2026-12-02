@@ -1,0 +1,45 @@
+{
+  "job_id": "47d4d0fee617f8f5a373114481b75e1bc9bad3823cd97519e6074fc17e789a40",
+  "candidate_id": "E024",
+  "kind": "direct-llm",
+  "input_indices": [
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "dd90afe7425bb838594bd0147247bca82ad334a9529e3c04476b711fd71da9b0",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795782942.054515,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Indices 45/46 replay identical dense inputs (axis=4 on a [2,2,1,6,10] float64 array) with source_reference shape [2,2,1,6,1,10]; torch unsqueeze(4) yields that shape and values, matching the recorded tf.expand_dims oracle. Index 47 is a scalar 0.333... with axis=0, producing shape [1] matching the reference. The adapter converts inputs, invokes the target operation, and compares against the recorded source output via value_test with the given tolerances; no dtype/shape mismatch is evident. The unadapted modes (out buffer, inplace, wrappers, precision_mode) are outside this batch claim. No target defect is demonstrated in the assessed inputs.\",\"input_indices\":[45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 6928,
+      "completion_tokens": 202,
+      "total_tokens": 7130
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Indices 45/46 replay identical dense inputs (axis=4 on a [2,2,1,6,10] float64 array) with source_reference shape [2,2,1,6,1,10]; torch unsqueeze(4) yields that shape and values, matching the recorded tf.expand_dims oracle. Index 47 is a scalar 0.333... with axis=0, producing shape [1] matching the reference. The adapter converts inputs, invokes the target operation, and compares against the recorded source output via value_test with the given tolerances; no dtype/shape mismatch is evident. The unadapted modes (out buffer, inplace, wrappers, precision_mode) are outside this batch claim. No target defect is demonstrated in the assessed inputs.",
+    "input_indices": [
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 1.856
+}

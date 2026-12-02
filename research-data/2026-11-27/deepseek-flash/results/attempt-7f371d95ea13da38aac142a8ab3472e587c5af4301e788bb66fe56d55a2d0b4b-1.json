@@ -1,0 +1,77 @@
+{
+  "job_id": "7f371d95ea13da38aac142a8ab3472e587c5af4301e788bb66fe56d55a2d0b4b",
+  "candidate_id": "D0067",
+  "kind": "trace-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+  ],
+  "prompt_sha256": "961be8d3f9d2dcd8ad551c0635aa832d38bc7eed8e0cd52cc199af7eb1a67561",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795785721.6307497,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 19 assessed inputs (0-18) show source and target outputs matching the recorded source_reference expectations, including dtype/shape checks via value_test. Dense square semantics (x*x) hold across float16/32/64/bfloat16, including underflow-to-zero, overflow-to-inf, and large-value cases. No sparse or gradient cases present. Adapter correctly decodes shared refs and converts arrays per framework. Unadapted frontend modes are out of scope. No target test failures observed; behavior and intent preserved for the bounded claim.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7845,
+      "completion_tokens": 182,
+      "total_tokens": 8027
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 19 assessed inputs (0-18) show source and target outputs matching the recorded source_reference expectations, including dtype/shape checks via value_test. Dense square semantics (x*x) hold across float16/32/64/bfloat16, including underflow-to-zero, overflow-to-inf, and large-value cases. No sparse or gradient cases present. Adapter correctly decodes shared refs and converts arrays per framework. Unadapted frontend modes are out of scope. No target test failures observed; behavior and intent preserved for the bounded claim.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ]
+  },
+  "seconds": 1.699
+}

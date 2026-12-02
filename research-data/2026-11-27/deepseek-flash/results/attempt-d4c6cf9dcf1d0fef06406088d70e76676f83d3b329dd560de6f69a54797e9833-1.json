@@ -1,0 +1,79 @@
+{
+  "job_id": "d4c6cf9dcf1d0fef06406088d70e76676f83d3b329dd560de6f69a54797e9833",
+  "candidate_id": "D0045",
+  "kind": "trace-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "prompt_sha256": "0318d80908a67b1f8175c004c7ddbdd11d6a60ae25bec45895afb098f5cba409",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787365.5919588,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 20 assessed inputs show source and target outputs matching the recorded source_reference oracles (including inf/nan encodings, bfloat16/float16/float64 dtypes, and shared-ref values). The adapter converts inputs per framework, invokes tf.math.expm1 vs torch.expm1, and applies value_test with the recorded tolerances. No target error or mismatch appears in observations. Unadapted frontend modes are out of scope. The bounded adapter-test preservation claim holds for these inputs.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7943,
+      "completion_tokens": 175,
+      "total_tokens": 8118
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 20 assessed inputs show source and target outputs matching the recorded source_reference oracles (including inf/nan encodings, bfloat16/float16/float64 dtypes, and shared-ref values). The adapter converts inputs per framework, invokes tf.math.expm1 vs torch.expm1, and applies value_test with the recorded tolerances. No target error or mismatch appears in observations. Unadapted frontend modes are out of scope. The bounded adapter-test preservation claim holds for these inputs.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ]
+  },
+  "seconds": 1.869
+}

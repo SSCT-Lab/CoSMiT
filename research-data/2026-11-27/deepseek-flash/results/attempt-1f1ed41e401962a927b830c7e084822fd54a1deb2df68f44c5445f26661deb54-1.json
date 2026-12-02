@@ -1,0 +1,77 @@
+{
+  "job_id": "1f1ed41e401962a927b830c7e084822fd54a1deb2df68f44c5445f26661deb54",
+  "candidate_id": "D0065",
+  "kind": "trace-llm",
+  "input_indices": [
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43
+  ],
+  "prompt_sha256": "de1df38e8637b6c692f4a420fdc16ccf027d4cc4a4c91bb22615901b848fc3ae",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780015.1573458,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 19 assessed inputs (25-43) show source and target outputs matching under the recorded oracle settings; the only apparent discrepancy at input 26 is a signed-zero/imaginary representation difference (-0.0 vs -7.5e-39) that is within tolerance and not a behavioral divergence. The adapter correctly replays captured inputs and compares native outputs via value_test, including dtype/shape checks. No target test fails, and the bounded claim (controlled native-output adapter tests) is upheld. Unadapted frontend modes are out of scope.\",\"input_indices\":[25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7401,
+      "completion_tokens": 181,
+      "total_tokens": 7582
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 19 assessed inputs (25-43) show source and target outputs matching under the recorded oracle settings; the only apparent discrepancy at input 26 is a signed-zero/imaginary representation difference (-0.0 vs -7.5e-39) that is within tolerance and not a behavioral divergence. The adapter correctly replays captured inputs and compares native outputs via value_test, including dtype/shape checks. No target test fails, and the bounded claim (controlled native-output adapter tests) is upheld. Unadapted frontend modes are out of scope.",
+    "input_indices": [
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43
+    ]
+  },
+  "seconds": 2.112
+}

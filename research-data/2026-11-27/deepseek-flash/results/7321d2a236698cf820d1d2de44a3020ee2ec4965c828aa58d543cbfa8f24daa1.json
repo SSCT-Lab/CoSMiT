@@ -1,0 +1,55 @@
+{
+  "job_id": "7321d2a236698cf820d1d2de44a3020ee2ec4965c828aa58d543cbfa8f24daa1",
+  "candidate_id": "D0048",
+  "kind": "direct-llm",
+  "input_indices": [
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "cfbec9353d40c7ed077a4588a8671d678fa9ffa6aa0c6acbb1a1dac8a211c49f",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787364.6960425,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Adapter replays captured inputs through torch.log1p and compares to recorded tf.math.log1p outputs with dtype/shape checks and tolerances. Inputs 40-47 cover float16/float32 dense cases including nan, scalar, and large-value log1p behavior; shared refs resolve to valid arrays. No target defect is evidenced; unadapted frontend modes are out of scope.\",\"input_indices\":[40,41,42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 4206,
+      "completion_tokens": 127,
+      "total_tokens": 4333
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Adapter replays captured inputs through torch.log1p and compares to recorded tf.math.log1p outputs with dtype/shape checks and tolerances. Inputs 40-47 cover float16/float32 dense cases including nan, scalar, and large-value log1p behavior; shared refs resolve to valid arrays. No target defect is evidenced; unadapted frontend modes are out of scope.",
+    "input_indices": [
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 1.792
+}

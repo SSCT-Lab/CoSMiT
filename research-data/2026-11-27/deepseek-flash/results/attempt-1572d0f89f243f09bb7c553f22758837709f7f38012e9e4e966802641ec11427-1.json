@@ -1,0 +1,55 @@
+{
+  "job_id": "1572d0f89f243f09bb7c553f22758837709f7f38012e9e4e966802641ec11427",
+  "candidate_id": "D0040",
+  "kind": "direct-llm",
+  "input_indices": [
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "2d01107c29cfe53550eaff5dbabe6b18826fa43ec2b258f0fb6c476556a74e67",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787128.4047964,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Assessed indices 40-47: adapter decodes shared refs, converts to torch/tf, invokes atan, and compares against recorded source outputs with dtype/shape checks. Inputs are atan values (including large magnitudes saturating to ±pi/2 in float16, and float32 59551 giving ~1.57078), consistent with source_reference. No target defect evident; unadapted frontend modes are out of scope.\",\"input_indices\":[40,41,42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 4208,
+      "completion_tokens": 141,
+      "total_tokens": 4349
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Assessed indices 40-47: adapter decodes shared refs, converts to torch/tf, invokes atan, and compares against recorded source outputs with dtype/shape checks. Inputs are atan values (including large magnitudes saturating to ±pi/2 in float16, and float32 59551 giving ~1.57078), consistent with source_reference. No target defect evident; unadapted frontend modes are out of scope.",
+    "input_indices": [
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 1.75
+}

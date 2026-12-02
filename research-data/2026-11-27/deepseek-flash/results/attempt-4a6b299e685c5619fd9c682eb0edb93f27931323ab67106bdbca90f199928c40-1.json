@@ -1,0 +1,75 @@
+{
+  "job_id": "4a6b299e685c5619fd9c682eb0edb93f27931323ab67106bdbca90f199928c40",
+  "candidate_id": "D0044",
+  "kind": "trace-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+  ],
+  "prompt_sha256": "1bc3c632681e83e85ade1242570cc88742627aca8add7130a073c0f373adf975",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795784907.4270132,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 18 assessed inputs (0-17) show source and target outputs matching within tolerance, including inf handling, bfloat16, float16, float32, float64, and multi-dim cases. The adapter correctly decodes shared refs, converts dtypes, and applies value_test. No target errors or mismatches observed. The bounded claim covers only these controlled native-output tests; unadapted frontend modes are out of scope.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7862,
+      "completion_tokens": 155,
+      "total_tokens": 8017
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 18 assessed inputs (0-17) show source and target outputs matching within tolerance, including inf handling, bfloat16, float16, float32, float64, and multi-dim cases. The adapter correctly decodes shared refs, converts dtypes, and applies value_test. No target errors or mismatches observed. The bounded claim covers only these controlled native-output tests; unadapted frontend modes are out of scope.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ]
+  },
+  "seconds": 1.997
+}

@@ -1,0 +1,63 @@
+{
+  "job_id": "02fff3f22d1c580e928551773a0f93ff2fd3ff6f192c886066e8c63abcf25d20",
+  "candidate_id": "E025",
+  "kind": "trace-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "prompt_sha256": "49ba1b66f7e51cd8acbcb93793f0612446c087afff27202db1b8b439aec4ae2f",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795784909.0001204,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"violated\",\"behavior_verdict\":\"violated\",\"intent_verdict\":\"undetermined\",\"reason\":\"Input 11 (float16 + float64 tensors concatenated) fails on target with InvalidArgumentError: tf.concat requires matching dtypes, while torch.concat promotes. The adapter does not promote dtypes before calling tf.concat, so the target behavior diverges from the source reference for mixed-dtype inputs. Other indices pass. This is a genuine behavioral defect in the adapter's target path, not a test artifact. Intent (whether the original frontend would promote) is not established by these samples, so intent is undetermined.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8470,
+      "completion_tokens": 162,
+      "total_tokens": 8632
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "violated",
+    "behavior_verdict": "violated",
+    "intent_verdict": "undetermined",
+    "reason": "Input 11 (float16 + float64 tensors concatenated) fails on target with InvalidArgumentError: tf.concat requires matching dtypes, while torch.concat promotes. The adapter does not promote dtypes before calling tf.concat, so the target behavior diverges from the source reference for mixed-dtype inputs. Other indices pass. This is a genuine behavioral defect in the adapter's target path, not a test artifact. Intent (whether the original frontend would promote) is not established by these samples, so intent is undetermined.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  "seconds": 1.603
+}

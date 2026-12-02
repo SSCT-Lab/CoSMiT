@@ -1,0 +1,57 @@
+{
+  "job_id": "17684666d57ce305776fdc5d31d6277c1bf8100012acb55cb1fba5f6ed95ad0b",
+  "candidate_id": "E006",
+  "kind": "trace-llm",
+  "input_indices": [
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "bea19bfadeac5e72d9c3a96ffdd47ac317d879b99451358b3e5a69374382639c",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787149.2865644,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All nine assessed inputs (39-47) show source and target outputs matching the recorded source_reference oracles, including bfloat16 inf/-inf cases, scalar float64 products, and subnormal products. The adapter decodes shared refs, converts dtypes, and applies value_test with the recorded tolerances; observations show no source/target errors and identical outputs across repeats. No target test fails, so the bounded adapter-test preservation claim holds. Unadapted frontend modes are out of scope.\",\"input_indices\":[39,40,41,42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 5493,
+      "completion_tokens": 150,
+      "total_tokens": 5643
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All nine assessed inputs (39-47) show source and target outputs matching the recorded source_reference oracles, including bfloat16 inf/-inf cases, scalar float64 products, and subnormal products. The adapter decodes shared refs, converts dtypes, and applies value_test with the recorded tolerances; observations show no source/target errors and identical outputs across repeats. No target test fails, so the bounded adapter-test preservation claim holds. Unadapted frontend modes are out of scope.",
+    "input_indices": [
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 1.681
+}

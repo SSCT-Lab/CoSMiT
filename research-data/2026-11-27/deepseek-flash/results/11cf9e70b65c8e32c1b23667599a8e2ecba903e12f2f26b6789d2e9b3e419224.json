@@ -1,0 +1,63 @@
+{
+  "job_id": "11cf9e70b65c8e32c1b23667599a8e2ecba903e12f2f26b6789d2e9b3e419224",
+  "candidate_id": "E007",
+  "kind": "trace-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "prompt_sha256": "748077bb827f2404e6fb5ee0698feff8b3f50d5afc3c7a0d11b539177bfe0a88",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780493.0715148,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"violated\",\"behavior_verdict\":\"violated\",\"intent_verdict\":\"undetermined\",\"reason\":\"Target adapter casts `other` to `input.dtype` before dividing, while source torch.div promotes dtypes. For integer inputs this truncates the divisor, producing wrong results: index 0 target [0.046875,-0.1071,-0.1081,0.2] vs source [0.00072,-0.00056,-0.00254,-0.00331]; index 3, 6, 8 similarly diverge. Index 5 target 0.00717 vs source 0.0071708990320429045 (float64) also mismatches dtype/value. Index 9 target -0.0 vs source 0.0 passes tolerance but sign differs. These are genuine behavioral regressions in the controlled adapter tests, not test artifacts. Intent (dtype promotion semantics) is plausibly lost but the batch claim is about preservation, so behavior violated suffices.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7860,
+      "completion_tokens": 243,
+      "total_tokens": 8103
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "violated",
+    "behavior_verdict": "violated",
+    "intent_verdict": "undetermined",
+    "reason": "Target adapter casts `other` to `input.dtype` before dividing, while source torch.div promotes dtypes. For integer inputs this truncates the divisor, producing wrong results: index 0 target [0.046875,-0.1071,-0.1081,0.2] vs source [0.00072,-0.00056,-0.00254,-0.00331]; index 3, 6, 8 similarly diverge. Index 5 target 0.00717 vs source 0.0071708990320429045 (float64) also mismatches dtype/value. Index 9 target -0.0 vs source 0.0 passes tolerance but sign differs. These are genuine behavioral regressions in the controlled adapter tests, not test artifacts. Intent (dtype promotion semantics) is plausibly lost but the batch claim is about preservation, so behavior violated suffices.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  "seconds": 1.793
+}

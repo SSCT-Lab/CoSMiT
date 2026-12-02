@@ -1,0 +1,87 @@
+{
+  "job_id": "fcff4ed82e6efe7fa942a7fa5a717415b52d82b046c50c8dc89979f4af9b6773",
+  "candidate_id": "D0012",
+  "kind": "trace-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "prompt_sha256": "7bfbc716c154394b71af08537d1e3cd386c883df6072d84a4488def845de8e77",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795784911.6429722,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"violated\",\"behavior_verdict\":\"violated\",\"intent_verdict\":\"violated\",\"reason\":\"Target operation is tf.exp(input)-1, not expm1. For tiny inputs (e.g. -1.29e-38, -2.45e-308) exp(x)-1 rounds to 0.0, while source expm1 returns the input value. Observations confirm target_output 0.0 vs source_output nonzero for indices 0,1,2,4,7,8,9,11,13-18,20,22,23. The adapter's value_test compares actual target output against source_reference (the expm1 oracle), so these cases fail. This is a genuine behavioral divergence, not a test artifact: the target formula loses precision for small magnitudes, which is exactly what expm1 is designed to avoid. The intent (numerically accurate expm1) is lost. Indices 5,6 (inf), 10,12,19,21 happen to match due to saturation/rounding, but the batch as a whole is violated.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7548,
+      "completion_tokens": 285,
+      "total_tokens": 7833
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "violated",
+    "behavior_verdict": "violated",
+    "intent_verdict": "violated",
+    "reason": "Target operation is tf.exp(input)-1, not expm1. For tiny inputs (e.g. -1.29e-38, -2.45e-308) exp(x)-1 rounds to 0.0, while source expm1 returns the input value. Observations confirm target_output 0.0 vs source_output nonzero for indices 0,1,2,4,7,8,9,11,13-18,20,22,23. The adapter's value_test compares actual target output against source_reference (the expm1 oracle), so these cases fail. This is a genuine behavioral divergence, not a test artifact: the target formula loses precision for small magnitudes, which is exactly what expm1 is designed to avoid. The intent (numerically accurate expm1) is lost. Indices 5,6 (inf), 10,12,19,21 happen to match due to saturation/rounding, but the batch as a whole is violated.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ]
+  },
+  "seconds": 2.018
+}

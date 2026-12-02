@@ -1,0 +1,73 @@
+{
+  "job_id": "647b0ce74c3adea6c31655f19997a9e2210f79779dc4cf964acf6d1dd8c37ac6",
+  "candidate_id": "D0025",
+  "kind": "trace-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "prompt_sha256": "edd9abdf1ecb89de67a0ac864ab0bdaf848a7d7ba070fc96c404d44f1658a8d1",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787128.625471,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 17 assessed inputs (0-16) show source and target outputs matching the recorded source_reference expectations under the adapter's value_test tolerances, including dtype/shape checks. Dense square semantics (x*x) are consistent: e.g. -2.0 -> 4.0, tiny values -> 0.0, large values -> inf where overflow expected. No sparse or gradient cases in this batch. Adapter correctly decodes shared refs and converts dtypes (bfloat16, float16, float64). No target failures observed. Unadapted frontend modes are out of scope.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8103,
+      "completion_tokens": 189,
+      "total_tokens": 8292
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 17 assessed inputs (0-16) show source and target outputs matching the recorded source_reference expectations under the adapter's value_test tolerances, including dtype/shape checks. Dense square semantics (x*x) are consistent: e.g. -2.0 -> 4.0, tiny values -> 0.0, large values -> inf where overflow expected. No sparse or gradient cases in this batch. Adapter correctly decodes shared refs and converts dtypes (bfloat16, float16, float64). No target failures observed. Unadapted frontend modes are out of scope.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ]
+  },
+  "seconds": 3.089
+}

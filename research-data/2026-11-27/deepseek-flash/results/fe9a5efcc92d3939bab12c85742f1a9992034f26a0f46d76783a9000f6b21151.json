@@ -1,0 +1,77 @@
+{
+  "job_id": "fe9a5efcc92d3939bab12c85742f1a9992034f26a0f46d76783a9000f6b21151",
+  "candidate_id": "E029",
+  "kind": "trace-llm",
+  "input_indices": [
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "prompt_sha256": "470e1e03e4702c910fd6c9cf1bfcfd351c4de3b9c9bc692ed42b33a459fa5316",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787369.8382027,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"violated\",\"behavior_verdict\":\"violated\",\"intent_verdict\":\"undetermined\",\"reason\":\"Target adapter fails on all dense cases where min or max is None: tensorflow_call unconditionally casts min and max, and tf.cast(None) raises ValueError (s27). Source torch.clip accepts None bounds, so recorded source outputs succeed while target errors. This is a genuine behavioral regression in the controlled adapter, not a test artifact. Intent (full torch.clip semantics including optional bounds) is not established as lost since the adapter only claims native-output replay, but the bounded behavior claim is violated.\",\"input_indices\":[28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8143,
+      "completion_tokens": 172,
+      "total_tokens": 8315
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "violated",
+    "behavior_verdict": "violated",
+    "intent_verdict": "undetermined",
+    "reason": "Target adapter fails on all dense cases where min or max is None: tensorflow_call unconditionally casts min and max, and tf.cast(None) raises ValueError (s27). Source torch.clip accepts None bounds, so recorded source outputs succeed while target errors. This is a genuine behavioral regression in the controlled adapter, not a test artifact. Intent (full torch.clip semantics including optional bounds) is not established as lost since the adapter only claims native-output replay, but the bounded behavior claim is violated.",
+    "input_indices": [
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46
+    ]
+  },
+  "seconds": 2.063
+}

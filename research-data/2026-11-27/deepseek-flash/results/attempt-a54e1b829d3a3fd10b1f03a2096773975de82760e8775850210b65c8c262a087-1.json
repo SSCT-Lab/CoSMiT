@@ -1,0 +1,41 @@
+{
+  "job_id": "a54e1b829d3a3fd10b1f03a2096773975de82760e8775850210b65c8c262a087",
+  "candidate_id": "D0055",
+  "kind": "direct-llm",
+  "input_indices": [
+    44
+  ],
+  "prompt_sha256": "6150decedb7ced3d4da6f7818ed924e215765770e5b5f62b726079c9325ba8b9",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795779680.4850912,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Batch index 44 is a dense-mode complex128 sinh case. The adapter decodes the recorded input, converts it to the target framework, invokes torch.sinh, and compares against the recorded source reference using the packaged value_test with the listed tolerances. The source reference contains inf/-inf encodings, which the runtime decodes via __float__; the comparison uses nan_to_num and allclose, so infinities are handled consistently. No sparse, gradient, or official_sign checks apply here. The unadapted frontend modes are outside this batch claim. Nothing in the controlled adapter test for index 44 indicates a preservation failure.\",\"input_indices\":[44]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 12288,
+      "completion_tokens": 162,
+      "total_tokens": 12450
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Batch index 44 is a dense-mode complex128 sinh case. The adapter decodes the recorded input, converts it to the target framework, invokes torch.sinh, and compares against the recorded source reference using the packaged value_test with the listed tolerances. The source reference contains inf/-inf encodings, which the runtime decodes via __float__; the comparison uses nan_to_num and allclose, so infinities are handled consistently. No sparse, gradient, or official_sign checks apply here. The unadapted frontend modes are outside this batch claim. Nothing in the controlled adapter test for index 44 indicates a preservation failure.",
+    "input_indices": [
+      44
+    ]
+  },
+  "seconds": 1.608
+}

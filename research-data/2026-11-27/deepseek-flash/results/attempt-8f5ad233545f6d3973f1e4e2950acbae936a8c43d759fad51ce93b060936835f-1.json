@@ -1,0 +1,49 @@
+{
+  "job_id": "8f5ad233545f6d3973f1e4e2950acbae936a8c43d759fad51ce93b060936835f",
+  "candidate_id": "D0016",
+  "kind": "intenttester-source-tdl",
+  "input_indices": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "f42ce2cc278bc65f2668a7b477200d1fab134ec36b37598ece5141122e194336",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780484.647963,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"TDL matches the adapter: for indices 42-47 it requires dtype/shape identity via value_test(test_dtypes=True) and value comparison against frozen source_reference with the shared oracle settings (atol 1e-6, rtol null, tolerance_dict null). Inputs and expectations align with the listed dense neg cases, including scalar bfloat16 and complex64 arrays.\",\"input_indices\":[42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8685,
+      "completion_tokens": 102,
+      "total_tokens": 8787
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "TDL matches the adapter: for indices 42-47 it requires dtype/shape identity via value_test(test_dtypes=True) and value comparison against frozen source_reference with the shared oracle settings (atol 1e-6, rtol null, tolerance_dict null). Inputs and expectations align with the listed dense neg cases, including scalar bfloat16 and complex64 arrays.",
+    "input_indices": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 1.039
+}

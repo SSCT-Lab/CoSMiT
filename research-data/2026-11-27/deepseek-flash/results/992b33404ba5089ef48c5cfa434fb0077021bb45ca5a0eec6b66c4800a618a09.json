@@ -1,0 +1,63 @@
+{
+  "job_id": "992b33404ba5089ef48c5cfa434fb0077021bb45ca5a0eec6b66c4800a618a09",
+  "candidate_id": "E005",
+  "kind": "trace-llm",
+  "input_indices": [
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "d947fb7c465223f483ab940dcd6b7a22bd91ebf5c1a314e1e47588a5cb3736af",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787143.019188,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 12 assessed inputs (36-47) show source and target outputs matching the recorded source_reference within the oracle tolerances, including dtype/shape checks. The adapter's cast-then-multiply reproduces torch.mul semantics for these cases (int/float promotion, complex, zero, negative zero, broadcasting). No target errors observed. Unadapted frontend modes are out of scope. Bounded claim holds for this batch.\",\"input_indices\":[36,37,38,39,40,41,42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 6306,
+      "completion_tokens": 144,
+      "total_tokens": 6450
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 12 assessed inputs (36-47) show source and target outputs matching the recorded source_reference within the oracle tolerances, including dtype/shape checks. The adapter's cast-then-multiply reproduces torch.mul semantics for these cases (int/float promotion, complex, zero, negative zero, broadcasting). No target errors observed. Unadapted frontend modes are out of scope. Bounded claim holds for this batch.",
+    "input_indices": [
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 1.537
+}

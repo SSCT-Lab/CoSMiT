@@ -1,0 +1,45 @@
+{
+  "job_id": "a25a74fc1b6e41a4c978568f43c4716973f926d5c689d4d754b4b89a7f2af258",
+  "candidate_id": "E027",
+  "kind": "trace-llm",
+  "input_indices": [
+    27,
+    28,
+    29
+  ],
+  "prompt_sha256": "57c241e76a7dc7d3f371a3aede59be1050ae8bb93efd0bfd1b731cb0ce24fb63",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795786843.3398051,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"violated\",\"behavior_verdict\":\"violated\",\"intent_verdict\":\"undetermined\",\"reason\":\"All three assessed inputs (27,28,29) fail on the target: tf.stack raises InvalidArgumentError because the tensor list mixes bfloat16 and float16 dtypes (e.g. s0 bfloat16 vs s9/s12/s29 float16). The source torch.stack succeeds and produces the recorded float32 references. The adapter does not reconcile dtypes before calling tf.stack, so the target behavior diverges from the source for these inputs. The intent (matching torch.stack semantics) is not clearly lost—the failure is a dtype-handling gap in the adapter rather than a semantic mismatch—so intent is undetermined.\",\"input_indices\":[27,28,29]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8905,
+      "completion_tokens": 166,
+      "total_tokens": 9071
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "violated",
+    "behavior_verdict": "violated",
+    "intent_verdict": "undetermined",
+    "reason": "All three assessed inputs (27,28,29) fail on the target: tf.stack raises InvalidArgumentError because the tensor list mixes bfloat16 and float16 dtypes (e.g. s0 bfloat16 vs s9/s12/s29 float16). The source torch.stack succeeds and produces the recorded float32 references. The adapter does not reconcile dtypes before calling tf.stack, so the target behavior diverges from the source for these inputs. The intent (matching torch.stack semantics) is not clearly lost—the failure is a dtype-handling gap in the adapter rather than a semantic mismatch—so intent is undetermined.",
+    "input_indices": [
+      27,
+      28,
+      29
+    ]
+  },
+  "seconds": 1.279
+}

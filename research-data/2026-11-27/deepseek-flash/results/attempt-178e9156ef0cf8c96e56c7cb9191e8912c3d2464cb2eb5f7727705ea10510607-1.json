@@ -1,0 +1,59 @@
+{
+  "job_id": "178e9156ef0cf8c96e56c7cb9191e8912c3d2464cb2eb5f7727705ea10510607",
+  "candidate_id": "D0026",
+  "kind": "trace-llm",
+  "input_indices": [
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "prompt_sha256": "2245d9ef27b8f3463c00e5b986c8265fb139f3ae87bb966ce94fe4615ef4680c",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787206.487215,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All ten assessed inputs (14-23) replay captured torch.tan outputs against tf.tan via the shared value_test oracle. Observations show source and target outputs matching within tolerance for every index, including the float32 [2,7] case (21) whose target output differs only in last-bit rounding consistent with rtol=1e-5, and the scalar cases (23). No target errors are recorded. The adapter correctly decodes shared refs, converts dtypes, and applies the recorded oracle settings. Unadapted frontend modes are explicitly out of scope. No evidence of behavioral or intent loss within the bounded claim.\",\"input_indices\":[14,15,16,17,18,19,20,21,22,23]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8245,
+      "completion_tokens": 178,
+      "total_tokens": 8423
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All ten assessed inputs (14-23) replay captured torch.tan outputs against tf.tan via the shared value_test oracle. Observations show source and target outputs matching within tolerance for every index, including the float32 [2,7] case (21) whose target output differs only in last-bit rounding consistent with rtol=1e-5, and the scalar cases (23). No target errors are recorded. The adapter correctly decodes shared refs, converts dtypes, and applies the recorded oracle settings. Unadapted frontend modes are explicitly out of scope. No evidence of behavioral or intent loss within the bounded claim.",
+    "input_indices": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ]
+  },
+  "seconds": 2.215
+}

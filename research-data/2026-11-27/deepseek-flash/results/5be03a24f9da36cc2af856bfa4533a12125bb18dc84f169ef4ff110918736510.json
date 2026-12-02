@@ -1,0 +1,73 @@
+{
+  "job_id": "5be03a24f9da36cc2af856bfa4533a12125bb18dc84f169ef4ff110918736510",
+  "candidate_id": "H006",
+  "kind": "trace-llm",
+  "input_indices": [
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38
+  ],
+  "prompt_sha256": "871a9ae473bf0fc7ab2a976a17215f93da988e46ef5c49a1efd6721995ee8009",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795779700.4229233,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"violated\",\"behavior_verdict\":\"violated\",\"intent_verdict\":\"undetermined\",\"reason\":\"Adapter tests compare target outputs against recorded source outputs with dtype checks (test_dtypes=true). Several inputs show target dtype differing from source: index 26 int16 vs int64, 33 int32 vs int64, 35 int8 vs int64, 37 int32 vs int64, 38 int8 vs int64. value_test asserts dtype equality, so these target tests fail. Also index 36 target int8 values differ from source int64 (overflow), and index 22 target float32 differs slightly beyond? within tol likely. The dtype mismatches are genuine target behavior deviations from the source oracle, so the bounded preservation claim is violated. Intent (whether original frontend semantics intended dtype promotion) is not established from these samples, hence undetermined.\",\"input_indices\":[22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8332,
+      "completion_tokens": 220,
+      "total_tokens": 8552
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "violated",
+    "behavior_verdict": "violated",
+    "intent_verdict": "undetermined",
+    "reason": "Adapter tests compare target outputs against recorded source outputs with dtype checks (test_dtypes=true). Several inputs show target dtype differing from source: index 26 int16 vs int64, 33 int32 vs int64, 35 int8 vs int64, 37 int32 vs int64, 38 int8 vs int64. value_test asserts dtype equality, so these target tests fail. Also index 36 target int8 values differ from source int64 (overflow), and index 22 target float32 differs slightly beyond? within tol likely. The dtype mismatches are genuine target behavior deviations from the source oracle, so the bounded preservation claim is violated. Intent (whether original frontend semantics intended dtype promotion) is not established from these samples, hence undetermined.",
+    "input_indices": [
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38
+    ]
+  },
+  "seconds": 1.605
+}

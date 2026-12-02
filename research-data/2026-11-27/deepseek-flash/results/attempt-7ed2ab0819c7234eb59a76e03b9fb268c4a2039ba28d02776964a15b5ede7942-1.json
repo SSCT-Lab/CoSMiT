@@ -1,0 +1,83 @@
+{
+  "job_id": "7ed2ab0819c7234eb59a76e03b9fb268c4a2039ba28d02776964a15b5ede7942",
+  "candidate_id": "D0017",
+  "kind": "trace-llm",
+  "input_indices": [
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45
+  ],
+  "prompt_sha256": "f629b85e76b8335a23d6d0088be53c4e3b76446f61e78f7f8a34b3f68b2100d6",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795784915.92071,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"violated\",\"behavior_verdict\":\"violated\",\"intent_verdict\":\"undetermined\",\"reason\":\"Input 36 (uint8) fails on target: tf.negative rejects uint8, while source torch.negative succeeds. The adapter test asserts equality against the recorded source output, so this target test fails. The bounded adapter-test preservation claim is therefore violated for this batch. Intent is undetermined because the original frontend modes (out buffer identity, inplace/copy, wrappers, precision_mode) are explicitly out of scope, and the uint8 dtype support difference may reflect a genuine framework limitation rather than lost intent. Other indices (24-35, 37-45) show matching source/target outputs.\",\"input_indices\":[24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7287,
+      "completion_tokens": 199,
+      "total_tokens": 7486
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "violated",
+    "behavior_verdict": "violated",
+    "intent_verdict": "undetermined",
+    "reason": "Input 36 (uint8) fails on target: tf.negative rejects uint8, while source torch.negative succeeds. The adapter test asserts equality against the recorded source output, so this target test fails. The bounded adapter-test preservation claim is therefore violated for this batch. Intent is undetermined because the original frontend modes (out buffer identity, inplace/copy, wrappers, precision_mode) are explicitly out of scope, and the uint8 dtype support difference may reflect a genuine framework limitation rather than lost intent. Other indices (24-35, 37-45) show matching source/target outputs.",
+    "input_indices": [
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45
+    ]
+  },
+  "seconds": 1.671
+}

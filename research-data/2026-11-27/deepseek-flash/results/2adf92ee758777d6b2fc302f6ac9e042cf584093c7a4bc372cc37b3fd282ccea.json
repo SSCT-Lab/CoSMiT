@@ -1,0 +1,51 @@
+{
+  "job_id": "2adf92ee758777d6b2fc302f6ac9e042cf584093c7a4bc372cc37b3fd282ccea",
+  "candidate_id": "D0005",
+  "kind": "direct-llm",
+  "input_indices": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "95a18991325ed58d9058b9535d147d18e01f079c22072d5192ca6eb002751c5c",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780058.4578524,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Adapter replays captured inputs through torch.arctan and tf.math.atan, comparing via value_test with recorded source references. Inputs 42-47 are dense float32 cases; arctan is elementwise and dtype-preserving, so torch and tf outputs match within tolerance. No sparse/gradient branches triggered. Unadapted frontend modes are out of scope. No evidence of behavioral or intent loss in the bounded claim.\",\"input_indices\":[42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 3924,
+      "completion_tokens": 129,
+      "total_tokens": 4053
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Adapter replays captured inputs through torch.arctan and tf.math.atan, comparing via value_test with recorded source references. Inputs 42-47 are dense float32 cases; arctan is elementwise and dtype-preserving, so torch and tf outputs match within tolerance. No sparse/gradient branches triggered. Unadapted frontend modes are out of scope. No evidence of behavioral or intent loss in the bounded claim.",
+    "input_indices": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 1.275
+}

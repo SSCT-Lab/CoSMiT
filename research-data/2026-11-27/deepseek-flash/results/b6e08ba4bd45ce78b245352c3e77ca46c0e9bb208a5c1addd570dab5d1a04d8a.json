@@ -1,0 +1,85 @@
+{
+  "job_id": "b6e08ba4bd45ce78b245352c3e77ca46c0e9bb208a5c1addd570dab5d1a04d8a",
+  "candidate_id": "D0018",
+  "kind": "trace-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22
+  ],
+  "prompt_sha256": "97f7642079c259664ebfa7edd4b58fb879704281bbf43bd1c05ff4c00d4cc1ca",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780048.643042,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 23 assessed inputs (0-22) show source and target outputs matching the recorded source_reference within the oracle tolerances, including dtype/shape checks. The adapter correctly decodes shared refs, converts arrays per framework, and applies value_test. No target errors or mismatches appear in observations. The bounded claim covers only these controlled native-output adapter tests; unadapted frontend modes are out of scope. Recorded outputs are replay oracles, not human labels, and samples do not establish whole-domain correctness, but within this batch the preservation claim holds.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7744,
+      "completion_tokens": 191,
+      "total_tokens": 7935
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 23 assessed inputs (0-22) show source and target outputs matching the recorded source_reference within the oracle tolerances, including dtype/shape checks. The adapter correctly decodes shared refs, converts arrays per framework, and applies value_test. No target errors or mismatches appear in observations. The bounded claim covers only these controlled native-output adapter tests; unadapted frontend modes are out of scope. Recorded outputs are replay oracles, not human labels, and samples do not establish whole-domain correctness, but within this batch the preservation claim holds.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22
+    ]
+  },
+  "seconds": 1.631
+}

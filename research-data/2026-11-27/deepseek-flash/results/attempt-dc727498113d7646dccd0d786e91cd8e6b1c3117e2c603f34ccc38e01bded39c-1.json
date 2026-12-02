@@ -1,0 +1,43 @@
+{
+  "job_id": "dc727498113d7646dccd0d786e91cd8e6b1c3117e2c603f34ccc38e01bded39c",
+  "candidate_id": "E016",
+  "kind": "intenttester-source-tdl",
+  "input_indices": [
+    7,
+    8,
+    9
+  ],
+  "prompt_sha256": "85972f2280cc918ea583efab88b39ad9c3d0b1ec37f0594f1ad0e6ae2d1837e1",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787362.565842,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"TDL matches the adapter: for inputs 7,8,9 it requires dtype/shape equality via value_test(test_dtypes=True) and value comparison against frozen source references with the shared rtol/atol/tolerance settings. Input 9's shared scalar arguments and scalar reference are consistent. No extra assertions are claimed beyond the adapter's scope.\",\"input_indices\":[7,8,9]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 9552,
+      "completion_tokens": 89,
+      "total_tokens": 9641
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "TDL matches the adapter: for inputs 7,8,9 it requires dtype/shape equality via value_test(test_dtypes=True) and value comparison against frozen source references with the shared rtol/atol/tolerance settings. Input 9's shared scalar arguments and scalar reference are consistent. No extra assertions are claimed beyond the adapter's scope.",
+    "input_indices": [
+      7,
+      8,
+      9
+    ]
+  },
+  "seconds": 1.544
+}

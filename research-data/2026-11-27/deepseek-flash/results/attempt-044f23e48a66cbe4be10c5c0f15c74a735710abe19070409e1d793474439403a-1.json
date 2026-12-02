@@ -1,0 +1,47 @@
+{
+  "job_id": "044f23e48a66cbe4be10c5c0f15c74a735710abe19070409e1d793474439403a",
+  "candidate_id": "D0059",
+  "kind": "trace-llm",
+  "input_indices": [
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "55fd16652732488e24f26810cedc111d13c6c7f5d3ea9eb5c1b35b05d52e0104",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795784927.418187,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All four assessed inputs (44-47) replay captured source outputs as expectations. Inputs 44/45 are float16 scalar tanh(1.0)=0.76171875, matching both source and target observations. Inputs 46/47 are complex128 arrays whose source_reference equals the recorded source_output (s1, s4), and target_output matches source_output exactly. The adapter invokes torch.tanh/tf.math.tanh and compares via value_test with the shared oracle settings; no mismatch is evident. The unadapted frontend modes are explicitly out of scope. No target defect is demonstrated within the bounded claim.\",\"input_indices\":[44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 4307,
+      "completion_tokens": 169,
+      "total_tokens": 4476
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All four assessed inputs (44-47) replay captured source outputs as expectations. Inputs 44/45 are float16 scalar tanh(1.0)=0.76171875, matching both source and target observations. Inputs 46/47 are complex128 arrays whose source_reference equals the recorded source_output (s1, s4), and target_output matches source_output exactly. The adapter invokes torch.tanh/tf.math.tanh and compares via value_test with the shared oracle settings; no mismatch is evident. The unadapted frontend modes are explicitly out of scope. No target defect is demonstrated within the bounded claim.",
+    "input_indices": [
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 1.862
+}

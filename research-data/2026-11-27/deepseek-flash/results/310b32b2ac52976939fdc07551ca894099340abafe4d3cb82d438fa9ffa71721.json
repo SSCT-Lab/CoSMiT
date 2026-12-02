@@ -1,0 +1,87 @@
+{
+  "job_id": "310b32b2ac52976939fdc07551ca894099340abafe4d3cb82d438fa9ffa71721",
+  "candidate_id": "D0041",
+  "kind": "trace-llm",
+  "input_indices": [
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "prompt_sha256": "c946b68ce90040660698845eaa76aede45f646787244b9fee2ae08393e0b3124",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787127.6378062,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 24 assessed inputs (23-46) show source and target outputs matching the recorded source_reference expectations under the adapter's value_test tolerances. Dense ceil semantics (including subnormals, signed zeros, bfloat16/float16/float32/float64, and multi-element arrays) are consistent between tf.math.ceil and torch.ceil. No sparse or gradient cases appear in this batch. The adapter correctly decodes shared refs and compares native outputs. No target test failure or intent loss is evidenced within the bounded claim.\",\"input_indices\":[23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7686,
+      "completion_tokens": 190,
+      "total_tokens": 7876
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 24 assessed inputs (23-46) show source and target outputs matching the recorded source_reference expectations under the adapter's value_test tolerances. Dense ceil semantics (including subnormals, signed zeros, bfloat16/float16/float32/float64, and multi-element arrays) are consistent between tf.math.ceil and torch.ceil. No sparse or gradient cases appear in this batch. The adapter correctly decodes shared refs and compares native outputs. No target test failure or intent loss is evidenced within the bounded claim.",
+    "input_indices": [
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46
+    ]
+  },
+  "seconds": 1.915
+}

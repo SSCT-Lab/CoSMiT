@@ -1,0 +1,81 @@
+{
+  "job_id": "0446867c7502fe6c8f0ecf675f8a8a569bff8ac72df6e28e67e06fb0ed02dd38",
+  "candidate_id": "E021",
+  "kind": "trace-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "prompt_sha256": "0cf9c5ef17c98f1a04d464225daff539256034534f4129d2267c2c5ae8d68b74",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780052.8746228,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 21 assessed inputs are dense-mode squeeze cases. The target adapter's tensorflow_call matches torch.squeeze semantics for these inputs: with dim specified and size 1 it squeezes that axis, with dim specified and size !=1 it returns input unchanged (matching torch), and with dim=None it squeezes all size-1 axes. Recorded source/target outputs agree for every input, including scalar reductions and no-op dim cases. Oracle settings and value_test comparisons are consistent. No sparse or gradient paths are exercised in this batch. Unadapted frontend modes are out of scope. No defect found in the bounded adapter-test preservation claim.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7963,
+      "completion_tokens": 204,
+      "total_tokens": 8167
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 21 assessed inputs are dense-mode squeeze cases. The target adapter's tensorflow_call matches torch.squeeze semantics for these inputs: with dim specified and size 1 it squeezes that axis, with dim specified and size !=1 it returns input unchanged (matching torch), and with dim=None it squeezes all size-1 axes. Recorded source/target outputs agree for every input, including scalar reductions and no-op dim cases. Oracle settings and value_test comparisons are consistent. No sparse or gradient paths are exercised in this batch. Unadapted frontend modes are out of scope. No defect found in the bounded adapter-test preservation claim.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ]
+  },
+  "seconds": 2.492
+}

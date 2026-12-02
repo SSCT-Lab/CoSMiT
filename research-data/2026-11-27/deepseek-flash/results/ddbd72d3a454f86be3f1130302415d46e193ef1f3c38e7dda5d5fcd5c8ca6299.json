@@ -1,0 +1,53 @@
+{
+  "job_id": "ddbd72d3a454f86be3f1130302415d46e193ef1f3c38e7dda5d5fcd5c8ca6299",
+  "candidate_id": "D0009",
+  "kind": "direct-llm",
+  "input_indices": [
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "299471ff1b39c3127a3e7308cc78f8e896bd8af580092ba1ddf95d80a963511e",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780104.7071216,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Adapter replays captured inputs through torch.cos and tf.cos with value_test tolerance checks. Inputs 41-47 are dense cos cases; source_reference values match cos of the int inputs (e.g. cos(0)=1, cos(15)≈-0.7597, cos(0)=1 for complex zero). Shared refs s1/s2 give zero int8 input and all-ones float32 output, consistent with cos(0)=1. No sparse/gradient branches triggered. Unadapted frontend modes are out of scope. No defect found in the bounded adapter tests.\",\"input_indices\":[41,42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 4636,
+      "completion_tokens": 167,
+      "total_tokens": 4803
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Adapter replays captured inputs through torch.cos and tf.cos with value_test tolerance checks. Inputs 41-47 are dense cos cases; source_reference values match cos of the int inputs (e.g. cos(0)=1, cos(15)≈-0.7597, cos(0)=1 for complex zero). Shared refs s1/s2 give zero int8 input and all-ones float32 output, consistent with cos(0)=1. No sparse/gradient branches triggered. Unadapted frontend modes are out of scope. No defect found in the bounded adapter tests.",
+    "input_indices": [
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 1.634
+}

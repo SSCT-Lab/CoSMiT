@@ -1,0 +1,73 @@
+{
+  "job_id": "36280328d1481e7fce26b9b19139214f76a68cef93af1cfe4ec4aad7601b8d62",
+  "candidate_id": "D0001",
+  "kind": "intenttester-source-tdl",
+  "input_indices": [
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "9b66ad3c475d0e552a3752dd8742b24205f3308a33c6f301aae7cf0f2801f70e",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780105.5145593,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"TDL matches the adapter: for indices 30-47 it asserts dtype/shape via value_test(test_dtypes=True) and value comparison against frozen source_reference with the listed tolerances. These are the controlled native-output obligations; unadapted frontend modes are out of scope.\",\"input_indices\":[30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7693,
+      "completion_tokens": 105,
+      "total_tokens": 7798
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "TDL matches the adapter: for indices 30-47 it asserts dtype/shape via value_test(test_dtypes=True) and value comparison against frozen source_reference with the listed tolerances. These are the controlled native-output obligations; unadapted frontend modes are out of scope.",
+    "input_indices": [
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 1.032
+}

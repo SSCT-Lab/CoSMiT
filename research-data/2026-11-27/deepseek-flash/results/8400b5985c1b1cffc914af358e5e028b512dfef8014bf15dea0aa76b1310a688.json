@@ -1,0 +1,51 @@
+{
+  "job_id": "8400b5985c1b1cffc914af358e5e028b512dfef8014bf15dea0aa76b1310a688",
+  "candidate_id": "D0023",
+  "kind": "direct-llm",
+  "input_indices": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "885f438f29992b940ceead95c5a1d8c1dac155b9e0b4d237552eb42a154c0da1",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795783320.3753576,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Adapter replays captured inputs through torch.sinh vs tf.sinh with value_test tolerances; inputs 42-47 are dense float32 arrays/scalars whose source references match sinh of the inputs (e.g. sinh(1.9)≈3.268, sinh(-1.0)≈-1.175, sinh(1.29e-38)≈1.29e-38). No sparse/gradient paths triggered. Unadapted modes are out of scope. No defect in the bounded adapter-test claim.\",\"input_indices\":[42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 3918,
+      "completion_tokens": 151,
+      "total_tokens": 4069
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Adapter replays captured inputs through torch.sinh vs tf.sinh with value_test tolerances; inputs 42-47 are dense float32 arrays/scalars whose source references match sinh of the inputs (e.g. sinh(1.9)≈3.268, sinh(-1.0)≈-1.175, sinh(1.29e-38)≈1.29e-38). No sparse/gradient paths triggered. Unadapted modes are out of scope. No defect in the bounded adapter-test claim.",
+    "input_indices": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 2.827
+}

@@ -1,0 +1,55 @@
+{
+  "job_id": "ea05cad0d5039d7a054c9a5d0acb6bbc2e590a98f83223556e69ff112249e619",
+  "candidate_id": "D0054",
+  "kind": "direct-llm",
+  "input_indices": [
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "1a8a56b875525e6f66a1bb79f4c8531ab71ce521faf694720deaabc16617b7aa",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795786831.7705693,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"The adapter replays captured inputs through torch.sin and compares against recorded TensorFlow sin outputs with dtype/shape checks and tolerances. Inputs 40-47 are dense float16/float32 arrays (including scalars and shared refs) whose expected values match sin of the inputs within tolerance; no sparse or gradient paths are exercised. The target operation torch.sin is the correct native counterpart to tf.math.sin, and the adapter's conversion/array handling preserves dtype and shape. No target defect is evident in the assessed batch; unadapted frontend modes are out of scope.\",\"input_indices\":[40,41,42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 4216,
+      "completion_tokens": 163,
+      "total_tokens": 4379
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "The adapter replays captured inputs through torch.sin and compares against recorded TensorFlow sin outputs with dtype/shape checks and tolerances. Inputs 40-47 are dense float16/float32 arrays (including scalars and shared refs) whose expected values match sin of the inputs within tolerance; no sparse or gradient paths are exercised. The target operation torch.sin is the correct native counterpart to tf.math.sin, and the adapter's conversion/array handling preserves dtype and shape. No target defect is evident in the assessed batch; unadapted frontend modes are out of scope.",
+    "input_indices": [
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 1.91
+}

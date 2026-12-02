@@ -1,0 +1,73 @@
+{
+  "job_id": "31502cdc747e4d90b0a35abcd3ff95dc24146eb8694f8aae8465db20e71918f6",
+  "candidate_id": "E009",
+  "kind": "trace-llm",
+  "input_indices": [
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38
+  ],
+  "prompt_sha256": "7139d8f85fd74530e217a96ba580331b78d173b5f53e92a908f763c514673212",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795785724.6216583,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"violated\",\"behavior_verdict\":\"violated\",\"intent_verdict\":\"undetermined\",\"reason\":\"Target adapter casts other to input.dtype then calls tf.maximum. For bool inputs (indices 26,32) tf.maximum rejects bool, producing InvalidArgumentError while source torch.maximum returns false. The recorded target_error confirms this failure, so the bounded adapter test claim is violated for bool dtype. Other assessed indices (22-25,27-31,33-38) show matching outputs. Intent for bool support is undetermined since the cast approach cannot handle bool; the original frontend may have had different handling outside this adapter scope.\",\"input_indices\":[22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7597,
+      "completion_tokens": 177,
+      "total_tokens": 7774
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "violated",
+    "behavior_verdict": "violated",
+    "intent_verdict": "undetermined",
+    "reason": "Target adapter casts other to input.dtype then calls tf.maximum. For bool inputs (indices 26,32) tf.maximum rejects bool, producing InvalidArgumentError while source torch.maximum returns false. The recorded target_error confirms this failure, so the bounded adapter test claim is violated for bool dtype. Other assessed indices (22-25,27-31,33-38) show matching outputs. Intent for bool support is undetermined since the cast approach cannot handle bool; the original frontend may have had different handling outside this adapter scope.",
+    "input_indices": [
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38
+    ]
+  },
+  "seconds": 1.526
+}

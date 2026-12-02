@@ -1,0 +1,41 @@
+{
+  "job_id": "4ba7d35070a486d5682bd1335b2889757e4a28ff10a20b08e871238bfb506843",
+  "candidate_id": "D0034",
+  "kind": "direct-llm",
+  "input_indices": [
+    47
+  ],
+  "prompt_sha256": "1a61b68e1b2dc8a535ee5b530050b313dabd6390bbf1c8aa80904bc93f8035de",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787183.3236134,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Batch index 47 is a dense complex128 cosh case. The adapter decodes the ndarray, converts to torch complex tensor, calls torch.cosh, and compares against the recorded TensorFlow reference via value_test with atol=1e-06. The reference contains inf/-inf entries; np.nan_to_num in assert_all_close maps them to finite large values, and both frameworks produce matching inf patterns for cosh of large real/imag inputs. No shape/dtype mismatch is evident (both complex128). The controlled adapter faithfully replays the captured input and oracle for this index; no target defect is demonstrated. Unadapted frontend modes are out of scope.\",\"input_indices\":[47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 11945,
+      "completion_tokens": 169,
+      "total_tokens": 12114
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Batch index 47 is a dense complex128 cosh case. The adapter decodes the ndarray, converts to torch complex tensor, calls torch.cosh, and compares against the recorded TensorFlow reference via value_test with atol=1e-06. The reference contains inf/-inf entries; np.nan_to_num in assert_all_close maps them to finite large values, and both frameworks produce matching inf patterns for cosh of large real/imag inputs. No shape/dtype mismatch is evident (both complex128). The controlled adapter faithfully replays the captured input and oracle for this index; no target defect is demonstrated. Unadapted frontend modes are out of scope.",
+    "input_indices": [
+      47
+    ]
+  },
+  "seconds": 2.35
+}

@@ -1,0 +1,47 @@
+{
+  "job_id": "d13decc25de0912dd9292e467fcbfbada19123358db9c7e8365bcfb49f4d319b",
+  "candidate_id": "D0004",
+  "kind": "intenttester-target-api",
+  "input_indices": [
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "8d103a69f41e715270d23aa75ad027c16ed81c3ecc144410559de04f31f9950f",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795784922.0273676,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":false,\"reason\":\"The adapter calls fn(**kwargs), but the target operation defines tensorflow_call(input), so passing keyword 'input' works only if arguments key is 'input'; however for indices 43/44 arguments decode to {'input': array}, which is fine. The real defect: for index 45, arguments is a bare ndarray (not a dict), so kwargs = convert(decode(...)) is an ndarray and fn(**kwargs) raises TypeError. Also source_reference for 45 is a scalar nan array while arguments shape [1], but the primary API misuse is non-dict arguments being unpacked as kwargs.\",\"input_indices\":[43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 3753,
+      "completion_tokens": 147,
+      "total_tokens": 3900
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": false,
+    "reason": "The adapter calls fn(**kwargs), but the target operation defines tensorflow_call(input), so passing keyword 'input' works only if arguments key is 'input'; however for indices 43/44 arguments decode to {'input': array}, which is fine. The real defect: for index 45, arguments is a bare ndarray (not a dict), so kwargs = convert(decode(...)) is an ndarray and fn(**kwargs) raises TypeError. Also source_reference for 45 is a scalar nan array while arguments shape [1], but the primary API misuse is non-dict arguments being unpacked as kwargs.",
+    "input_indices": [
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 2.191
+}

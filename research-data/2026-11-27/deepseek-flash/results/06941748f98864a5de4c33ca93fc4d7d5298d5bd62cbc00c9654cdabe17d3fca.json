@@ -1,0 +1,45 @@
+{
+  "job_id": "06941748f98864a5de4c33ca93fc4d7d5298d5bd62cbc00c9654cdabe17d3fca",
+  "candidate_id": "D0055",
+  "kind": "intenttester-target-api",
+  "input_indices": [
+    40,
+    41,
+    42,
+    43
+  ],
+  "prompt_sha256": "d990f7ff8dff5a6a4f2271238494d850e9d1a9c55bab01e924c22d38a261e8b9",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787386.272244,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"The adapter test code is syntactically valid and uses APIs correctly for the assessed dense-mode inputs. decode/convert/array handle the recorded ndarray and shared-ref payloads, value_test is called with valid keyword arguments, and torch.sinh/tf.sinh usage is consistent. No syntax or API-usage defects found in this batch.\",\"input_indices\":[40,41,42,43]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 3716,
+      "completion_tokens": 89,
+      "total_tokens": 3805
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "The adapter test code is syntactically valid and uses APIs correctly for the assessed dense-mode inputs. decode/convert/array handle the recorded ndarray and shared-ref payloads, value_test is called with valid keyword arguments, and torch.sinh/tf.sinh usage is consistent. No syntax or API-usage defects found in this batch.",
+    "input_indices": [
+      40,
+      41,
+      42,
+      43
+    ]
+  },
+  "seconds": 1.131
+}

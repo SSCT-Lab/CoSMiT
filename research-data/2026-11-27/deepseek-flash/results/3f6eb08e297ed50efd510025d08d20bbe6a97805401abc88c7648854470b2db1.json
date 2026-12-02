@@ -1,0 +1,51 @@
+{
+  "job_id": "3f6eb08e297ed50efd510025d08d20bbe6a97805401abc88c7648854470b2db1",
+  "candidate_id": "E010",
+  "kind": "direct-llm",
+  "input_indices": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "c24246a752be7639e8df2abf0403b88b295124304e2ff6194beb292519bea223",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795785727.8505692,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Adapter replays captured inputs through torch.maximum vs tf.maximum with recorded source outputs as oracle. All six dense cases (42-47) are elementwise maximum with matching dtypes/shapes; expected values are consistent with max semantics (e.g. max(-3.87e16,0.99999)=0.99999; max(3.87e16,1e7)=3.87e16; scalar 4111 vs -6441 -> 4111; [6,0,10] vs [3,0,7] -> [6,0,10]). value_test compares dtype/shape and values within tolerance. No sparse/gradient paths triggered. Unadapted modes are out of scope. No defect found in the bounded claim.\",\"input_indices\":[42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 4067,
+      "completion_tokens": 200,
+      "total_tokens": 4267
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Adapter replays captured inputs through torch.maximum vs tf.maximum with recorded source outputs as oracle. All six dense cases (42-47) are elementwise maximum with matching dtypes/shapes; expected values are consistent with max semantics (e.g. max(-3.87e16,0.99999)=0.99999; max(3.87e16,1e7)=3.87e16; scalar 4111 vs -6441 -> 4111; [6,0,10] vs [3,0,7] -> [6,0,10]). value_test compares dtype/shape and values within tolerance. No sparse/gradient paths triggered. Unadapted modes are out of scope. No defect found in the bounded claim.",
+    "input_indices": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 1.734
+}

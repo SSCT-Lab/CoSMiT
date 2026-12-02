@@ -1,0 +1,47 @@
+{
+  "job_id": "0c79e2ad71c6823b8ea94e0ab9cffb1bc0446dca6ddefef9f7983084af8a2dc9",
+  "candidate_id": "D0036",
+  "kind": "intenttester-target-tdl-extension",
+  "input_indices": [
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "1f540db5596417076d7dc346c42733fc59abcf2fe111ffb172db484ac82731e0",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787384.6006296,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"TDL matches the adapter's value_test obligations for indices 43-47: dtype/shape via test_dtypes=True and value comparison with the shared rtol/atol/tolerance settings. Inputs and frozen source references align with the listed subset.\",\"input_indices\":[43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 3935,
+      "completion_tokens": 73,
+      "total_tokens": 4008
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "TDL matches the adapter's value_test obligations for indices 43-47: dtype/shape via test_dtypes=True and value comparison with the shared rtol/atol/tolerance settings. Inputs and frozen source references align with the listed subset.",
+    "input_indices": [
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 1.124
+}

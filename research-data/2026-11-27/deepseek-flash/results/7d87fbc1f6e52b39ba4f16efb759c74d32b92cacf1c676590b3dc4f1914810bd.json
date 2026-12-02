@@ -1,0 +1,79 @@
+{
+  "job_id": "7d87fbc1f6e52b39ba4f16efb759c74d32b92cacf1c676590b3dc4f1914810bd",
+  "candidate_id": "D0005",
+  "kind": "trace-llm",
+  "input_indices": [
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43
+  ],
+  "prompt_sha256": "1ae89b8c639c3cdbd5b2ecad900f316c08f69e5ec7064a2b5025d2a7ba6283dd",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795782948.6355724,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 20 assessed inputs (24-43) show source and target outputs matching within the recorded oracle tolerances; no source/target errors. The adapter replays captured inputs and compares native outputs via value_test with the recorded rtol/atol, and observations confirm agreement for dense arctan/atan across float32/float64/bfloat16 and scalar/array shapes. Unadapted frontend modes are out of scope. No target test failure or intent loss is evidenced in this batch.\",\"input_indices\":[24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7899,
+      "completion_tokens": 171,
+      "total_tokens": 8070
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 20 assessed inputs (24-43) show source and target outputs matching within the recorded oracle tolerances; no source/target errors. The adapter replays captured inputs and compares native outputs via value_test with the recorded rtol/atol, and observations confirm agreement for dense arctan/atan across float32/float64/bfloat16 and scalar/array shapes. Unadapted frontend modes are out of scope. No target test failure or intent loss is evidenced in this batch.",
+    "input_indices": [
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43
+    ]
+  },
+  "seconds": 1.48
+}

@@ -1,0 +1,79 @@
+{
+  "job_id": "ea1aee92638f7f27f3a726d0e24d0bb1251c6803cedd2b748303f62c8421fa9e",
+  "candidate_id": "D0009",
+  "kind": "trace-llm",
+  "input_indices": [
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41
+  ],
+  "prompt_sha256": "3453d15f9cfc8a409f5143fa7c093ebca977e2ae3011e0d03e73dd3718861769",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780009.4890394,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"violated\",\"behavior_verdict\":\"violated\",\"intent_verdict\":\"undetermined\",\"reason\":\"The adapter claims to preserve the frozen source/target test pair, but several target cases fail because tf.cos rejects integer dtypes (int64 at 24/25/26, int16 at 29/30/31/35/36, int32 at 41) while torch.cos accepts them. The recorded target outputs show InvalidArgumentError, so the target adapter does not reproduce the source behavior for these inputs. The source reference outputs are recorded expectations, not human labels, and the intent of the original frontend modes is outside this batch, so intent is undetermined. The failures are genuine behavioral divergences in the controlled adapter tests, not invalid tests.\",\"input_indices\":[22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7537,
+      "completion_tokens": 205,
+      "total_tokens": 7742
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "violated",
+    "behavior_verdict": "violated",
+    "intent_verdict": "undetermined",
+    "reason": "The adapter claims to preserve the frozen source/target test pair, but several target cases fail because tf.cos rejects integer dtypes (int64 at 24/25/26, int16 at 29/30/31/35/36, int32 at 41) while torch.cos accepts them. The recorded target outputs show InvalidArgumentError, so the target adapter does not reproduce the source behavior for these inputs. The source reference outputs are recorded expectations, not human labels, and the intent of the original frontend modes is outside this batch, so intent is undetermined. The failures are genuine behavioral divergences in the controlled adapter tests, not invalid tests.",
+    "input_indices": [
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41
+    ]
+  },
+  "seconds": 2.278
+}

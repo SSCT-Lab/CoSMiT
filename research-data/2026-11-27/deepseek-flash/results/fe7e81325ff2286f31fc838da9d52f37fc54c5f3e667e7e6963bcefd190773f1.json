@@ -1,0 +1,87 @@
+{
+  "job_id": "fe7e81325ff2286f31fc838da9d52f37fc54c5f3e667e7e6963bcefd190773f1",
+  "candidate_id": "D0061",
+  "kind": "trace-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "prompt_sha256": "9ac8ad85a96be81ebbce76efd6af42e9f23df26b562b5fe364a53bc5e8bb144c",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795786888.5911424,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 24 assessed inputs show source and target outputs matching exactly (including signed zeros, half-to-even rounding at 0.5/1.5/2.5, large magnitudes, and subnormals). The adapter converts inputs per framework, applies tf.round vs torch.round, and compares via value_test with recorded source outputs as oracle. No target errors or mismatches appear in observations. Unadapted frontend modes are explicitly out of scope. The bounded adapter-test preservation claim holds for these inputs.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7655,
+      "completion_tokens": 180,
+      "total_tokens": 7835
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 24 assessed inputs show source and target outputs matching exactly (including signed zeros, half-to-even rounding at 0.5/1.5/2.5, large magnitudes, and subnormals). The adapter converts inputs per framework, applies tf.round vs torch.round, and compares via value_test with recorded source outputs as oracle. No target errors or mismatches appear in observations. Unadapted frontend modes are explicitly out of scope. The bounded adapter-test preservation claim holds for these inputs.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ]
+  },
+  "seconds": 1.741
+}

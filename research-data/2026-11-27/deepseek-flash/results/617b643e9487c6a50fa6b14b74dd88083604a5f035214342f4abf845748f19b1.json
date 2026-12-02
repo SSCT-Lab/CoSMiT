@@ -1,0 +1,75 @@
+{
+  "job_id": "617b643e9487c6a50fa6b14b74dd88083604a5f035214342f4abf845748f19b1",
+  "candidate_id": "D0054",
+  "kind": "trace-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+  ],
+  "prompt_sha256": "88387c318b7747570a9988c44c94b0d52467f12c33e587c2c239266657833224",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780051.529903,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 18 assessed inputs replay through the controlled adapter; recorded source and target outputs match the source_reference oracles within the configured tolerances, including dtype/shape checks. No target errors or mismatches appear in observations. The adapter faithfully wraps tf.math.sin vs torch.sin for dense mode; unadapted frontend modes are out of scope. No evidence of lost behavior or intent in this bounded batch.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7961,
+      "completion_tokens": 148,
+      "total_tokens": 8109
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 18 assessed inputs replay through the controlled adapter; recorded source and target outputs match the source_reference oracles within the configured tolerances, including dtype/shape checks. No target errors or mismatches appear in observations. The adapter faithfully wraps tf.math.sin vs torch.sin for dense mode; unadapted frontend modes are out of scope. No evidence of lost behavior or intent in this bounded batch.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ]
+  },
+  "seconds": 1.983
+}

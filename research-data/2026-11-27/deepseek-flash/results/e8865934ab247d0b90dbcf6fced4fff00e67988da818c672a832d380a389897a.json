@@ -1,0 +1,81 @@
+{
+  "job_id": "e8865934ab247d0b90dbcf6fced4fff00e67988da818c672a832d380a389897a",
+  "candidate_id": "H012",
+  "kind": "trace-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "prompt_sha256": "da0bf67bf2ecebf2d7eca939201da37ffdcc85e7d6b3da18d3f4257c6fba0faa",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795785720.9246979,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"violated\",\"behavior_verdict\":\"violated\",\"intent_verdict\":\"undetermined\",\"reason\":\"Target adapter fails on several assessed inputs: index 6 raises a shape RuntimeError (exclusive cumprod with axis=-3 on a 5-D tensor), and index 8 raises a uint32 promotion RuntimeError. These are target-side errors where the source produced valid outputs, so the bounded adapter-test preservation claim is violated. Other indices (0,2,4,5,7,9-20) match source outputs within tolerance, though dtype differences (int8/uint32/uint8 -> int64) are tolerated by test_dtypes handling. Intent is undetermined because the failing cases reflect genuine torch limitations rather than a clear loss of the original frontend intent, and the fixture expectations are recorded outputs, not human labels.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7852,
+      "completion_tokens": 222,
+      "total_tokens": 8074
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "violated",
+    "behavior_verdict": "violated",
+    "intent_verdict": "undetermined",
+    "reason": "Target adapter fails on several assessed inputs: index 6 raises a shape RuntimeError (exclusive cumprod with axis=-3 on a 5-D tensor), and index 8 raises a uint32 promotion RuntimeError. These are target-side errors where the source produced valid outputs, so the bounded adapter-test preservation claim is violated. Other indices (0,2,4,5,7,9-20) match source outputs within tolerance, though dtype differences (int8/uint32/uint8 -> int64) are tolerated by test_dtypes handling. Intent is undetermined because the failing cases reflect genuine torch limitations rather than a clear loss of the original frontend intent, and the fixture expectations are recorded outputs, not human labels.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ]
+  },
+  "seconds": 1.61
+}

@@ -1,0 +1,57 @@
+{
+  "job_id": "bb607b0f7cd23d9459ad2b9ef92d8221f85adc9807dd3a263fc2dacfab2c0797",
+  "candidate_id": "D0065",
+  "kind": "intenttester-source-tdl",
+  "input_indices": [
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43
+  ],
+  "prompt_sha256": "238f6449c34ccb2adf14d7eca12d7627450d35a76cc984494da827617b64dd1e",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787386.8073719,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"TDL matches the adapter: for indices 34-43 it requires dtype/shape equality via value_test(test_dtypes=True) and value comparison against frozen source_reference with the shared oracle settings (atol 1e-6, rtol null, tolerance_dict null). These are exactly the obligations invoke_test enforces for dense mode; no extra modes are claimed.\",\"input_indices\":[34,35,36,37,38,39,40,41,42,43]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 4769,
+      "completion_tokens": 107,
+      "total_tokens": 4876
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "TDL matches the adapter: for indices 34-43 it requires dtype/shape equality via value_test(test_dtypes=True) and value comparison against frozen source_reference with the shared oracle settings (atol 1e-6, rtol null, tolerance_dict null). These are exactly the obligations invoke_test enforces for dense mode; no extra modes are claimed.",
+    "input_indices": [
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43
+    ]
+  },
+  "seconds": 1.517
+}

@@ -1,0 +1,81 @@
+{
+  "job_id": "704841f6db7b6ae2adccf58a6d434a1b6b7eb88dfd7718f22764bc404272f5a4",
+  "candidate_id": "H010",
+  "kind": "trace-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "prompt_sha256": "e98adc1fef5d3a28359872aed1cdf4a3e2d136e69b4bbeb461a3c95db300b811",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787211.8301594,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"violated\",\"behavior_verdict\":\"violated\",\"intent_verdict\":\"undetermined\",\"reason\":\"The target adapter's pytorch_call reshapes multi-dim traces to (batch, -1), producing shapes like [4,3] for a [4,1,1,3,1,1,1] input, while tf.linalg.trace returns [4,1,1,3,1]. The recorded target outputs confirm this shape divergence (e.g. input 2 target [4,3] vs source [4,1,1,3,1]). value_test's assert_same_type_and_shape would fail on these shape mismatches, so the controlled target tests do not preserve the source behavior. Intent (whether the reshape was a deliberate frontend convention) is not established by these samples, so intent is undetermined.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7780,
+      "completion_tokens": 226,
+      "total_tokens": 8006
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "violated",
+    "behavior_verdict": "violated",
+    "intent_verdict": "undetermined",
+    "reason": "The target adapter's pytorch_call reshapes multi-dim traces to (batch, -1), producing shapes like [4,3] for a [4,1,1,3,1,1,1] input, while tf.linalg.trace returns [4,1,1,3,1]. The recorded target outputs confirm this shape divergence (e.g. input 2 target [4,3] vs source [4,1,1,3,1]). value_test's assert_same_type_and_shape would fail on these shape mismatches, so the controlled target tests do not preserve the source behavior. Intent (whether the reshape was a deliberate frontend convention) is not established by these samples, so intent is undetermined.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ]
+  },
+  "seconds": 1.522
+}

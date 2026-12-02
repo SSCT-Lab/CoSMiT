@@ -1,0 +1,81 @@
+{
+  "job_id": "c3680bfa211a4f20c9e5c90d0bf3c7dd11ea776377683aa48d2839638649d23b",
+  "candidate_id": "E012",
+  "kind": "trace-llm",
+  "input_indices": [
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43
+  ],
+  "prompt_sha256": "080470b71761d0f0eb83efd31300b26d3019ec218f50f7a84f2e8e9512e4c7df",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780009.4240432,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"violated\",\"behavior_verdict\":\"violated\",\"intent_verdict\":\"undetermined\",\"reason\":\"Target torch.min fails on uint16/uint32 inputs (indices 23,24,25,37,38) with NotImplementedError, while source tf.minimum succeeds and matches the recorded oracle. These are genuine behavioral divergences in the controlled adapter tests, not invalid tests. The uint64 failure (40) is a torch dtype limitation but still a divergence. Other indices (26-36,39,41-43) match. The intent of the adapter (native-output equivalence for tf.minimum vs torch.min) is not fully preserved for unsigned integer dtypes; intent verdict undetermined since the batch claim scope and whether unsigned int support is intended is unclear.\",\"input_indices\":[23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7482,
+      "completion_tokens": 208,
+      "total_tokens": 7690
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "violated",
+    "behavior_verdict": "violated",
+    "intent_verdict": "undetermined",
+    "reason": "Target torch.min fails on uint16/uint32 inputs (indices 23,24,25,37,38) with NotImplementedError, while source tf.minimum succeeds and matches the recorded oracle. These are genuine behavioral divergences in the controlled adapter tests, not invalid tests. The uint64 failure (40) is a torch dtype limitation but still a divergence. Other indices (26-36,39,41-43) match. The intent of the adapter (native-output equivalence for tf.minimum vs torch.min) is not fully preserved for unsigned integer dtypes; intent verdict undetermined since the batch claim scope and whether unsigned int support is intended is unclear.",
+    "input_indices": [
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43
+    ]
+  },
+  "seconds": 1.851
+}

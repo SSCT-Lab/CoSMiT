@@ -1,0 +1,55 @@
+{
+  "job_id": "12fb766c779878a99504699013e69d31881f167b299a6b1014cec121d8a3bd57",
+  "candidate_id": "H002",
+  "kind": "trace-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "prompt_sha256": "b00d644f088b686b9e613635a32ceb2b882c2642f8acb99fbad59983477cef36",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795784918.5090885,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 8 assessed inputs (0-7) are dense matmul cases. The adapter decodes shared refs, converts to torch/tf, invokes the operation, and compares against recorded source outputs via value_test with the given tolerances. Observations show source and target outputs matching for every input (target_output equals source_output in each group), including the float32 and float64 batched matmul cases. The target operation's 1-D expand_dims handling is irrelevant here since all inputs are >=2-D. No target errors or mismatches appear. The unadapted modes (out buffer, inplace, wrappers, precision_mode) are explicitly out of scope. The bounded adapter-test preservation claim holds for this batch.\",\"input_indices\":[0,1,2,3,4,5,6,7]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7503,
+      "completion_tokens": 194,
+      "total_tokens": 7697
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 8 assessed inputs (0-7) are dense matmul cases. The adapter decodes shared refs, converts to torch/tf, invokes the operation, and compares against recorded source outputs via value_test with the given tolerances. Observations show source and target outputs matching for every input (target_output equals source_output in each group), including the float32 and float64 batched matmul cases. The target operation's 1-D expand_dims handling is irrelevant here since all inputs are >=2-D. No target errors or mismatches appear. The unadapted modes (out buffer, inplace, wrappers, precision_mode) are explicitly out of scope. The bounded adapter-test preservation claim holds for this batch.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "seconds": 2.858
+}

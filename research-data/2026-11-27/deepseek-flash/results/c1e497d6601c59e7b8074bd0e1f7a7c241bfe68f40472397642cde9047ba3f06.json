@@ -1,0 +1,87 @@
+{
+  "job_id": "c1e497d6601c59e7b8074bd0e1f7a7c241bfe68f40472397642cde9047ba3f06",
+  "candidate_id": "D0020",
+  "kind": "trace-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "prompt_sha256": "fedf80b9fa7e338021d5310e89b1544af2bdc2039cb38e300f3c050401b8d7a8",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780014.6433294,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 24 assessed dense inputs replay torch.sigmoid against tf.sigmoid with recorded source outputs as oracle. Observations show source and target outputs matching for every index (including bfloat16, float64, extreme/denormal values, and large arrays). The adapter converts dtypes correctly, uses value_test with the recorded tolerances, and no sparse/gradient paths are exercised by these inputs. No target defect is evidenced; the bounded adapter-test preservation claim holds.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7495,
+      "completion_tokens": 173,
+      "total_tokens": 7668
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 24 assessed dense inputs replay torch.sigmoid against tf.sigmoid with recorded source outputs as oracle. Observations show source and target outputs matching for every index (including bfloat16, float64, extreme/denormal values, and large arrays). The adapter converts dtypes correctly, uses value_test with the recorded tolerances, and no sparse/gradient paths are exercised by these inputs. No target defect is evidenced; the bounded adapter-test preservation claim holds.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ]
+  },
+  "seconds": 1.473
+}

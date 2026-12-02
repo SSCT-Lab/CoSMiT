@@ -1,0 +1,77 @@
+{
+  "job_id": "dd45424a1ebc9ed5c7cfd1b8700ce4cb031033e37310459c2ff427852623081c",
+  "candidate_id": "H011",
+  "kind": "trace-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+  ],
+  "prompt_sha256": "5506b7f0038d910f191b7552a76dc1a2fa1376f47c8b60c49b474c1d155107ab",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787203.5658445,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 19 assessed inputs (0-18) show source and target outputs matching the recorded source_reference oracles across dense modes, including float16, bfloat16, uint64, int32, int8, uint8, complex128, and multi-dim cases with exclusive/reverse/axis variations. The adapter's dtype handling (float16 upcast, bfloat16 conversion) and exclusive/reverse logic reproduce the recorded outputs. No target errors or mismatches appear in observations. Unadapted frontend modes are out of scope. The bounded adapter-test preservation claim holds for these inputs.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8131,
+      "completion_tokens": 188,
+      "total_tokens": 8319
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 19 assessed inputs (0-18) show source and target outputs matching the recorded source_reference oracles across dense modes, including float16, bfloat16, uint64, int32, int8, uint8, complex128, and multi-dim cases with exclusive/reverse/axis variations. The adapter's dtype handling (float16 upcast, bfloat16 conversion) and exclusive/reverse logic reproduce the recorded outputs. No target errors or mismatches appear in observations. Unadapted frontend modes are out of scope. The bounded adapter-test preservation claim holds for these inputs.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ]
+  },
+  "seconds": 2.03
+}

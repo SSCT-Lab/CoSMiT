@@ -1,0 +1,63 @@
+{
+  "job_id": "12a7be9e7ab40262f5ee31e91141b540ca54000f86c144d7072c019eae05a18e",
+  "candidate_id": "D0006",
+  "kind": "intenttester-target-api",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "prompt_sha256": "3423b84780432b98a4718983fecea94a293aaf94030055fc1cb0fc06c2ffe3e9",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780059.5490403,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":false,\"reason\":\"The adapter's decode() does not handle the __float__ encoding used in source_reference values (e.g. nan), so expected values remain dicts and array/value_test comparisons fail. Also invoke_test indexes inputs.json by index, but the batch inputs are provided separately; the test parametrizes range(48) while only 13 indices are assessed, and the target operation signature (input) matches kwargs, but the __float__ decoding gap is a concrete defect.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 4763,
+      "completion_tokens": 133,
+      "total_tokens": 4896
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": false,
+    "reason": "The adapter's decode() does not handle the __float__ encoding used in source_reference values (e.g. nan), so expected values remain dicts and array/value_test comparisons fail. Also invoke_test indexes inputs.json by index, but the batch inputs are provided separately; the test parametrizes range(48) while only 13 indices are assessed, and the target operation signature (input) matches kwargs, but the __float__ decoding gap is a concrete defect.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
+  },
+  "seconds": 1.327
+}

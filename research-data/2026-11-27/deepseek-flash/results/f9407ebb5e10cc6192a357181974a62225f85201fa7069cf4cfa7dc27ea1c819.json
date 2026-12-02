@@ -1,0 +1,61 @@
+{
+  "job_id": "f9407ebb5e10cc6192a357181974a62225f85201fa7069cf4cfa7dc27ea1c819",
+  "candidate_id": "D0002",
+  "kind": "trace-llm",
+  "input_indices": [
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "6735629d95f77a15d5edc0c67ed740213183322c95a6e3d24e028fa7e64b4693",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780118.8090935,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 11 assessed inputs (37-47) show source and target outputs matching the recorded source_reference expectations across three repeats, with no errors. The adapter correctly decodes shared refs, handles bfloat16/float32, nan, and sparse/dense modes. value_test tolerances and dtype/shape checks pass. No target test failures observed; behavior and intent preserved within the bounded controlled adapter scope.\",\"input_indices\":[37,38,39,40,41,42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 5785,
+      "completion_tokens": 136,
+      "total_tokens": 5921
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 11 assessed inputs (37-47) show source and target outputs matching the recorded source_reference expectations across three repeats, with no errors. The adapter correctly decodes shared refs, handles bfloat16/float32, nan, and sparse/dense modes. value_test tolerances and dtype/shape checks pass. No target test failures observed; behavior and intent preserved within the bounded controlled adapter scope.",
+    "input_indices": [
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 1.264
+}

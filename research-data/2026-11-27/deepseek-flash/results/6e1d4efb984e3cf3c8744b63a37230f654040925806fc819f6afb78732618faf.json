@@ -1,0 +1,77 @@
+{
+  "job_id": "6e1d4efb984e3cf3c8744b63a37230f654040925806fc819f6afb78732618faf",
+  "candidate_id": "D0055",
+  "kind": "trace-llm",
+  "input_indices": [
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43
+  ],
+  "prompt_sha256": "5c12c9e56009ec2fe299af41443a58790b47aa8b3dd21657919797410be2e571",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787212.954674,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 19 assessed inputs (25-43) show source and target outputs matching under the recorded oracle settings; no source or target errors. The adapter replays captured inputs through torch.sinh vs tf.math.sinh and compares via value_test with the recorded tolerances. Input 26's target output differs in signed-zero/imaginary detail but is within tolerance and nan_to_num handling; source_reference s2 matches. No evidence of lost behavior or intent within the bounded controlled adapter scope. Unadapted frontend modes are out of scope.\",\"input_indices\":[25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7403,
+      "completion_tokens": 178,
+      "total_tokens": 7581
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 19 assessed inputs (25-43) show source and target outputs matching under the recorded oracle settings; no source or target errors. The adapter replays captured inputs through torch.sinh vs tf.math.sinh and compares via value_test with the recorded tolerances. Input 26's target output differs in signed-zero/imaginary detail but is within tolerance and nan_to_num handling; source_reference s2 matches. No evidence of lost behavior or intent within the bounded controlled adapter scope. Unadapted frontend modes are out of scope.",
+    "input_indices": [
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43
+    ]
+  },
+  "seconds": 1.923
+}

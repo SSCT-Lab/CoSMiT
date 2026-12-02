@@ -1,0 +1,69 @@
+{
+  "job_id": "478319294cbe40f495733ba4a35cfddef2242c16c51de2e836212723424158e9",
+  "candidate_id": "E001",
+  "kind": "trace-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "prompt_sha256": "9d223f7203ce187fd71c4e778743abbb4b56f35771d6384dda95d1d23bce01f9",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795785734.7943246,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 15 assessed inputs show source and target outputs matching the recorded source_reference oracles (including shared refs s1,s2,s5,s6,s11/s13). The adapter's tf.cast(other, input.dtype) reproduces torch.add's type promotion for these cases: int32/int32, int64/int64, and mixed int32/float64 where the float64 other is cast to int32 yielding 0, matching source outputs. No target errors or mismatches appear. The unadapted frontend modes are explicitly out of scope. Behavior and intent are preserved for the bounded claim.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 6240,
+      "completion_tokens": 185,
+      "total_tokens": 6425
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 15 assessed inputs show source and target outputs matching the recorded source_reference oracles (including shared refs s1,s2,s5,s6,s11/s13). The adapter's tf.cast(other, input.dtype) reproduces torch.add's type promotion for these cases: int32/int32, int64/int64, and mixed int32/float64 where the float64 other is cast to int32 yielding 0, matching source outputs. No target errors or mismatches appear. The unadapted frontend modes are explicitly out of scope. Behavior and intent are preserved for the bounded claim.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ]
+  },
+  "seconds": 1.473
+}

@@ -1,0 +1,69 @@
+{
+  "job_id": "819112937b3359f67964ba46b47b2630a6de77b0f7eb490b2c24527f5bf6a493",
+  "candidate_id": "E020",
+  "kind": "direct-llm",
+  "input_indices": [
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42
+  ],
+  "prompt_sha256": "5a75296bd1f6282468442be6600432277bef60833b6c52ec8082c0f9fcfcaa52",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795783297.3650835,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Adapter replays captured inputs through tf.transpose (source) and torch permute/conj (target), comparing against recorded source outputs with value_test. Inputs 28-42 cover dense transpose with various perms, conjugate flags, and dtypes (float32/float64), including a 4D perm reversal (39). The target operation correctly implements permute and conj semantics matching tf.transpose. No sparse or gradient cases in this batch. The unadapted modes (out buffer, inplace, wrappers, precision_mode) are explicitly out of scope. Tests are consistent with the bounded claim; no defect found in the assessed indices.\",\"input_indices\":[28,29,30,31,32,33,34,35,36,37,38,39,40,41,42]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7885,
+      "completion_tokens": 191,
+      "total_tokens": 8076
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Adapter replays captured inputs through tf.transpose (source) and torch permute/conj (target), comparing against recorded source outputs with value_test. Inputs 28-42 cover dense transpose with various perms, conjugate flags, and dtypes (float32/float64), including a 4D perm reversal (39). The target operation correctly implements permute and conj semantics matching tf.transpose. No sparse or gradient cases in this batch. The unadapted modes (out buffer, inplace, wrappers, precision_mode) are explicitly out of scope. Tests are consistent with the bounded claim; no defect found in the assessed indices.",
+    "input_indices": [
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42
+    ]
+  },
+  "seconds": 2.095
+}

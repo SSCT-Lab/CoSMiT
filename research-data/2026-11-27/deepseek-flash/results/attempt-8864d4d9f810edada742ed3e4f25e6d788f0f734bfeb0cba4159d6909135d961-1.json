@@ -1,0 +1,39 @@
+{
+  "job_id": "8864d4d9f810edada742ed3e4f25e6d788f0f734bfeb0cba4159d6909135d961",
+  "candidate_id": "D0034",
+  "kind": "intenttester-target-api",
+  "input_indices": [
+    47
+  ],
+  "prompt_sha256": "dedb2b373fdf9b6f4db9429f47c7ee6bc7d2c8abe978b549cae585f98b51a8d4",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795786868.0234497,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"The adapter test code is syntactically valid and uses APIs correctly for the assessed batch. The dense complex128 input is decoded and converted to torch tensors, torch.cosh is invoked, and value_test is called with the provided oracle settings. No undefined references or malformed statements found.\",\"input_indices\":[47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 11868,
+      "completion_tokens": 72,
+      "total_tokens": 11940
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "The adapter test code is syntactically valid and uses APIs correctly for the assessed batch. The dense complex128 input is decoded and converted to torch tensors, torch.cosh is invoked, and value_test is called with the provided oracle settings. No undefined references or malformed statements found.",
+    "input_indices": [
+      47
+    ]
+  },
+  "seconds": 1.22
+}

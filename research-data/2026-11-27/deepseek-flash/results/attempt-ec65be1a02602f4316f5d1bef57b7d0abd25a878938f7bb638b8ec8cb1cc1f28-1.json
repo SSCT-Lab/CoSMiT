@@ -1,0 +1,101 @@
+{
+  "job_id": "ec65be1a02602f4316f5d1bef57b7d0abd25a878938f7bb638b8ec8cb1cc1f28",
+  "candidate_id": "E030",
+  "kind": "direct-llm",
+  "input_indices": [
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "100d7dd25ac15417f72d3310cacf802a792372929ed60708f5f25f26fa9edae1",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795783296.121574,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"The adapter replays captured inputs through the target torch operation and compares against recorded source outputs using the shared value_test oracle. The target operation implements tf.clip_by_value semantics: it clamps t between min and max, with the extra torch.max against -inf guarding against min>max ordering. All 32 listed dense inputs have source_reference values consistent with elementwise clipping (e.g., index 20, 23, 39, 41, 43-47), and the adapter's decode/convert/array paths handle the ndarray and shared-ref encodings correctly. No sparse or gradient cases appear in this batch, so those branches are not exercised but not required. The unadapted frontend modes are explicitly out of scope. No defect in the bounded adapter-test preservation claim is evident.\",\"input_indices\":[17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8025,
+      "completion_tokens": 256,
+      "total_tokens": 8281
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "The adapter replays captured inputs through the target torch operation and compares against recorded source outputs using the shared value_test oracle. The target operation implements tf.clip_by_value semantics: it clamps t between min and max, with the extra torch.max against -inf guarding against min>max ordering. All 32 listed dense inputs have source_reference values consistent with elementwise clipping (e.g., index 20, 23, 39, 41, 43-47), and the adapter's decode/convert/array paths handle the ndarray and shared-ref encodings correctly. No sparse or gradient cases appear in this batch, so those branches are not exercised but not required. The unadapted frontend modes are explicitly out of scope. No defect in the bounded adapter-test preservation claim is evident.",
+    "input_indices": [
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 2.0
+}

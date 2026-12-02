@@ -1,0 +1,83 @@
+{
+  "job_id": "42cc2a4513c342101cdd7f4f22d4893915ac56eb5aece1a6076c3961a9f4b088",
+  "candidate_id": "H004",
+  "kind": "trace-llm",
+  "input_indices": [
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43
+  ],
+  "prompt_sha256": "633496f4a7b2269dd346225425a86767d857f6231919f74c62e171d17b1f7be1",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795779704.2371948,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"violated\",\"behavior_verdict\":\"violated\",\"intent_verdict\":\"undetermined\",\"reason\":\"The adapter's value_test enforces dtype equality (assert_same_type_and_shape) when test_dtypes is true, and all oracle_settings have test_dtypes=true. For integer inputs, torch.trace returns int64 while tf.linalg.trace returns the input dtype (int16/int32/int8), so dtype assertions fail for indices 25,26,27,28,29,30,33,34,42,43. The recorded observations confirm these dtype mismatches (e.g., source int64 vs target int16/int32/int8). Thus the controlled adapter tests are not preserved: the target adapter cannot pass its own oracle for these cases. The intent (trace semantics) appears numerically preserved, but dtype behavior differs, so intent is undetermined rather than clearly preserved.\",\"input_indices\":[22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7298,
+      "completion_tokens": 235,
+      "total_tokens": 7533
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "violated",
+    "behavior_verdict": "violated",
+    "intent_verdict": "undetermined",
+    "reason": "The adapter's value_test enforces dtype equality (assert_same_type_and_shape) when test_dtypes is true, and all oracle_settings have test_dtypes=true. For integer inputs, torch.trace returns int64 while tf.linalg.trace returns the input dtype (int16/int32/int8), so dtype assertions fail for indices 25,26,27,28,29,30,33,34,42,43. The recorded observations confirm these dtype mismatches (e.g., source int64 vs target int16/int32/int8). Thus the controlled adapter tests are not preserved: the target adapter cannot pass its own oracle for these cases. The intent (trace semantics) appears numerically preserved, but dtype behavior differs, so intent is undetermined rather than clearly preserved.",
+    "input_indices": [
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43
+    ]
+  },
+  "seconds": 2.17
+}

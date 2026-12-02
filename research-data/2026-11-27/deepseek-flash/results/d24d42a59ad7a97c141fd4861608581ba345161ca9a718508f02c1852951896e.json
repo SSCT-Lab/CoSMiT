@@ -1,0 +1,65 @@
+{
+  "job_id": "d24d42a59ad7a97c141fd4861608581ba345161ca9a718508f02c1852951896e",
+  "candidate_id": "E029",
+  "kind": "trace-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "prompt_sha256": "1aac495c83257065712a8be6695aa7a4095f9fe844b861a8d454e8f24eb47f49",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780491.4708133,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"violated\",\"behavior_verdict\":\"violated\",\"intent_verdict\":\"undetermined\",\"reason\":\"Target adapter fails on inputs 4-12 with ValueError: tf.cast(None) when min or max is None, whereas source torch.clip accepts None bounds. The target operation unconditionally casts min and max, so any None bound raises. Inputs 0-2 also fail (target_error present) despite source succeeding. Only input 3 passes. This is a genuine behavioral regression in the controlled adapter tests, not an invalid test. Intent (clip semantics with optional bounds) is plausibly preserved in concept but the implementation cannot handle None, so intent preservation is undetermined rather than confirmed.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8215,
+      "completion_tokens": 178,
+      "total_tokens": 8393
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "violated",
+    "behavior_verdict": "violated",
+    "intent_verdict": "undetermined",
+    "reason": "Target adapter fails on inputs 4-12 with ValueError: tf.cast(None) when min or max is None, whereas source torch.clip accepts None bounds. The target operation unconditionally casts min and max, so any None bound raises. Inputs 0-2 also fail (target_error present) despite source succeeding. Only input 3 passes. This is a genuine behavioral regression in the controlled adapter tests, not an invalid test. Intent (clip semantics with optional bounds) is plausibly preserved in concept but the implementation cannot handle None, so intent preservation is undetermined rather than confirmed.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
+  },
+  "seconds": 1.448
+}

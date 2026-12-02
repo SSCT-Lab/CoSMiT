@@ -1,0 +1,61 @@
+{
+  "job_id": "6ff68943db2f15b2bf483d6f31992989220fd5bdc0470d3b1479892e41a11479",
+  "candidate_id": "D0003",
+  "kind": "trace-llm",
+  "input_indices": [
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "0a49ada8b4364280f061fdce9ce2b1f2551625dfb1fb548ef8efecfa9ca63b8b",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787143.448402,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 11 assessed inputs (37-47) show source and target outputs matching the recorded source_reference across three repeats, with no errors. The adapter invokes torch.arccos vs tf.acos and compares via value_test with the recorded oracle settings. NaN cases are handled by nan_to_num in assert_all_close. Dense mode only; unadapted frontend modes are out of scope. No target defect observed in this bounded batch.\",\"input_indices\":[37,38,39,40,41,42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 5787,
+      "completion_tokens": 142,
+      "total_tokens": 5929
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 11 assessed inputs (37-47) show source and target outputs matching the recorded source_reference across three repeats, with no errors. The adapter invokes torch.arccos vs tf.acos and compares via value_test with the recorded oracle settings. NaN cases are handled by nan_to_num in assert_all_close. Dense mode only; unadapted frontend modes are out of scope. No target defect observed in this bounded batch.",
+    "input_indices": [
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 1.632
+}

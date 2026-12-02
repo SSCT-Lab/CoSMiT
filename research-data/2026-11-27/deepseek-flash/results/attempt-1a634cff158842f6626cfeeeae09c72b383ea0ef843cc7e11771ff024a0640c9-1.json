@@ -1,0 +1,91 @@
+{
+  "job_id": "1a634cff158842f6626cfeeeae09c72b383ea0ef843cc7e11771ff024a0640c9",
+  "candidate_id": "D0023",
+  "kind": "trace-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25
+  ],
+  "prompt_sha256": "62b6c74b6825c0d32ce6c6217b986994f5e396aa35a3b73abe216bc81c904c47",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780005.946789,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 26 assessed inputs (0-25) are dense-mode sinh cases. The adapter decodes shared refs, converts to torch/tf, invokes sinh, and compares against recorded source outputs via value_test with the given tolerances. Observations show source and target outputs matching for every input, including inf/-inf and extreme float cases. No sparse or gradient paths are exercised in this batch. The unadapted frontend modes are explicitly out of scope. No target test failure or intent loss is evidenced; the bounded adapter-test preservation claim holds.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7747,
+      "completion_tokens": 193,
+      "total_tokens": 7940
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 26 assessed inputs (0-25) are dense-mode sinh cases. The adapter decodes shared refs, converts to torch/tf, invokes sinh, and compares against recorded source outputs via value_test with the given tolerances. Observations show source and target outputs matching for every input, including inf/-inf and extreme float cases. No sparse or gradient paths are exercised in this batch. The unadapted frontend modes are explicitly out of scope. No target test failure or intent loss is evidenced; the bounded adapter-test preservation claim holds.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25
+    ]
+  },
+  "seconds": 1.742
+}

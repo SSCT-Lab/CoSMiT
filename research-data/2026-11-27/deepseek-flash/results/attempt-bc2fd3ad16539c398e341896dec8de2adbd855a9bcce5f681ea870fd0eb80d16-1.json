@@ -1,0 +1,43 @@
+{
+  "job_id": "bc2fd3ad16539c398e341896dec8de2adbd855a9bcce5f681ea870fd0eb80d16",
+  "candidate_id": "D0063",
+  "kind": "trace-llm",
+  "input_indices": [
+    0,
+    1
+  ],
+  "prompt_sha256": "7ca4e2c10ff368aa24fa8ce733bb685e8211240663ee918211f095ce6486f4a6",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780023.4469395,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Both controlled inputs replay cleanly. Dense input 0: torch.sign matches tf.sign reference and gradient (zeros) matches. Sparse input 1: adapter builds sparse tensor from thresholded x, torch.sign returns sparse output whose indices/shape match the recorded source sparse reference, and values match. Oracle settings (rtol/atol 1e-6, test_dtypes false) are applied consistently. No target defect observed within the bounded adapter claim; unadapted frontend modes are out of scope.\",\"input_indices\":[0,1]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 3997,
+      "completion_tokens": 139,
+      "total_tokens": 4136
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Both controlled inputs replay cleanly. Dense input 0: torch.sign matches tf.sign reference and gradient (zeros) matches. Sparse input 1: adapter builds sparse tensor from thresholded x, torch.sign returns sparse output whose indices/shape match the recorded source sparse reference, and values match. Oracle settings (rtol/atol 1e-6, test_dtypes false) are applied consistently. No target defect observed within the bounded adapter claim; unadapted frontend modes are out of scope.",
+    "input_indices": [
+      0,
+      1
+    ]
+  },
+  "seconds": 1.489
+}

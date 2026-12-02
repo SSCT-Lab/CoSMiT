@@ -1,0 +1,39 @@
+{
+  "job_id": "22f83225b2e625de5f943f7621f081f441780d8a640ba8f5742aef3c8d9dada7",
+  "candidate_id": "D0050",
+  "kind": "intenttester-target-api",
+  "input_indices": [
+    44
+  ],
+  "prompt_sha256": "bb929dea306e664923fa812892c7ec639009ae2c39ebb82af02a664db95a1627",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795783296.886599,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"The adapter test code parses and uses APIs consistently: decode/convert/array helpers handle ndarray, sparse, and bfloat16 cases; value_test is called with valid keyword arguments; and the dense-mode input at index 44 is a complex128 array matching the reciprocal operation. No syntax or API-usage defect found in the assessed batch.\",\"input_indices\":[44]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 11990,
+      "completion_tokens": 84,
+      "total_tokens": 12074
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "The adapter test code parses and uses APIs consistently: decode/convert/array helpers handle ndarray, sparse, and bfloat16 cases; value_test is called with valid keyword arguments; and the dense-mode input at index 44 is a complex128 array matching the reciprocal operation. No syntax or API-usage defect found in the assessed batch.",
+    "input_indices": [
+      44
+    ]
+  },
+  "seconds": 1.174
+}

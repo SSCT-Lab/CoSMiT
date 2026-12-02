@@ -1,0 +1,81 @@
+{
+  "job_id": "31660b92bc8926dde15a704fab683dd154fdc6d385450eb02b46d7ed7262aeb8",
+  "candidate_id": "D0029",
+  "kind": "trace-llm",
+  "input_indices": [
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42
+  ],
+  "prompt_sha256": "0bccd3fe3ce41509c597447e7a4d9d8c104ba73ad6e332878784431aa241199f",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795785721.9758162,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 21 assessed inputs (22-42) replay tf.abs against torch.abs through the controlled adapter. Observations show source and target outputs matching for every index, including complex inputs (35,37-40), negative scalars/arrays (26,33,34,36,41,42), and 2D arrays (27-29). The adapter decodes shared refs, converts dtypes, and applies value_test with the recorded oracle settings. No target errors or mismatches appear. The unadapted frontend modes are explicitly out of scope. Behavior and intent are preserved for this bounded batch.\",\"input_indices\":[22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7611,
+      "completion_tokens": 195,
+      "total_tokens": 7806
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 21 assessed inputs (22-42) replay tf.abs against torch.abs through the controlled adapter. Observations show source and target outputs matching for every index, including complex inputs (35,37-40), negative scalars/arrays (26,33,34,36,41,42), and 2D arrays (27-29). The adapter decodes shared refs, converts dtypes, and applies value_test with the recorded oracle settings. No target errors or mismatches appear. The unadapted frontend modes are explicitly out of scope. Behavior and intent are preserved for this bounded batch.",
+    "input_indices": [
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42
+    ]
+  },
+  "seconds": 1.997
+}

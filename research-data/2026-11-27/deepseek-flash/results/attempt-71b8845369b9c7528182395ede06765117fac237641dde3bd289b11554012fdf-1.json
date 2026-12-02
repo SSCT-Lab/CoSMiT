@@ -1,0 +1,45 @@
+{
+  "job_id": "71b8845369b9c7528182395ede06765117fac237641dde3bd289b11554012fdf",
+  "candidate_id": "D0017",
+  "kind": "direct-llm",
+  "input_indices": [
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "77ef32a94b37bd5435e8dccc04c2ac5e0ae72399a70c1df204b72a7e58935521",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795779684.7753654,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Assessed indices 45-47. Index 45 is a complex64 negation case; source_reference is the exact elementwise negation of the input, and tf.negative matches torch.negative for complex tensors. Indices 46-47 share the same float64 input (s1/s2) and the same source_reference (s21), which is the elementwise negation of that input; tf.negative reproduces it. The adapter converts arrays to the target framework, decodes shared refs, and value_test compares dtype/shape/values with the recorded oracle. No target defect is evidenced; the bounded adapter-test preservation claim holds for these inputs.\",\"input_indices\":[45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8084,
+      "completion_tokens": 172,
+      "total_tokens": 8256
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Assessed indices 45-47. Index 45 is a complex64 negation case; source_reference is the exact elementwise negation of the input, and tf.negative matches torch.negative for complex tensors. Indices 46-47 share the same float64 input (s1/s2) and the same source_reference (s21), which is the elementwise negation of that input; tf.negative reproduces it. The adapter converts arrays to the target framework, decodes shared refs, and value_test compares dtype/shape/values with the recorded oracle. No target defect is evidenced; the bounded adapter-test preservation claim holds for these inputs.",
+    "input_indices": [
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 2.177
+}

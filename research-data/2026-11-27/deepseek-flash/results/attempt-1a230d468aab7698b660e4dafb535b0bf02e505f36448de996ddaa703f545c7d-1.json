@@ -1,0 +1,39 @@
+{
+  "job_id": "1a230d468aab7698b660e4dafb535b0bf02e505f36448de996ddaa703f545c7d",
+  "candidate_id": "D0055",
+  "kind": "intenttester-target-api",
+  "input_indices": [
+    45
+  ],
+  "prompt_sha256": "f59d5c8bfd0b166dc330bed8c5e771454e82d3a488664b54a5e3fbe6103032d6",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795786813.366524,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"The adapter test code parses and uses APIs consistently: decode/convert/array helpers, value_test signature, torch/tf tensor conversions, sparse handling, and gradient checks are all valid for the listed input. No syntax or API-usage defect found in this batch.\",\"input_indices\":[45]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 12210,
+      "completion_tokens": 68,
+      "total_tokens": 12278
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "The adapter test code parses and uses APIs consistently: decode/convert/array helpers, value_test signature, torch/tf tensor conversions, sparse handling, and gradient checks are all valid for the listed input. No syntax or API-usage defect found in this batch.",
+    "input_indices": [
+      45
+    ]
+  },
+  "seconds": 1.344
+}

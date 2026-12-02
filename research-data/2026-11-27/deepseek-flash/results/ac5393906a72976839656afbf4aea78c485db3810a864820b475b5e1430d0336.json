@@ -1,0 +1,41 @@
+{
+  "job_id": "ac5393906a72976839656afbf4aea78c485db3810a864820b475b5e1430d0336",
+  "candidate_id": "D0036",
+  "kind": "trace-llm",
+  "input_indices": [
+    47
+  ],
+  "prompt_sha256": "ad54e36d30bef59470db522704e41a4a95836a98f8e07f1f6e2bc79544501013",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795784924.9979973,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Batch index 47 is a dense scalar float32 case: input 17.1875, source_reference 17.0. Both source (tf.floor) and target (torch.floor) produce 17.0, matching the recorded oracle within atol 1e-06 and dtype/shape checks. The adapter's dense path, conversion, and value_test invocation are consistent with the controlled claim; no sparse, gradient, or official_sign branches are exercised. Unadapted frontend modes are out of scope. No defect found for this input.\",\"input_indices\":[47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 3545,
+      "completion_tokens": 145,
+      "total_tokens": 3690
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Batch index 47 is a dense scalar float32 case: input 17.1875, source_reference 17.0. Both source (tf.floor) and target (torch.floor) produce 17.0, matching the recorded oracle within atol 1e-06 and dtype/shape checks. The adapter's dense path, conversion, and value_test invocation are consistent with the controlled claim; no sparse, gradient, or official_sign branches are exercised. Unadapted frontend modes are out of scope. No defect found for this input.",
+    "input_indices": [
+      47
+    ]
+  },
+  "seconds": 1.624
+}

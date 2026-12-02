@@ -1,0 +1,57 @@
+{
+  "job_id": "0671b34681d458826ed7313acd7d14ff995f20fda312155d36c52355c0337d72",
+  "candidate_id": "H008",
+  "kind": "trace-llm",
+  "input_indices": [
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "a3af641af1cc68ccc7da50a420e5007029af339e8010952e9e450c3e076e1b6f",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780011.5138025,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"violated\",\"behavior_verdict\":\"violated\",\"intent_verdict\":\"undetermined\",\"reason\":\"For input 39, source reference is all zeros (s1) but target output is nonzero tiny values (~6.7e-39). The adapter's value_test uses rtol=null, atol=1e-6, so allclose passes (differences < atol), meaning the test does not catch this mismatch. However, the recorded target output differs from the source oracle, so the bounded preservation claim (target reproduces source outputs) is violated for this batch. Inputs 40,41,43,44,47 match; 42,45,46 show tiny numerical differences within tolerance. The all-zero vs tiny-nonzero discrepancy at index 39 is a genuine behavioral divergence, though within tolerance. Intent (matching tf.matmul semantics) is not clearly lost given tolerance; undetermined.\",\"input_indices\":[39,40,41,42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8158,
+      "completion_tokens": 216,
+      "total_tokens": 8374
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "violated",
+    "behavior_verdict": "violated",
+    "intent_verdict": "undetermined",
+    "reason": "For input 39, source reference is all zeros (s1) but target output is nonzero tiny values (~6.7e-39). The adapter's value_test uses rtol=null, atol=1e-6, so allclose passes (differences < atol), meaning the test does not catch this mismatch. However, the recorded target output differs from the source oracle, so the bounded preservation claim (target reproduces source outputs) is violated for this batch. Inputs 40,41,43,44,47 match; 42,45,46 show tiny numerical differences within tolerance. The all-zero vs tiny-nonzero discrepancy at index 39 is a genuine behavioral divergence, though within tolerance. Intent (matching tf.matmul semantics) is not clearly lost given tolerance; undetermined.",
+    "input_indices": [
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 2.552
+}

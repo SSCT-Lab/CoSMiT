@@ -1,0 +1,53 @@
+{
+  "job_id": "15bf8d6bb7e7b675b69978925db2a6b0e91676dc7fdfa39345136820f462b740",
+  "candidate_id": "D0065",
+  "kind": "intenttester-target-tdl-extension",
+  "input_indices": [
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43
+  ],
+  "prompt_sha256": "f5ce1d0c18775be95036f2ebfc7012bfde423204895ef72f3f637b8e6a787085",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787224.344656,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"TDL matches the adapter's value_test obligations: dtype/shape checks via test_dtypes and value comparison with listed tolerances on all eight dense inputs. Inputs 36-43 are covered, and the unadapted modes are correctly excluded from scope.\",\"input_indices\":[36,37,38,39,40,41,42,43]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 4364,
+      "completion_tokens": 79,
+      "total_tokens": 4443
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "TDL matches the adapter's value_test obligations: dtype/shape checks via test_dtypes and value comparison with listed tolerances on all eight dense inputs. Inputs 36-43 are covered, and the unadapted modes are correctly excluded from scope.",
+    "input_indices": [
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43
+    ]
+  },
+  "seconds": 1.239
+}

@@ -1,0 +1,67 @@
+{
+  "job_id": "c0bd308997f52992bb2fb846fc0b44d681d401e02d31b7ad118ff3d04e4a2654",
+  "candidate_id": "D0039",
+  "kind": "direct-llm",
+  "input_indices": [
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "214c78da4a56f75f8214a5018d1e5e488fbcddabff825c6db132a51d6818d01d",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795783305.9720647,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Adapter replays captured inputs through torch.asin vs tf.math.asin with recorded source outputs as oracle, using value_test tolerances and dtype/shape checks. Inputs 34-47 are dense asin cases (float16/bfloat16/float32/float64, scalar and 1-element) with matching source_reference values; no sparse/gradient branches triggered. No evidence of adapter defect within bounded scope; unadapted frontend modes excluded.\",\"input_indices\":[34,35,36,37,38,39,40,41,42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 4630,
+      "completion_tokens": 151,
+      "total_tokens": 4781
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Adapter replays captured inputs through torch.asin vs tf.math.asin with recorded source outputs as oracle, using value_test tolerances and dtype/shape checks. Inputs 34-47 are dense asin cases (float16/bfloat16/float32/float64, scalar and 1-element) with matching source_reference values; no sparse/gradient branches triggered. No evidence of adapter defect within bounded scope; unadapted frontend modes excluded.",
+    "input_indices": [
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 1.651
+}

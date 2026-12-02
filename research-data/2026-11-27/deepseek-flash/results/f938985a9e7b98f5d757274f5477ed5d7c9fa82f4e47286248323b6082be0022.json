@@ -1,0 +1,47 @@
+{
+  "job_id": "f938985a9e7b98f5d757274f5477ed5d7c9fa82f4e47286248323b6082be0022",
+  "candidate_id": "D0005",
+  "kind": "trace-llm",
+  "input_indices": [
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "02fab3ad1767d22edae8fb40fabc3067add80e734b4ca5350fc2b45e1f03350e",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780501.7303586,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All four assessed inputs (44-47) replay cleanly: source and target outputs match the recorded references, and the adapter's value_test/assertions pass for both torch.arctan and tf.math.atan. Inputs 46/47 share the same scalar argument and reference, consistent with the shared-ref encoding. No target defect is evidenced; unadapted frontend modes are out of scope.\",\"input_indices\":[44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 4028,
+      "completion_tokens": 120,
+      "total_tokens": 4148
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All four assessed inputs (44-47) replay cleanly: source and target outputs match the recorded references, and the adapter's value_test/assertions pass for both torch.arctan and tf.math.atan. Inputs 46/47 share the same scalar argument and reference, consistent with the shared-ref encoding. No target defect is evidenced; unadapted frontend modes are out of scope.",
+    "input_indices": [
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 1.779
+}

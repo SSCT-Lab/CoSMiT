@@ -1,0 +1,65 @@
+{
+  "job_id": "3fac220f9b35262a1d52b6b6647c54971da2588c4d9af23434053920475efec0",
+  "candidate_id": "D0003",
+  "kind": "trace-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "prompt_sha256": "67900ace0c8eef61bc0fd23b3800f214717bf52774b2a2c49b6ed80047b7cbec",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780019.2529743,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 13 assessed inputs (0-12) show source and target outputs matching the recorded source_reference under the shared oracle settings, including nan cases and dtype/shape checks. The adapter correctly converts inputs per framework, handles bfloat16, and applies value_test with the specified tolerances. No target test failures or intent loss observed within the bounded controlled adapter scope. Unadapted frontend modes are out of scope.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 6092,
+      "completion_tokens": 141,
+      "total_tokens": 6233
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 13 assessed inputs (0-12) show source and target outputs matching the recorded source_reference under the shared oracle settings, including nan cases and dtype/shape checks. The adapter correctly converts inputs per framework, handles bfloat16, and applies value_test with the specified tolerances. No target test failures or intent loss observed within the bounded controlled adapter scope. Unadapted frontend modes are out of scope.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
+  },
+  "seconds": 1.22
+}

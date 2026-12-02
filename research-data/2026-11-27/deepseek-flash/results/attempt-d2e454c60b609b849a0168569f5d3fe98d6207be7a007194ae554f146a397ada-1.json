@@ -1,0 +1,41 @@
+{
+  "job_id": "d2e454c60b609b849a0168569f5d3fe98d6207be7a007194ae554f146a397ada",
+  "candidate_id": "E026",
+  "kind": "intenttester-target-tdl-extension",
+  "input_indices": [
+    11,
+    12
+  ],
+  "prompt_sha256": "203ace9fbcb2f637077c8222b2d6fe1ac9690377a1aeacdebfc7f8b65404d296",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795785732.5499816,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"TDL matches the adapter's value_test obligations for inputs 11 and 12: dtype and shape checks via test_dtypes=True, and value comparison using the frozen source references with the listed tolerances. No unadapted modes are claimed.\",\"input_indices\":[11,12]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8255,
+      "completion_tokens": 64,
+      "total_tokens": 8319
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "TDL matches the adapter's value_test obligations for inputs 11 and 12: dtype and shape checks via test_dtypes=True, and value comparison using the frozen source references with the listed tolerances. No unadapted modes are claimed.",
+    "input_indices": [
+      11,
+      12
+    ]
+  },
+  "seconds": 1.15
+}

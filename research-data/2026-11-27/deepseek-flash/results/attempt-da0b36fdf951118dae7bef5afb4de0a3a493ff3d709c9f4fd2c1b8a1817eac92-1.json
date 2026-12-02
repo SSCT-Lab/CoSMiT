@@ -1,0 +1,89 @@
+{
+  "job_id": "da0b36fdf951118dae7bef5afb4de0a3a493ff3d709c9f4fd2c1b8a1817eac92",
+  "candidate_id": "D0065",
+  "kind": "trace-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24
+  ],
+  "prompt_sha256": "d39ae18f4c2b86a4b051c3f0f80e5056635259e379e5610f8a962d7032b29a4c",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780107.3476229,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 25 assessed inputs show source and target outputs matching the recorded source_reference expectations, including bfloat16 inf, complex inf/nan, and extreme float64 cases. The adapter correctly decodes shared refs, converts dtypes, and applies value_test with the recorded tolerances. No target test fails; behavior and intent are preserved within the bounded controlled adapter scope. Unadapted frontend modes are out of scope.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7621,
+      "completion_tokens": 166,
+      "total_tokens": 7787
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 25 assessed inputs show source and target outputs matching the recorded source_reference expectations, including bfloat16 inf, complex inf/nan, and extreme float64 cases. The adapter correctly decodes shared refs, converts dtypes, and applies value_test with the recorded tolerances. No target test fails; behavior and intent are preserved within the bounded controlled adapter scope. Unadapted frontend modes are out of scope.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24
+    ]
+  },
+  "seconds": 1.566
+}

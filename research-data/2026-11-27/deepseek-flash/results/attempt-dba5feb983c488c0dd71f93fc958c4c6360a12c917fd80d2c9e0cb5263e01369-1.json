@@ -1,0 +1,73 @@
+{
+  "job_id": "dba5feb983c488c0dd71f93fc958c4c6360a12c917fd80d2c9e0cb5263e01369",
+  "candidate_id": "E025",
+  "kind": "direct-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "prompt_sha256": "28cffb7cb2f65f33b8b89aa4f524358e8521699533143f0041a6824cf37268c4",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780471.8532548,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"The adapter replays captured inputs through torch.concat and tf.concat, comparing against recorded source references with dtype/shape checks and tolerances. All 17 assessed indices use dense mode with matching concat semantics; shared refs resolve to consistent tensors and expected outputs. No sparse or gradient paths are exercised in this batch. The unadapted frontend modes are explicitly out of scope. No defect in the controlled adapter tests is evident from the listed inputs.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8860,
+      "completion_tokens": 155,
+      "total_tokens": 9015
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "The adapter replays captured inputs through torch.concat and tf.concat, comparing against recorded source references with dtype/shape checks and tolerances. All 17 assessed indices use dense mode with matching concat semantics; shared refs resolve to consistent tensors and expected outputs. No sparse or gradient paths are exercised in this batch. The unadapted frontend modes are explicitly out of scope. No defect in the controlled adapter tests is evident from the listed inputs.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ]
+  },
+  "seconds": 2.029
+}

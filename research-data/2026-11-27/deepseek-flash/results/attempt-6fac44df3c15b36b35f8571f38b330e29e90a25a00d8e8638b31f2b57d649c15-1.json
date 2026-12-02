@@ -1,0 +1,77 @@
+{
+  "job_id": "6fac44df3c15b36b35f8571f38b330e29e90a25a00d8e8638b31f2b57d649c15",
+  "candidate_id": "E001",
+  "kind": "intenttester-target-tdl-extension",
+  "input_indices": [
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "913cf41060a10ed22fbf6b43eb2366a36d8ba85949ddf64db789fa0b69923988",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795783061.1054418,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"TDL matches the adapter test: for indices 28-47 it requires dtype/shape identity via value_test(test_dtypes=True) and value comparison against frozen source references with the listed tolerances. The test code indeed calls value_test with test_dtypes from oracle_settings and compares actual to source_reference; no extra assertions apply since official_sign is false and no sparse/gradient modes are in this batch.\",\"input_indices\":[28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7422,
+      "completion_tokens": 134,
+      "total_tokens": 7556
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "TDL matches the adapter test: for indices 28-47 it requires dtype/shape identity via value_test(test_dtypes=True) and value comparison against frozen source references with the listed tolerances. The test code indeed calls value_test with test_dtypes from oracle_settings and compares actual to source_reference; no extra assertions apply since official_sign is false and no sparse/gradient modes are in this batch.",
+    "input_indices": [
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 1.715
+}

@@ -1,0 +1,39 @@
+{
+  "job_id": "f0bfe2c7491c9cf14b913b5d43d47ff34f235e2c667c0e48d79273e2351e893f",
+  "candidate_id": "E001",
+  "kind": "intenttester-target-api",
+  "input_indices": [
+    47
+  ],
+  "prompt_sha256": "7c0683c7ff50f2865533af808969ab210d07e18150d1bbe8ca50cca8d9e8fcd2",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795782970.4348848,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"The adapter test code is syntactically well-formed and uses APIs correctly for the assessed dense case. decode/convert/array handle the listed ndarray inputs, invoke_test loads case/inputs/protocol and calls value_test with valid parameters, and the target tensorflow_call signature matches the provided arguments. No syntax or API-usage defect found for input 47.\",\"input_indices\":[47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 3847,
+      "completion_tokens": 88,
+      "total_tokens": 3935
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "The adapter test code is syntactically well-formed and uses APIs correctly for the assessed dense case. decode/convert/array handle the listed ndarray inputs, invoke_test loads case/inputs/protocol and calls value_test with valid parameters, and the target tensorflow_call signature matches the provided arguments. No syntax or API-usage defect found for input 47.",
+    "input_indices": [
+      47
+    ]
+  },
+  "seconds": 1.547
+}

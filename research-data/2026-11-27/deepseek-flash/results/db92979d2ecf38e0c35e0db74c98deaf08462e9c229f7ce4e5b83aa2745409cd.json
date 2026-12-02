@@ -1,0 +1,69 @@
+{
+  "job_id": "db92979d2ecf38e0c35e0db74c98deaf08462e9c229f7ce4e5b83aa2745409cd",
+  "candidate_id": "E029",
+  "kind": "intenttester-source-tdl",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "prompt_sha256": "4b5f3326bf98ce9140b4ea46906b98519b6b11c2a46345bd6e43a2c93e5e999f",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795779692.39637,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"TDL matches the adapter: value_test(test_dtypes=True) enforces dtype and shape via assert_same_type_and_shape, and value comparison uses the frozen source_reference with the listed oracle tolerances across all 16 dense inputs. No sparse or gradient cases are present, and unadapted frontend modes are out of scope.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8755,
+      "completion_tokens": 111,
+      "total_tokens": 8866
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "TDL matches the adapter: value_test(test_dtypes=True) enforces dtype and shape via assert_same_type_and_shape, and value comparison uses the frozen source_reference with the listed oracle tolerances across all 16 dense inputs. No sparse or gradient cases are present, and unadapted frontend modes are out of scope.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  "seconds": 1.134
+}

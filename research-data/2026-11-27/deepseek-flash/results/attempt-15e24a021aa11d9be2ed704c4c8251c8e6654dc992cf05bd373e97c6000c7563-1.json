@@ -1,0 +1,73 @@
+{
+  "job_id": "15e24a021aa11d9be2ed704c4c8251c8e6654dc992cf05bd373e97c6000c7563",
+  "candidate_id": "D0012",
+  "kind": "trace-llm",
+  "input_indices": [
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40
+  ],
+  "prompt_sha256": "b052c6efcd44548bb68fc2941fb81db0ba67df84d997b4e4cc8961db46d89f8b",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780053.5593724,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"violated\",\"behavior_verdict\":\"violated\",\"intent_verdict\":\"violated\",\"reason\":\"Target implements tf.exp(input)-1 instead of expm1. For tiny inputs (indices 27,32,33,34,35,37,40) exp(x)-1 loses precision and returns 0.0 while source expm1 returns the tiny nonzero value; these are exact-value mismatches beyond tolerance. Also index 24 target gives inf where source gives finite 1.76e135 (exp overflow), and index 36/38 show inf vs finite. The adapter tests replay these and would fail, so the bounded preservation claim is violated.\",\"input_indices\":[24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7857,
+      "completion_tokens": 180,
+      "total_tokens": 8037
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "violated",
+    "behavior_verdict": "violated",
+    "intent_verdict": "violated",
+    "reason": "Target implements tf.exp(input)-1 instead of expm1. For tiny inputs (indices 27,32,33,34,35,37,40) exp(x)-1 loses precision and returns 0.0 while source expm1 returns the tiny nonzero value; these are exact-value mismatches beyond tolerance. Also index 24 target gives inf where source gives finite 1.76e135 (exp overflow), and index 36/38 show inf vs finite. The adapter tests replay these and would fail, so the bounded preservation claim is violated.",
+    "input_indices": [
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40
+    ]
+  },
+  "seconds": 2.07
+}

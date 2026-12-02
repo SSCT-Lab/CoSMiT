@@ -1,0 +1,49 @@
+{
+  "job_id": "2588cecfff7cf60a04e105089d51cdf0b633475b72ad9d37d727ef39f95c1f34",
+  "candidate_id": "H005",
+  "kind": "trace-llm",
+  "input_indices": [
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "f6c138a690321d0f4deae81a601a2ec78254cb0bb024cd6788edbe23f2fe5c2f",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787389.356582,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"violated\",\"behavior_verdict\":\"violated\",\"intent_verdict\":\"undetermined\",\"reason\":\"Inputs 43-45 share arguments s0 whose input row 3 is [72,-65,38,57,38], but the recorded source_reference s3 (cumsum along dim 1) row 3 is [72,7,45,102,140], which corresponds to last element 38? Actually cumsum of [72,-65,38,57,38] = [72,7,45,102,140], matching s3. Target output s13 uses s4 which equals s3, so dense cases pass. Inputs 46/47: source_reference s6/s8 differ from actual cumsum of the given input. For input 46, input row 3 is [72,-65,38,57,-10]; cumsum = [72,7,45,102,92], matching s7 (target output) but source_reference s6 also equals s7? s6 references s7, so source_reference equals target output, consistent. For input 47, input row 6 is [-52,80,10,-54,-35]; cumsum = [-52,28,38,-16,-51], matching s9 (target output) and s8 references s9. So expectations match. However the adapter's value_test compares actual vs expected; for int64 dtype, assert_all_close uses np.allclose with rtol from tolerance dict (None->1e-05) and atol 1e-06, fine for exact ints. The dense cases 43-45: source_reference s3 row 3 is [72,7,45,102,140] but input row 3 is [72,-65,38,57,38] giving cumsum [72,7,45,102,140] — consistent. Target output s13 uses s4 which equals s3. So all pass. But wait: the source_reference for 43-45 is s3 with dtype int64; target output s13 dtype int16. value_test with test_dtypes=true asserts dtype equality: int16 vs int64 mismatch -> failure. Indeed s13 dtype int16, s3 dtype int64. That is a target test failure due to dtype mismatch, indicating behavior not preserved (tf.cumsum on int16 returns int16, torch.cumsum returns int64). So behavior violated. Intent: original torch.cumsum promotes int16 to int64; tf.cumsum keeps int16. The adapter test expects dtype match, so intent (matching torch semantics) is arguably violated too, but intent is distinct; the recorded oracle is source output int64, so target failing dtype means intent not preserved. However intent_verdict should reflect whether the intended behavior (source semantics) is preserved by target; it is not. But the instruction says a failing target test alone does not imply intent lost. Here the dtype difference is a genuine semantic divergence, so intent violated. I'll set intent violated.\",\"input_indices\":[43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 4783,
+      "completion_tokens": 655,
+      "total_tokens": 5438
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "violated",
+    "behavior_verdict": "violated",
+    "intent_verdict": "undetermined",
+    "reason": "Inputs 43-45 share arguments s0 whose input row 3 is [72,-65,38,57,38], but the recorded source_reference s3 (cumsum along dim 1) row 3 is [72,7,45,102,140], which corresponds to last element 38? Actually cumsum of [72,-65,38,57,38] = [72,7,45,102,140], matching s3. Target output s13 uses s4 which equals s3, so dense cases pass. Inputs 46/47: source_reference s6/s8 differ from actual cumsum of the given input. For input 46, input row 3 is [72,-65,38,57,-10]; cumsum = [72,7,45,102,92], matching s7 (target output) but source_reference s6 also equals s7? s6 references s7, so source_reference equals target output, consistent. For input 47, input row 6 is [-52,80,10,-54,-35]; cumsum = [-52,28,38,-16,-51], matching s9 (target output) and s8 references s9. So expectations match. However the adapter's value_test compares actual vs expected; for int64 dtype, assert_all_close uses np.allclose with rtol from tolerance dict (None->1e-05) and atol 1e-06, fine for exact ints. The dense cases 43-45: source_reference s3 row 3 is [72,7,45,102,140] but input row 3 is [72,-65,38,57,38] giving cumsum [72,7,45,102,140] — consistent. Target output s13 uses s4 which equals s3. So all pass. But wait: the source_reference for 43-45 is s3 with dtype int64; target output s13 dtype int16. value_test with test_dtypes=true asserts dtype equality: int16 vs int64 mismatch -> failure. Indeed s13 dtype int16, s3 dtype int64. That is a target test failure due to dtype mismatch, indicating behavior not preserved (tf.cumsum on int16 returns int16, torch.cumsum returns int64). So behavior violated. Intent: original torch.cumsum promotes int16 to int64; tf.cumsum keeps int16. The adapter test expects dtype match, so intent (matching torch semantics) is arguably violated too, but intent is distinct; the recorded oracle is source output int64, so target failing dtype means intent not preserved. However intent_verdict should reflect whether the intended behavior (source semantics) is preserved by target; it is not. But the instruction says a failing target test alone does not imply intent lost. Here the dtype difference is a genuine semantic divergence, so intent violated. I'll set intent violated.",
+    "input_indices": [
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 4.122
+}

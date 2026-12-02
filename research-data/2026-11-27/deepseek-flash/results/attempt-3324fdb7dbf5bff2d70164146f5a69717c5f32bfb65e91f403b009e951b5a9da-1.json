@@ -1,0 +1,49 @@
+{
+  "job_id": "3324fdb7dbf5bff2d70164146f5a69717c5f32bfb65e91f403b009e951b5a9da",
+  "candidate_id": "H002",
+  "kind": "trace-llm",
+  "input_indices": [
+    40,
+    41,
+    42,
+    43,
+    44
+  ],
+  "prompt_sha256": "a19c5f1445a1523925326643d944e02f9f3535f636202e1603a20be1d02d8119",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780113.1164403,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Assessed indices 40-44. Adapter decodes shared refs, converts to torch/tf, invokes matmul, and compares against recorded source outputs with configured tolerances. Observations show source and target outputs matching within tolerance for all five inputs (40,41,44 dense matmul; 42,43 identical shared case). No errors, no shape/dtype mismatch, official_sign false so shape assert skipped. Target operation handles 1D expansion consistent with matmul semantics. No evidence of behavioral or intent loss within the bounded controlled adapter scope; unadapted frontend modes are out of scope.\",\"input_indices\":[40,41,42,43,44]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8206,
+      "completion_tokens": 164,
+      "total_tokens": 8370
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Assessed indices 40-44. Adapter decodes shared refs, converts to torch/tf, invokes matmul, and compares against recorded source outputs with configured tolerances. Observations show source and target outputs matching within tolerance for all five inputs (40,41,44 dense matmul; 42,43 identical shared case). No errors, no shape/dtype mismatch, official_sign false so shape assert skipped. Target operation handles 1D expansion consistent with matmul semantics. No evidence of behavioral or intent loss within the bounded controlled adapter scope; unadapted frontend modes are out of scope.",
+    "input_indices": [
+      40,
+      41,
+      42,
+      43,
+      44
+    ]
+  },
+  "seconds": 1.49
+}

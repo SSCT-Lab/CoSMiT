@@ -1,0 +1,41 @@
+{
+  "job_id": "ea83d5ddf7f75269397edd771ed4b1995a1f62efd2785755c33b1d58ab7e24ff",
+  "candidate_id": "H003",
+  "kind": "trace-llm",
+  "input_indices": [
+    47
+  ],
+  "prompt_sha256": "1e93085ce33bd71981f221441850998c3772e82fd46643128b70ee33007f7d7f",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795784930.3630223,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Batch index 47 is a dense-mode case comparing torch.det against tf.linalg.det. Source reference 30764.6171875 and target output 30764.625 differ by ~0.008, within float32 tolerance (rtol 1e-5, atol 1e-6) relative to magnitude ~3e4 (allowed ~0.3). value_test dtype/shape checks pass; official_sign false so no extra shape assert. No sparse/gradient branches triggered. Adapter faithfully replays captured input and oracle; behavior and intent preserved for this bounded case.\",\"input_indices\":[47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 3762,
+      "completion_tokens": 156,
+      "total_tokens": 3918
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Batch index 47 is a dense-mode case comparing torch.det against tf.linalg.det. Source reference 30764.6171875 and target output 30764.625 differ by ~0.008, within float32 tolerance (rtol 1e-5, atol 1e-6) relative to magnitude ~3e4 (allowed ~0.3). value_test dtype/shape checks pass; official_sign false so no extra shape assert. No sparse/gradient branches triggered. Adapter faithfully replays captured input and oracle; behavior and intent preserved for this bounded case.",
+    "input_indices": [
+      47
+    ]
+  },
+  "seconds": 1.894
+}

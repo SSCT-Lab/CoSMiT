@@ -1,0 +1,83 @@
+{
+  "job_id": "00baea0c28e673678d2e7cd8d0baea30176be5e620b2c799e287ec68e31003b1",
+  "candidate_id": "D0059",
+  "kind": "trace-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+  ],
+  "prompt_sha256": "3c2f76ce5de812c7d4cd657e348b9661ef92600890f9d236d2627e37fb0229c4",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780108.4092522,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"The adapter replays captured inputs through torch.tanh and compares against recorded source outputs with the shared value_test tolerances. All 22 assessed inputs have matching source/target observations (no errors, identical outputs), and the source_reference values align with the recorded source_output for each case. The controlled adapter faithfully preserves the bounded native-output behavior and intent for these inputs; unadapted frontend modes are out of scope.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7880,
+      "completion_tokens": 159,
+      "total_tokens": 8039
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "The adapter replays captured inputs through torch.tanh and compares against recorded source outputs with the shared value_test tolerances. All 22 assessed inputs have matching source/target observations (no errors, identical outputs), and the source_reference values align with the recorded source_output for each case. The controlled adapter faithfully preserves the bounded native-output behavior and intent for these inputs; unadapted frontend modes are out of scope.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ]
+  },
+  "seconds": 1.386
+}

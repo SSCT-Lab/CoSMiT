@@ -1,0 +1,49 @@
+{
+  "job_id": "8618a1a7ac3d6c2d52274b799b1004ea63e94e8fb934b9297d9ef58a767dc177",
+  "candidate_id": "E025",
+  "kind": "trace-llm",
+  "input_indices": [
+    36,
+    37,
+    38,
+    39,
+    40
+  ],
+  "prompt_sha256": "b6ca70fc48dee6d569db598e8e197193e475b6d8737bb30a5738b47a34e7bc02",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787204.3025203,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"violated\",\"behavior_verdict\":\"violated\",\"intent_verdict\":\"undetermined\",\"reason\":\"Inputs 36 and 40 fail on the target: tf.concat rejects mixed dtypes (float16 vs float32; bfloat16 vs float16), while torch.concat accepts them. The adapter passes heterogeneous tensor lists directly to tf.concat without dtype promotion, so the target behavior diverges from the source oracle. Inputs 37-39 pass. The failures are genuine target defects in the controlled adapter, not test artifacts. Intent (whether the original frontend intended dtype promotion) is not established by these samples, so intent is undetermined.\",\"input_indices\":[36,37,38,39,40]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8961,
+      "completion_tokens": 151,
+      "total_tokens": 9112
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "violated",
+    "behavior_verdict": "violated",
+    "intent_verdict": "undetermined",
+    "reason": "Inputs 36 and 40 fail on the target: tf.concat rejects mixed dtypes (float16 vs float32; bfloat16 vs float16), while torch.concat accepts them. The adapter passes heterogeneous tensor lists directly to tf.concat without dtype promotion, so the target behavior diverges from the source oracle. Inputs 37-39 pass. The failures are genuine target defects in the controlled adapter, not test artifacts. Intent (whether the original frontend intended dtype promotion) is not established by these samples, so intent is undetermined.",
+    "input_indices": [
+      36,
+      37,
+      38,
+      39,
+      40
+    ]
+  },
+  "seconds": 1.675
+}

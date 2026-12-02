@@ -1,0 +1,65 @@
+{
+  "job_id": "ac03b60d09d103528c64bbdc13557957e90da4da5dbdd96939e6e70039d14283",
+  "candidate_id": "D0002",
+  "kind": "intenttester-target-api",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "prompt_sha256": "11a1f079e81424bd3aed8630fc8f0c560942434f1e5418430ef10485f901d96d",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780098.6902826,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":false,\"reason\":\"The adapter calls fn(**kwargs), but the target operation defines tensorflow_call(input), so every dense case raises TypeError for unexpected keyword 'input'. The sparse branch also passes x= to a function whose parameter is input, and the gradient branch calls fn(x=v) with the same mismatch.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8743,
+      "completion_tokens": 98,
+      "total_tokens": 8841
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": false,
+    "reason": "The adapter calls fn(**kwargs), but the target operation defines tensorflow_call(input), so every dense case raises TypeError for unexpected keyword 'input'. The sparse branch also passes x= to a function whose parameter is input, and the gradient branch calls fn(x=v) with the same mismatch.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ]
+  },
+  "seconds": 1.214
+}

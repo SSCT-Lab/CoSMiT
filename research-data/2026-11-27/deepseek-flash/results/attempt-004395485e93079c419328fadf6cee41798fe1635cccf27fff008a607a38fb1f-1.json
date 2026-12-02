@@ -1,0 +1,61 @@
+{
+  "job_id": "004395485e93079c419328fadf6cee41798fe1635cccf27fff008a607a38fb1f",
+  "candidate_id": "E001",
+  "kind": "trace-llm",
+  "input_indices": [
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "e51cb62e4817e9f3296e544d98ea5f9c89dc1d96bdbdb4844d1dc5f298588161",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795779708.7249043,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 11 assessed inputs (37-47) show source and target outputs matching the recorded source_reference oracles, including dtype/shape via value_test. The adapter's tf.cast(other, input.dtype) mirrors torch.add's type promotion for these cases (int64+int64, float32+int32, float64+float64). Sparse/gradient branches are not exercised by these dense inputs. Unadapted frontend modes are out of scope. No target test failure observed; behavior and intent preserved within the bounded claim.\",\"input_indices\":[37,38,39,40,41,42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 6436,
+      "completion_tokens": 163,
+      "total_tokens": 6599
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 11 assessed inputs (37-47) show source and target outputs matching the recorded source_reference oracles, including dtype/shape via value_test. The adapter's tf.cast(other, input.dtype) mirrors torch.add's type promotion for these cases (int64+int64, float32+int32, float64+float64). Sparse/gradient branches are not exercised by these dense inputs. Unadapted frontend modes are out of scope. No target test failure observed; behavior and intent preserved within the bounded claim.",
+    "input_indices": [
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 1.283
+}

@@ -1,0 +1,39 @@
+{
+  "job_id": "8d8b3f0fe321fe812d2e4e8aa8349c42e6521da8896477f59a268c20872a8b07",
+  "candidate_id": "D0065",
+  "kind": "intenttester-target-api",
+  "input_indices": [
+    47
+  ],
+  "prompt_sha256": "50ba9e168628333743aab0eb5b26ce8cfa5855d46330662e4c587637e6345493",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795782932.9463005,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"The adapter test code is syntactically valid and uses APIs correctly. The single assessed input (index 47) is a dense complex128 case; decode, convert, array, and value_test calls are consistent, and the torch.sinh target call is valid. No syntax or API usage errors found.\",\"input_indices\":[47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 12193,
+      "completion_tokens": 75,
+      "total_tokens": 12268
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "The adapter test code is syntactically valid and uses APIs correctly. The single assessed input (index 47) is a dense complex128 case; decode, convert, array, and value_test calls are consistent, and the torch.sinh target call is valid. No syntax or API usage errors found.",
+    "input_indices": [
+      47
+    ]
+  },
+  "seconds": 1.271
+}

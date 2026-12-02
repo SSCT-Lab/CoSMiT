@@ -1,0 +1,67 @@
+{
+  "job_id": "9311fae84ef736a11abc48b49291b47afc372c1484a4c3aa3449dd2a49e2681a",
+  "candidate_id": "D0043",
+  "kind": "trace-llm",
+  "input_indices": [
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26
+  ],
+  "prompt_sha256": "d1ba5634d90a44ca883b4a8f079e542ec94ac68719ae40c4b5643b013aa29ec7",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780007.8378956,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 14 assessed inputs (13-26) show source and target outputs matching the recorded source_reference oracles, including dense float64/complex/bfloat16/float32 cases and shared-ref cases. The adapter correctly decodes shared refs, converts dtypes, and applies value_test with the recorded tolerances. No target failures or divergences appear in the observations; the bounded native-output adapter claim is preserved. Unadapted frontend modes are out of scope.\",\"input_indices\":[13,14,15,16,17,18,19,20,21,22,23,24,25,26]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8065,
+      "completion_tokens": 154,
+      "total_tokens": 8219
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 14 assessed inputs (13-26) show source and target outputs matching the recorded source_reference oracles, including dense float64/complex/bfloat16/float32 cases and shared-ref cases. The adapter correctly decodes shared refs, converts dtypes, and applies value_test with the recorded tolerances. No target failures or divergences appear in the observations; the bounded native-output adapter claim is preserved. Unadapted frontend modes are out of scope.",
+    "input_indices": [
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26
+    ]
+  },
+  "seconds": 1.482
+}

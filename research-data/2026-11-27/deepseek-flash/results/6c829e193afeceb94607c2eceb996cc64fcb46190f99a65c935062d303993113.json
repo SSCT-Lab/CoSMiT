@@ -1,0 +1,57 @@
+{
+  "job_id": "6c829e193afeceb94607c2eceb996cc64fcb46190f99a65c935062d303993113",
+  "candidate_id": "H008",
+  "kind": "trace-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "prompt_sha256": "779231f871850b60260586aa296986ea8e27df4aff8925d20b40184026effbc0",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787367.0487204,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All nine assessed dense inputs (0-8) replay through the adapter: arguments decode correctly, transpose/adjoint flags are applied in pytorch_call, and recorded target outputs match source_reference within the oracle tolerances (rtol null -> dtype tolerance, atol 1e-6). Inputs 0,1,3,5,7 are zero/degenerate cases matching exactly; 2,4,6,8 complex/float matmul outputs agree with recorded references. No sparse or gradient paths are exercised in this batch, and unadapted frontend modes are out of scope. The adapter faithfully preserves the bounded native-output behavior and intent for these inputs.\",\"input_indices\":[0,1,2,3,4,5,6,7,8]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8312,
+      "completion_tokens": 185,
+      "total_tokens": 8497
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All nine assessed dense inputs (0-8) replay through the adapter: arguments decode correctly, transpose/adjoint flags are applied in pytorch_call, and recorded target outputs match source_reference within the oracle tolerances (rtol null -> dtype tolerance, atol 1e-6). Inputs 0,1,3,5,7 are zero/degenerate cases matching exactly; 2,4,6,8 complex/float matmul outputs agree with recorded references. No sparse or gradient paths are exercised in this batch, and unadapted frontend modes are out of scope. The adapter faithfully preserves the bounded native-output behavior and intent for these inputs.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "seconds": 2.276
+}

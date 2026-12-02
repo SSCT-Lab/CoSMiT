@@ -1,0 +1,39 @@
+{
+  "job_id": "173aeea919e1f09b33d6f1f31421ac3fedf90c2c0babf24f1c573fcc75763bf1",
+  "candidate_id": "D0046",
+  "kind": "intenttester-target-api",
+  "input_indices": [
+    47
+  ],
+  "prompt_sha256": "b882dd2fa1e3d486bd8ad8c274ec393772fcd610fea993719b439edb702518fb",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787222.810055,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"The adapter test code is syntactically valid and uses APIs correctly for the assessed batch. The single dense input (index 47) flows through decode, convert, and invoke_test without undefined references; value_test and array handling are consistent, and no malformed statements or invalid calls appear.\",\"input_indices\":[47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 3370,
+      "completion_tokens": 72,
+      "total_tokens": 3442
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "The adapter test code is syntactically valid and uses APIs correctly for the assessed batch. The single dense input (index 47) flows through decode, convert, and invoke_test without undefined references; value_test and array handling are consistent, and no malformed statements or invalid calls appear.",
+    "input_indices": [
+      47
+    ]
+  },
+  "seconds": 1.232
+}

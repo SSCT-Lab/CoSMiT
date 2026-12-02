@@ -1,0 +1,53 @@
+{
+  "job_id": "dc1d3456c25c4e4897c8e8f981a58e0ea84a798e10854d847e09990da756ee62",
+  "candidate_id": "H002",
+  "kind": "direct-llm",
+  "input_indices": [
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "prompt_sha256": "b594ae92c13e42502f1e53aab62688af5e7ddfdfc6cb2fb5d1969bd09a84906d",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795782938.1675828,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Adapter replays captured inputs through tf.matmul with 1-D promotion matching torch.matmul semantics; oracle settings rtol=0.01/atol=1e-6 are applied via value_test. Indices 40-46 are dense matmul cases with consistent shapes and recorded source references; no sparse/gradient branches triggered. No evidence of behavioral or intent loss within the bounded claim.\",\"input_indices\":[40,41,42,43,44,45,46]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7724,
+      "completion_tokens": 125,
+      "total_tokens": 7849
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Adapter replays captured inputs through tf.matmul with 1-D promotion matching torch.matmul semantics; oracle settings rtol=0.01/atol=1e-6 are applied via value_test. Indices 40-46 are dense matmul cases with consistent shapes and recorded source references; no sparse/gradient branches triggered. No evidence of behavioral or intent loss within the bounded claim.",
+    "input_indices": [
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46
+    ]
+  },
+  "seconds": 1.491
+}

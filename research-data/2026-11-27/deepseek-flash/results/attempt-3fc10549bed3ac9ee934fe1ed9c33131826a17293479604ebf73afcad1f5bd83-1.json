@@ -1,0 +1,53 @@
+{
+  "job_id": "3fc10549bed3ac9ee934fe1ed9c33131826a17293479604ebf73afcad1f5bd83",
+  "candidate_id": "E004",
+  "kind": "direct-llm",
+  "input_indices": [
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33
+  ],
+  "prompt_sha256": "74679355cadbf6a748e458e8380cd247fbff3b50618621c4641fa02cae06a01f",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795783036.050963,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"The controlled adapter replays captured inputs through torch.sub and compares against recorded TensorFlow source outputs using value_test with the specified tolerances. The listed inputs (27-33) are dense subtract cases; the adapter decodes shared refs, converts arrays to torch tensors, and checks dtype/shape/value. No evidence in the supplied tests or inputs shows a preservation failure for this bounded claim. Sparse/gradient branches are not exercised by these indices, and unadapted frontend modes are out of scope.\",\"input_indices\":[27,28,29,30,31,32,33]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 9359,
+      "completion_tokens": 147,
+      "total_tokens": 9506
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "The controlled adapter replays captured inputs through torch.sub and compares against recorded TensorFlow source outputs using value_test with the specified tolerances. The listed inputs (27-33) are dense subtract cases; the adapter decodes shared refs, converts arrays to torch tensors, and checks dtype/shape/value. No evidence in the supplied tests or inputs shows a preservation failure for this bounded claim. Sparse/gradient branches are not exercised by these indices, and unadapted frontend modes are out of scope.",
+    "input_indices": [
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33
+    ]
+  },
+  "seconds": 1.528
+}

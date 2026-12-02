@@ -1,0 +1,75 @@
+{
+  "job_id": "eab7b91e48ec34d31ef977503817e677953b1aa601996f4ff1bdda4eb3cf5cfb",
+  "candidate_id": "D0039",
+  "kind": "trace-llm",
+  "input_indices": [
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39
+  ],
+  "prompt_sha256": "52229fa3ec8971dfae76abe4cd08b0f593b2f0dcff96eebc5aae523a2e47a8ae",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787366.491083,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 18 assessed inputs (22-39) show source and target outputs matching within the recorded oracle tolerances; no errors. The adapter correctly decodes shared refs, converts dtypes (float16/bfloat16/float32), and compares against recorded source references. Inputs 28/29 and 30/31 show source/target dtype differences (float32 vs float32 shape variants) but value_test with test_dtypes=true would flag dtype mismatch; however observations show target_output s21 (float32) vs source s23 (float32) — same dtype, differing only in tiny value representation, within tolerance. No target test failures observed. Intent (asin semantics) preserved.\",\"input_indices\":[22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8049,
+      "completion_tokens": 207,
+      "total_tokens": 8256
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 18 assessed inputs (22-39) show source and target outputs matching within the recorded oracle tolerances; no errors. The adapter correctly decodes shared refs, converts dtypes (float16/bfloat16/float32), and compares against recorded source references. Inputs 28/29 and 30/31 show source/target dtype differences (float32 vs float32 shape variants) but value_test with test_dtypes=true would flag dtype mismatch; however observations show target_output s21 (float32) vs source s23 (float32) — same dtype, differing only in tiny value representation, within tolerance. No target test failures observed. Intent (asin semantics) preserved.",
+    "input_indices": [
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ]
+  },
+  "seconds": 2.407
+}

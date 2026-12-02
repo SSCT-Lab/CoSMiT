@@ -1,0 +1,83 @@
+{
+  "job_id": "31be9af73ee701f41514e8dabdb27193e076c31622b1c3a6da56884521be9e88",
+  "candidate_id": "D0009",
+  "kind": "trace-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+  ],
+  "prompt_sha256": "2de8bd71e1326ad6656313a74990b41d41f4fee7b8f328fd51288443c958e232",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787203.8181465,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"violated\",\"behavior_verdict\":\"violated\",\"intent_verdict\":\"undetermined\",\"reason\":\"The adapter claims to preserve the controlled native-output tests, but several target cases fail. Inputs 1, 2, 5, 6, 7, 8, 17 use int32/uint8/int16 inputs; TensorFlow tf.cos rejects these dtypes (InvalidArgumentError), while the source torch.cos succeeds. The adapter does not cast or otherwise handle these dtype mismatches, so the target test fails where the source reference succeeds. Input 4 (int16) likewise fails. These are genuine behavioral divergences in the controlled adapter, not merely unimplemented frontend modes. The intent (cos semantics) may still be preserved for supported dtypes, but the bounded adapter-test preservation claim is violated because the target adapter cannot reproduce the recorded source outputs for the listed inputs.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7582,
+      "completion_tokens": 237,
+      "total_tokens": 7819
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "violated",
+    "behavior_verdict": "violated",
+    "intent_verdict": "undetermined",
+    "reason": "The adapter claims to preserve the controlled native-output tests, but several target cases fail. Inputs 1, 2, 5, 6, 7, 8, 17 use int32/uint8/int16 inputs; TensorFlow tf.cos rejects these dtypes (InvalidArgumentError), while the source torch.cos succeeds. The adapter does not cast or otherwise handle these dtype mismatches, so the target test fails where the source reference succeeds. Input 4 (int16) likewise fails. These are genuine behavioral divergences in the controlled adapter, not merely unimplemented frontend modes. The intent (cos semantics) may still be preserved for supported dtypes, but the bounded adapter-test preservation claim is violated because the target adapter cannot reproduce the recorded source outputs for the listed inputs.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ]
+  },
+  "seconds": 2.287
+}

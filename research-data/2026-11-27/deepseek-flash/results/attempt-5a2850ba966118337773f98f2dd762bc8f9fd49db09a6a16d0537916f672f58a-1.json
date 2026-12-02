@@ -1,0 +1,87 @@
+{
+  "job_id": "5a2850ba966118337773f98f2dd762bc8f9fd49db09a6a16d0537916f672f58a",
+  "candidate_id": "D0017",
+  "kind": "trace-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "prompt_sha256": "c6de9a903124c3ff3255e409434e0b70b6b920d19b12743acf177144ad36a48c",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795786834.090065,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"violated\",\"behavior_verdict\":\"violated\",\"intent_verdict\":\"undetermined\",\"reason\":\"Target tf.negative rejects uint8 (inputs 3, 8, 9), while source torch.negative supports it; observations show target_error InvalidArgumentError for uint8 cases, so the adapter's target behavior diverges from the recorded source outputs. Other dense cases (int8/int32/int64/float16/bfloat16) match. The failure is a genuine backend capability gap, not a test artifact, so the bounded preservation claim is violated. Intent for the full original frontend modes is not established from these samples.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7546,
+      "completion_tokens": 187,
+      "total_tokens": 7733
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "violated",
+    "behavior_verdict": "violated",
+    "intent_verdict": "undetermined",
+    "reason": "Target tf.negative rejects uint8 (inputs 3, 8, 9), while source torch.negative supports it; observations show target_error InvalidArgumentError for uint8 cases, so the adapter's target behavior diverges from the recorded source outputs. Other dense cases (int8/int32/int64/float16/bfloat16) match. The failure is a genuine backend capability gap, not a test artifact, so the bounded preservation claim is violated. Intent for the full original frontend modes is not established from these samples.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ]
+  },
+  "seconds": 2.161
+}

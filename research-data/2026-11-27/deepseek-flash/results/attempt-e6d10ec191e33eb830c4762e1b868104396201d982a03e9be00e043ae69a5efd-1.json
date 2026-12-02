@@ -1,0 +1,57 @@
+{
+  "job_id": "e6d10ec191e33eb830c4762e1b868104396201d982a03e9be00e043ae69a5efd",
+  "candidate_id": "E011",
+  "kind": "trace-llm",
+  "input_indices": [
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "e2dfe1492acaba80388307bf7bf4e0ab08cd7a9ee7578ed6ab94fb45d67b389c",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795783067.9888134,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All nine assessed inputs (39-47) show source and target outputs matching the recorded source_reference, including int32/int8 scalars, int8 elementwise minimums, identical-input cases, and float32 cases with subnormals and large magnitudes. The target adapter's tf.cast(other, input.dtype) is consistent with torch.minimum's type promotion for these same-dtype inputs, so no divergence appears. Sparse/gradient branches are not exercised by these dense inputs. The unadapted frontend modes are explicitly out of scope. No target test failure or intent loss is evidenced within this bounded batch.\",\"input_indices\":[39,40,41,42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 5225,
+      "completion_tokens": 174,
+      "total_tokens": 5399
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All nine assessed inputs (39-47) show source and target outputs matching the recorded source_reference, including int32/int8 scalars, int8 elementwise minimums, identical-input cases, and float32 cases with subnormals and large magnitudes. The target adapter's tf.cast(other, input.dtype) is consistent with torch.minimum's type promotion for these same-dtype inputs, so no divergence appears. Sparse/gradient branches are not exercised by these dense inputs. The unadapted frontend modes are explicitly out of scope. No target test failure or intent loss is evidenced within this bounded batch.",
+    "input_indices": [
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 1.748
+}

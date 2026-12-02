@@ -1,0 +1,55 @@
+{
+  "job_id": "c19fbaa5818608cb5de6edf235bcf942e146b49e9cd5e076503ea61206878fe6",
+  "candidate_id": "D0032",
+  "kind": "direct-llm",
+  "input_indices": [
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "37d85285b213bcebc8ebe3a75dba0aa788b6d93f59dedcd9248a7442949adda7",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780006.177088,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Assessed indices 40-47 replay tf.atan against torch.atan via the controlled adapter. Inputs are dense float16/float32 arrays and scalars; source_reference values match atan semantics (e.g. atan(1.5)=0.98279, atan(59552)≈1.5703, atan(-9176)≈-1.5703). Tolerances (rtol null, atol 1e-6, dtype-specific dict null) are applied consistently by value_test. No sparse/gradient branches triggered. Adapter converts arrays correctly for both frameworks and compares native outputs. No evidence of test defect or intent loss within this bounded scope; unadapted frontend modes are out of scope.\",\"input_indices\":[40,41,42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 4206,
+      "completion_tokens": 201,
+      "total_tokens": 4407
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Assessed indices 40-47 replay tf.atan against torch.atan via the controlled adapter. Inputs are dense float16/float32 arrays and scalars; source_reference values match atan semantics (e.g. atan(1.5)=0.98279, atan(59552)≈1.5703, atan(-9176)≈-1.5703). Tolerances (rtol null, atol 1e-6, dtype-specific dict null) are applied consistently by value_test. No sparse/gradient branches triggered. Adapter converts arrays correctly for both frameworks and compares native outputs. No evidence of test defect or intent loss within this bounded scope; unadapted frontend modes are out of scope.",
+    "input_indices": [
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 1.574
+}

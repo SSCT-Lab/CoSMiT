@@ -1,0 +1,63 @@
+{
+  "job_id": "810897e64a8f2b1926b9510bd4bb1c8c6e096d827a4a051bb1f5aca504bbc6b1",
+  "candidate_id": "E013",
+  "kind": "trace-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "prompt_sha256": "d45d55413276d15eefb2e1b000a1616d37dfada86a8c82115ddc35723174a242",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780116.03789,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"violated\",\"behavior_verdict\":\"violated\",\"intent_verdict\":\"undetermined\",\"reason\":\"Input 3 (uint8) fails on target: tf.pow rejects uint8, while source torch.pow returns 1. The target adapter casts exponent to input dtype but does not handle unsupported uint8, so the controlled target test errors instead of matching the recorded source output. Other dense inputs match. This is a genuine behavioral divergence in the bounded adapter tests, not an invalid test. Intent is undetermined because the recorded outputs are replay oracles, not human labels, and the uint8 case may reflect a dtype-support gap rather than lost intent.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7273,
+      "completion_tokens": 166,
+      "total_tokens": 7439
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "violated",
+    "behavior_verdict": "violated",
+    "intent_verdict": "undetermined",
+    "reason": "Input 3 (uint8) fails on target: tf.pow rejects uint8, while source torch.pow returns 1. The target adapter casts exponent to input dtype but does not handle unsupported uint8, so the controlled target test errors instead of matching the recorded source output. Other dense inputs match. This is a genuine behavioral divergence in the bounded adapter tests, not an invalid test. Intent is undetermined because the recorded outputs are replay oracles, not human labels, and the uint8 case may reflect a dtype-support gap rather than lost intent.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  "seconds": 1.365
+}

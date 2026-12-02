@@ -1,0 +1,65 @@
+{
+  "job_id": "8f9813712168165837d979e81efec2d20febed4a5f9c50e2072ebff300b0229a",
+  "candidate_id": "D0035",
+  "kind": "intenttester-source-tdl",
+  "input_indices": [
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "fe1267bf8b90d3cf1ba4382868c15f3b92526c3caddee24187863826ed1f26be",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795779710.8815749,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"TDL matches the adapter: for indices 34-47 it requires value comparison against frozen source references with listed tolerances, plus dtype and shape equality via value_test(test_dtypes=True). These align with the runtime's value_test call and assert_same_type_and_shape behavior.\",\"input_indices\":[34,35,36,37,38,39,40,41,42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 5242,
+      "completion_tokens": 96,
+      "total_tokens": 5338
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "TDL matches the adapter: for indices 34-47 it requires value comparison against frozen source references with listed tolerances, plus dtype and shape equality via value_test(test_dtypes=True). These align with the runtime's value_test call and assert_same_type_and_shape behavior.",
+    "input_indices": [
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 0.914
+}

@@ -1,0 +1,49 @@
+{
+  "job_id": "0161ac0c8267f730c35453b23ef045cbafedb401adb653cd04d0464f51dc7421",
+  "candidate_id": "E025",
+  "kind": "intenttester-target-tdl-extension",
+  "input_indices": [
+    40,
+    41,
+    42,
+    43,
+    44,
+    45
+  ],
+  "prompt_sha256": "88c50c137821cee4b1eec651cd96bcada5aec12a92dbacc98453afd6a518c704",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787140.9016616,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"TDL matches the adapter's value_test obligations for indices 40-45: dtype/shape checks via test_dtypes=True and value comparison with frozen source references and listed tolerances. Inputs and expectations align with the controlled dense concat replay; unadapted frontend modes are out of scope.\",\"input_indices\":[40,41,42,43,44,45]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8558,
+      "completion_tokens": 84,
+      "total_tokens": 8642
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "TDL matches the adapter's value_test obligations for indices 40-45: dtype/shape checks via test_dtypes=True and value comparison with frozen source references and listed tolerances. Inputs and expectations align with the controlled dense concat replay; unadapted frontend modes are out of scope.",
+    "input_indices": [
+      40,
+      41,
+      42,
+      43,
+      44,
+      45
+    ]
+  },
+  "seconds": 1.164
+}

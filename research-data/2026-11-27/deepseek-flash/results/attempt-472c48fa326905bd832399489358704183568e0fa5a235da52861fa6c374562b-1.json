@@ -1,0 +1,63 @@
+{
+  "job_id": "472c48fa326905bd832399489358704183568e0fa5a235da52861fa6c374562b",
+  "candidate_id": "D0043",
+  "kind": "direct-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "prompt_sha256": "96d1835296f90fe1be75ffbe072f0e8d964ba3afc81fcbcd4f93656d443ed919",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795786818.089022,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"The adapter replays recorded inputs through torch.cosh and compares against the frozen source reference using the shared oracle settings (atol=1e-06, test_dtypes=true). Inputs cover dense scalar/array cases across complex128, bfloat16, float32, float64, including overflow-to-inf and tiny-value cases; the recorded expectations are consistent with cosh behavior. The sparse/gradient branches are not exercised by these dense inputs, and unadapted frontend modes are out of scope. No defect in the controlled adapter tests is evident from the listed inputs.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8580,
+      "completion_tokens": 170,
+      "total_tokens": 8750
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "The adapter replays recorded inputs through torch.cosh and compares against the frozen source reference using the shared oracle settings (atol=1e-06, test_dtypes=true). Inputs cover dense scalar/array cases across complex128, bfloat16, float32, float64, including overflow-to-inf and tiny-value cases; the recorded expectations are consistent with cosh behavior. The sparse/gradient branches are not exercised by these dense inputs, and unadapted frontend modes are out of scope. No defect in the controlled adapter tests is evident from the listed inputs.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  "seconds": 2.132
+}

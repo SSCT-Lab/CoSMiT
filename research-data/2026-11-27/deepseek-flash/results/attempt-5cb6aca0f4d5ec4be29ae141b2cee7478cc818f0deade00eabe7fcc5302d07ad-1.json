@@ -1,0 +1,57 @@
+{
+  "job_id": "5cb6aca0f4d5ec4be29ae141b2cee7478cc818f0deade00eabe7fcc5302d07ad",
+  "candidate_id": "E003",
+  "kind": "trace-llm",
+  "input_indices": [
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "035d5ee756fe2599db3033190c5694a1fdc727bd4cd54e6fb0148143eee81c1d",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795786854.999525,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"violated\",\"behavior_verdict\":\"violated\",\"intent_verdict\":\"undetermined\",\"reason\":\"Target adapter casts `other` to `input.dtype` before subtracting, so dtype promotion differs from torch.sub. Input 39: uint8 3 minus complex64 (-2-0.99999j) should be complex64 (5+0.99999j), but target casts complex to uint8, yielding 5 (uint8). Input 47: int8 1 minus int16 0 should be int16 1, but target returns int8 1. Both fail value_test dtype checks, so the bounded adapter-test preservation claim is violated. Intent (matching torch.sub semantics) is not established as lost from these samples alone.\",\"input_indices\":[39,40,41,42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 5023,
+      "completion_tokens": 183,
+      "total_tokens": 5206
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "violated",
+    "behavior_verdict": "violated",
+    "intent_verdict": "undetermined",
+    "reason": "Target adapter casts `other` to `input.dtype` before subtracting, so dtype promotion differs from torch.sub. Input 39: uint8 3 minus complex64 (-2-0.99999j) should be complex64 (5+0.99999j), but target casts complex to uint8, yielding 5 (uint8). Input 47: int8 1 minus int16 0 should be int16 1, but target returns int8 1. Both fail value_test dtype checks, so the bounded adapter-test preservation claim is violated. Intent (matching torch.sub semantics) is not established as lost from these samples alone.",
+    "input_indices": [
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 2.472
+}

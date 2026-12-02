@@ -1,0 +1,49 @@
+{
+  "job_id": "533464e2e20612b5bf8922486baa1b8bf0dadd052b4060b70d1c5b14461ed17f",
+  "candidate_id": "D0003",
+  "kind": "trace-llm",
+  "input_indices": [
+    13,
+    14,
+    15,
+    16,
+    17
+  ],
+  "prompt_sha256": "1d1428053907dce2786f5a3e14a6d3b2d49046dc939915f13de3641dd8324c68",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780486.834221,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All five assessed inputs (13-17) show source and target outputs matching the recorded source_reference expectations across three repeats, with no errors. The adapter correctly converts bfloat16/float32/float64 arrays, handles NaN via nan_to_num in assert_all_close, and the target tf.acos matches torch.arccos on these inputs. No target test fails; the bounded adapter-test preservation claim holds for this batch.\",\"input_indices\":[13,14,15,16,17]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8776,
+      "completion_tokens": 127,
+      "total_tokens": 8903
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All five assessed inputs (13-17) show source and target outputs matching the recorded source_reference expectations across three repeats, with no errors. The adapter correctly converts bfloat16/float32/float64 arrays, handles NaN via nan_to_num in assert_all_close, and the target tf.acos matches torch.arccos on these inputs. No target test fails; the bounded adapter-test preservation claim holds for this batch.",
+    "input_indices": [
+      13,
+      14,
+      15,
+      16,
+      17
+    ]
+  },
+  "seconds": 1.345
+}

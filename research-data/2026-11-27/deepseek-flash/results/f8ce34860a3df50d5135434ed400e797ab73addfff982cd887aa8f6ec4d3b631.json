@@ -1,0 +1,47 @@
+{
+  "job_id": "f8ce34860a3df50d5135434ed400e797ab73addfff982cd887aa8f6ec4d3b631",
+  "candidate_id": "E027",
+  "kind": "direct-llm",
+  "input_indices": [
+    27,
+    28,
+    29,
+    30
+  ],
+  "prompt_sha256": "4411e32466e662ec7c753aa7f5ce421382a481e24df90d4404184dde6e566355",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787114.274754,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Adapter replays captured inputs through tf.stack vs torch.stack with value_test and dtype/shape checks. Inputs 27-30 are dense stack cases with dim=-1; source_reference shapes [7,6,4] match stacking four [7,6] tensors along last axis. Shared refs resolve consistently; float16/bfloat16 conversions handled. No sparse/gradient paths in these indices. Unadapted frontend modes are out of scope. No evidence of adapter defect in assessed batch.\",\"input_indices\":[27,28,29,30]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 9056,
+      "completion_tokens": 141,
+      "total_tokens": 9197
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Adapter replays captured inputs through tf.stack vs torch.stack with value_test and dtype/shape checks. Inputs 27-30 are dense stack cases with dim=-1; source_reference shapes [7,6,4] match stacking four [7,6] tensors along last axis. Shared refs resolve consistently; float16/bfloat16 conversions handled. No sparse/gradient paths in these indices. Unadapted frontend modes are out of scope. No evidence of adapter defect in assessed batch.",
+    "input_indices": [
+      27,
+      28,
+      29,
+      30
+    ]
+  },
+  "seconds": 1.587
+}

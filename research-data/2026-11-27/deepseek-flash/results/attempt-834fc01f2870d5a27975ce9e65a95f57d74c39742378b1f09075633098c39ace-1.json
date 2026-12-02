@@ -1,0 +1,39 @@
+{
+  "job_id": "834fc01f2870d5a27975ce9e65a95f57d74c39742378b1f09075633098c39ace",
+  "candidate_id": "D0050",
+  "kind": "intenttester-source-tdl",
+  "input_indices": [
+    45
+  ],
+  "prompt_sha256": "b62a474c357e1122660e2363758fe910daa4ab986bf7b7d530dba8db0d353926",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795779999.6118178,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"TDL matches the adapter test for input 45: value_test with test_dtypes=True enforces dtype and shape via assert_same_type_and_shape, and value comparison uses rtol/atol 0.001 with frozen source_reference. Scope correctly excludes unimplemented frontend modes.\",\"input_indices\":[45]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 12395,
+      "completion_tokens": 74,
+      "total_tokens": 12469
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "TDL matches the adapter test for input 45: value_test with test_dtypes=True enforces dtype and shape via assert_same_type_and_shape, and value comparison uses rtol/atol 0.001 with frozen source_reference. Scope correctly excludes unimplemented frontend modes.",
+    "input_indices": [
+      45
+    ]
+  },
+  "seconds": 1.073
+}

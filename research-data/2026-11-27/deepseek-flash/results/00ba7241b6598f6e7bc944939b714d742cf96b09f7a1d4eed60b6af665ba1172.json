@@ -1,0 +1,41 @@
+{
+  "job_id": "00ba7241b6598f6e7bc944939b714d742cf96b09f7a1d4eed60b6af665ba1172",
+  "candidate_id": "D0043",
+  "kind": "trace-llm",
+  "input_indices": [
+    12
+  ],
+  "prompt_sha256": "ecdca6fafad4c373bdb69037a24423d3298d06a5c07f7aa7b045a671c43d660a",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795783058.732626,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Batch index 12 is a dense cosh case. Source reference and target output both decode to float64 [4,1,9,7] arrays; target matches the recorded source oracle within the configured atol=1e-6 (rtol null, test_dtypes true). The adapter converts inputs, invokes torch.cosh, and compares via value_test; no sparse/gradient branches apply. The recorded source output is a replay oracle, not a human label, but the bounded claim is only that the adapter preserves the captured behavior, which it does. Unadapted frontend modes are out of scope. No defect found for this input.\",\"input_indices\":[12]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8548,
+      "completion_tokens": 164,
+      "total_tokens": 8712
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Batch index 12 is a dense cosh case. Source reference and target output both decode to float64 [4,1,9,7] arrays; target matches the recorded source oracle within the configured atol=1e-6 (rtol null, test_dtypes true). The adapter converts inputs, invokes torch.cosh, and compares via value_test; no sparse/gradient branches apply. The recorded source output is a replay oracle, not a human label, but the bounded claim is only that the adapter preserves the captured behavior, which it does. Unadapted frontend modes are out of scope. No defect found for this input.",
+    "input_indices": [
+      12
+    ]
+  },
+  "seconds": 1.548
+}

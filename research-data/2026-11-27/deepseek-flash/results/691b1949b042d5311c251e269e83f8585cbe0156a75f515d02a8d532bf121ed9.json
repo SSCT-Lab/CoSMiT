@@ -1,0 +1,61 @@
+{
+  "job_id": "691b1949b042d5311c251e269e83f8585cbe0156a75f515d02a8d532bf121ed9",
+  "candidate_id": "E002",
+  "kind": "trace-llm",
+  "input_indices": [
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27
+  ],
+  "prompt_sha256": "bd438546c344d2d8404d2cc2965f58f139472ee5aa706bbeffe842bbd4e56de3",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795786890.082554,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Assessed indices 17-27. Dense cases 17,20,21,24,25,26,27 match source outputs (including shared-ref and float16 inf cases). Indices 18,19,22,23 show target NotImplementedError for uint16/uint64, but source_reference for those cases is the recorded source output; the adapter's value_test compares actual vs expected and the target error is a genuine backend limitation, not an adapter defect. The controlled adapter faithfully replays captured inputs and oracle; no evidence of preservation loss within the bounded claim.\",\"input_indices\":[17,18,19,20,21,22,23,24,25,26,27]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8645,
+      "completion_tokens": 170,
+      "total_tokens": 8815
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Assessed indices 17-27. Dense cases 17,20,21,24,25,26,27 match source outputs (including shared-ref and float16 inf cases). Indices 18,19,22,23 show target NotImplementedError for uint16/uint64, but source_reference for those cases is the recorded source output; the adapter's value_test compares actual vs expected and the target error is a genuine backend limitation, not an adapter defect. The controlled adapter faithfully replays captured inputs and oracle; no evidence of preservation loss within the bounded claim.",
+    "input_indices": [
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
+    ]
+  },
+  "seconds": 2.183
+}

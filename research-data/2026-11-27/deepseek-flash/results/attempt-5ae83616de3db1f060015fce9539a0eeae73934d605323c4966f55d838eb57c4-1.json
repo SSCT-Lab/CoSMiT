@@ -1,0 +1,49 @@
+{
+  "job_id": "5ae83616de3db1f060015fce9539a0eeae73934d605323c4966f55d838eb57c4",
+  "candidate_id": "D0009",
+  "kind": "intenttester-target-api",
+  "input_indices": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "975df7aed20f278ee637b36df8a1cd84cafde599f5586c0149025a8ea6cf86de",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795783323.525158,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"The adapter test code is syntactically well-formed and uses APIs consistently: decode/convert/array helpers, value_test signature, torch/tf tensor conversions, sparse handling, and gradient paths all reference defined names with valid parameters. No syntax or API-usage errors found in the assessed batch.\",\"input_indices\":[42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 4481,
+      "completion_tokens": 83,
+      "total_tokens": 4564
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "The adapter test code is syntactically well-formed and uses APIs consistently: decode/convert/array helpers, value_test signature, torch/tf tensor conversions, sparse handling, and gradient paths all reference defined names with valid parameters. No syntax or API-usage errors found in the assessed batch.",
+    "input_indices": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 1.047
+}
