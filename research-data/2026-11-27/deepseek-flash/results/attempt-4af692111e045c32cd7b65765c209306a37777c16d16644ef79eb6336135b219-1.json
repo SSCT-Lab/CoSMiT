@@ -1,0 +1,43 @@
+{
+  "job_id": "4af692111e045c32cd7b65765c209306a37777c16d16644ef79eb6336135b219",
+  "candidate_id": "E026",
+  "kind": "direct-llm",
+  "input_indices": [
+    11,
+    12
+  ],
+  "prompt_sha256": "749635ad7aa38b079f69a474565c5ff05ca5727f6c30e564fc535b2240db4ea3",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787114.8417597,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Both assessed dense inputs (11,12) use tf.concat/torch.cat along axis 0 with complex64 arrays; the adapter decodes shared refs, converts to native tensors, and compares against recorded source outputs via value_test. The source_reference shapes (32,2,1) match concatenation of four (8,2,1) inputs, and the recorded values are consistent with the concatenated inputs. No sparse/gradient paths apply. The adapter faithfully replays the captured oracle for these indices; no defect in the bounded preservation claim is evident.\",\"input_indices\":[11,12]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8144,
+      "completion_tokens": 151,
+      "total_tokens": 8295
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Both assessed dense inputs (11,12) use tf.concat/torch.cat along axis 0 with complex64 arrays; the adapter decodes shared refs, converts to native tensors, and compares against recorded source outputs via value_test. The source_reference shapes (32,2,1) match concatenation of four (8,2,1) inputs, and the recorded values are consistent with the concatenated inputs. No sparse/gradient paths apply. The adapter faithfully replays the captured oracle for these indices; no defect in the bounded preservation claim is evident.",
+    "input_indices": [
+      11,
+      12
+    ]
+  },
+  "seconds": 1.856
+}

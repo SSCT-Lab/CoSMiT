@@ -1,0 +1,59 @@
+{
+  "job_id": "faa215ad43b298c143326877d691a15580bdab242f2a819b586989ee4d62d5ed",
+  "candidate_id": "D0042",
+  "kind": "direct-llm",
+  "input_indices": [
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "4ec0aff78cb9381b667da55d1075fddcd51905c3dcdb063a534eb15b421679ee",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795786884.4254642,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Assessed indices 38-47 replay tf.math.cos against torch.cos via the shared adapter. Inputs cover float64/float32/float16 dense arrays and scalars; source_reference values match cos of the inputs (e.g. cos(1.5)=0.0707, cos(59552)≈0.9995, cos(59551)≈0.5145). The adapter decodes shared refs, converts dtypes, and applies value_test with the recorded tolerances. No sparse/gradient branches are exercised here, and unadapted frontend modes are out of scope. Nothing indicates the bounded adapter-test preservation claim is broken.\",\"input_indices\":[38,39,40,41,42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 4503,
+      "completion_tokens": 186,
+      "total_tokens": 4689
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Assessed indices 38-47 replay tf.math.cos against torch.cos via the shared adapter. Inputs cover float64/float32/float16 dense arrays and scalars; source_reference values match cos of the inputs (e.g. cos(1.5)=0.0707, cos(59552)≈0.9995, cos(59551)≈0.5145). The adapter decodes shared refs, converts dtypes, and applies value_test with the recorded tolerances. No sparse/gradient branches are exercised here, and unadapted frontend modes are out of scope. Nothing indicates the bounded adapter-test preservation claim is broken.",
+    "input_indices": [
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 1.811
+}

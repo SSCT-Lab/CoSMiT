@@ -1,0 +1,43 @@
+{
+  "job_id": "99653357cc9d1e307bd0c21949721a2f592be577fba20a7776c39da6c19bba3e",
+  "candidate_id": "E024",
+  "kind": "intenttester-target-api",
+  "input_indices": [
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "7a2a91affaef4d87bdccf0482d5818c62b74efa92fdc26419e6e1cbae4d846ef",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787359.4118676,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"Adapter test code is syntactically valid and uses APIs correctly. invoke_test loads case/inputs/protocol, converts decoded arrays to torch/tf, calls pytorch_call(input, axis) via kwargs, and compares with value_test. Batch inputs 45-47 are dense mode with valid axis/input arguments; no syntax or API errors found.\",\"input_indices\":[45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 6846,
+      "completion_tokens": 89,
+      "total_tokens": 6935
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "Adapter test code is syntactically valid and uses APIs correctly. invoke_test loads case/inputs/protocol, converts decoded arrays to torch/tf, calls pytorch_call(input, axis) via kwargs, and compares with value_test. Batch inputs 45-47 are dense mode with valid axis/input arguments; no syntax or API errors found.",
+    "input_indices": [
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 1.158
+}

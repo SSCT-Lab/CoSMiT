@@ -1,0 +1,41 @@
+{
+  "job_id": "39a2b7a0fbc7078e9016bac98730a8bdcac05cbd3e0fe1ccc231775083dcf2b5",
+  "candidate_id": "D0063",
+  "kind": "intenttester-target-api",
+  "input_indices": [
+    0,
+    1
+  ],
+  "prompt_sha256": "d3fe732ce154ad0e4c44f342104e41717d61166fa4b61d2d6235b6195ca50977",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780066.2769244,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"The adapter test code is syntactically valid and uses APIs correctly for the assessed inputs. decode/convert/array handle the dense and sparse cases, value_test is called with valid keyword arguments, and the sparse/gradient assertions reference defined variables. No syntax or API-usage defects found in this batch.\",\"input_indices\":[0,1]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 3674,
+      "completion_tokens": 77,
+      "total_tokens": 3751
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "The adapter test code is syntactically valid and uses APIs correctly for the assessed inputs. decode/convert/array handle the dense and sparse cases, value_test is called with valid keyword arguments, and the sparse/gradient assertions reference defined variables. No syntax or API-usage defects found in this batch.",
+    "input_indices": [
+      0,
+      1
+    ]
+  },
+  "seconds": 1.03
+}

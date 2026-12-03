@@ -1,0 +1,45 @@
+{
+  "job_id": "583ae53c525852f70b30c80fe2a7e57338aadc11bd23621576e48e29594beebb",
+  "candidate_id": "H002",
+  "kind": "trace-llm",
+  "input_indices": [
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "0feeb84392cfd2cec5b9e5e780cdd0b5f6f880077431abe5fef042b2f6407fe5",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780111.5217724,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All three dense inputs (45,46,47) replay torch.matmul against tf.matmul via the shared adapter. Recorded target outputs match source references within the rtol=0.01/atol=1e-6 oracle settings; differences are tiny float32 rounding (e.g. 31.677457 vs 31.677459). Shapes and dtypes align, official_sign is false so no extra shape assert, and no gradient/sparse paths apply. The adapter faithfully preserves the bounded native-output matmul behavior and intent for these controlled cases; unadapted frontend modes are out of scope.\",\"input_indices\":[45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8361,
+      "completion_tokens": 161,
+      "total_tokens": 8522
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All three dense inputs (45,46,47) replay torch.matmul against tf.matmul via the shared adapter. Recorded target outputs match source references within the rtol=0.01/atol=1e-6 oracle settings; differences are tiny float32 rounding (e.g. 31.677457 vs 31.677459). Shapes and dtypes align, official_sign is false so no extra shape assert, and no gradient/sparse paths apply. The adapter faithfully preserves the bounded native-output matmul behavior and intent for these controlled cases; unadapted frontend modes are out of scope.",
+    "input_indices": [
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 1.363
+}

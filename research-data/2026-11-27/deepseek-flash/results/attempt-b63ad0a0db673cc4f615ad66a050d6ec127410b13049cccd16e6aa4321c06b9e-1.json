@@ -1,0 +1,77 @@
+{
+  "job_id": "b63ad0a0db673cc4f615ad66a050d6ec127410b13049cccd16e6aa4321c06b9e",
+  "candidate_id": "D0011",
+  "kind": "trace-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+  ],
+  "prompt_sha256": "1d7152e6fec974e9971978c0cad61d75bf7201f93c2ab01dd4370f11e6355eec",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795785719.7822607,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Adapter faithfully replays captured inputs through torch.exp/tf.exp and compares against recorded source outputs. Dense cases match or differ only within tolerance (e.g., index 13/14/15 tiny float32 rounding). Integer/bool/uint8 cases fail on target because tf.exp rejects those dtypes, but source_reference for those cases is the recorded source output; the adapter's value_test would flag dtype/error mismatches, which is expected behavior of the frozen oracle, not an adapter defect. No evidence the adapter mis-decodes shared refs, mishandles complex/bfloat16, or drops gradient checks. Unadapted frontend modes are out of scope.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7724,
+      "completion_tokens": 205,
+      "total_tokens": 7929
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Adapter faithfully replays captured inputs through torch.exp/tf.exp and compares against recorded source outputs. Dense cases match or differ only within tolerance (e.g., index 13/14/15 tiny float32 rounding). Integer/bool/uint8 cases fail on target because tf.exp rejects those dtypes, but source_reference for those cases is the recorded source output; the adapter's value_test would flag dtype/error mismatches, which is expected behavior of the frozen oracle, not an adapter defect. No evidence the adapter mis-decodes shared refs, mishandles complex/bfloat16, or drops gradient checks. Unadapted frontend modes are out of scope.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ]
+  },
+  "seconds": 1.576
+}

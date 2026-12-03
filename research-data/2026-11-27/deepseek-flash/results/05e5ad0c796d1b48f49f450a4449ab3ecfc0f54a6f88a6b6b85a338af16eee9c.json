@@ -1,0 +1,61 @@
+{
+  "job_id": "05e5ad0c796d1b48f49f450a4449ab3ecfc0f54a6f88a6b6b85a338af16eee9c",
+  "candidate_id": "D0069",
+  "kind": "direct-llm",
+  "input_indices": [
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "865f1016e677fce1382daa6070051885d53a1d8ca6e60ac63bca827afbf67f1d",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795786828.8745701,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Adapter replays captured inputs through torch.tanh and compares against recorded tf.tanh references via value_test with matching tolerances. Inputs cover dense float32/float16/complex128, scalars, and extreme values; expected outputs are consistent with tanh (e.g., tanh(1.5)≈0.905, tanh(1)≈0.7617 in fp16, tanh(1e7)→1, tanh(-2e16)→-1). No sparse/gradient cases in this batch. Unadapted frontend modes are out of scope. No defect found in the bounded adapter tests.\",\"input_indices\":[37,38,39,40,41,42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 4688,
+      "completion_tokens": 182,
+      "total_tokens": 4870
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Adapter replays captured inputs through torch.tanh and compares against recorded tf.tanh references via value_test with matching tolerances. Inputs cover dense float32/float16/complex128, scalars, and extreme values; expected outputs are consistent with tanh (e.g., tanh(1.5)≈0.905, tanh(1)≈0.7617 in fp16, tanh(1e7)→1, tanh(-2e16)→-1). No sparse/gradient cases in this batch. Unadapted frontend modes are out of scope. No defect found in the bounded adapter tests.",
+    "input_indices": [
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 2.039
+}

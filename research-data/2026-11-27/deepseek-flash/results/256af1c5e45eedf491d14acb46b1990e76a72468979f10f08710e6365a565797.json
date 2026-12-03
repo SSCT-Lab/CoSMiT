@@ -1,0 +1,91 @@
+{
+  "job_id": "256af1c5e45eedf491d14acb46b1990e76a72468979f10f08710e6365a565797",
+  "candidate_id": "E002",
+  "kind": "intenttester-target-tdl-extension",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26
+  ],
+  "prompt_sha256": "302e75e76f2c9635a2d4bb6c14136056fa7f9c927648bc952ae3fa3454c3ba7a",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780497.3242865,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"TDL matches the adapter: value_test(test_dtypes=True) enforces dtype and shape via assert_same_type_and_shape, and value comparison uses the frozen source_reference with the listed rtol/atol/tolerance_dict. All 27 batch indices are covered; sparse/gradient branches are not triggered by these dense inputs.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7867,
+      "completion_tokens": 133,
+      "total_tokens": 8000
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "TDL matches the adapter: value_test(test_dtypes=True) enforces dtype and shape via assert_same_type_and_shape, and value comparison uses the frozen source_reference with the listed rtol/atol/tolerance_dict. All 27 batch indices are covered; sparse/gradient branches are not triggered by these dense inputs.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26
+    ]
+  },
+  "seconds": 1.389
+}

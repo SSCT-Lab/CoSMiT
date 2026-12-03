@@ -1,0 +1,73 @@
+{
+  "job_id": "0ce8a10892a894f2adf95e9f48e302e6468f22942ae0254145977bbbc2b1aba6",
+  "candidate_id": "E016",
+  "kind": "trace-llm",
+  "input_indices": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25
+  ],
+  "prompt_sha256": "ba072ae57fc7bd2ccc7a68eedfeac40d1c995d251b5e4a80b4e7086ea85eb52b",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795784903.6850235,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 17 assessed inputs (9-25) show source and target outputs matching the recorded source_reference expectations across three repeats, with no errors. The adapter correctly decodes shared refs, converts dtypes, and invokes torch.atan2/tf.atan2 with matching argument order (y,x). Dense-mode value_test comparisons pass; official_sign is false so shape assertion is skipped, and no sparse/gradient paths apply. The bounded claim covers only these controlled native-output tests, not unadapted frontend modes, which are out of scope. No target defect observed.\",\"input_indices\":[9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8092,
+      "completion_tokens": 183,
+      "total_tokens": 8275
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 17 assessed inputs (9-25) show source and target outputs matching the recorded source_reference expectations across three repeats, with no errors. The adapter correctly decodes shared refs, converts dtypes, and invokes torch.atan2/tf.atan2 with matching argument order (y,x). Dense-mode value_test comparisons pass; official_sign is false so shape assertion is skipped, and no sparse/gradient paths apply. The bounded claim covers only these controlled native-output tests, not unadapted frontend modes, which are out of scope. No target defect observed.",
+    "input_indices": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25
+    ]
+  },
+  "seconds": 1.628
+}

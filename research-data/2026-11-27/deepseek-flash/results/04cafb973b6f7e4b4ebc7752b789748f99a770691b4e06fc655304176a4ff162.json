@@ -1,0 +1,75 @@
+{
+  "job_id": "04cafb973b6f7e4b4ebc7752b789748f99a770691b4e06fc655304176a4ff162",
+  "candidate_id": "E027",
+  "kind": "trace-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+  ],
+  "prompt_sha256": "2e25defd2fbafc06c1d464e847820b38f03201ed71998bc8607c2cea10b1711d",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795784917.7850816,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"violated\",\"behavior_verdict\":\"violated\",\"intent_verdict\":\"undetermined\",\"reason\":\"Target adapter fails on mixed-dtype inputs (indices 9,12,15): tf.stack rejects float32+float64 or float16+float64 packs, while torch.stack promotes dtypes. The source reference outputs show successful promotion (e.g. s13 float64, s21/s27/s29 float64). The adapter does not promote input dtypes before calling tf.stack, so the target behavior diverges from the source operation's dtype-promotion semantics. This is a genuine behavioral defect in the controlled adapter, not merely a test artifact. Intent is undetermined because the recorded outputs are replay references, not human labels, and the full original frontend modes are out of scope.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7359,
+      "completion_tokens": 207,
+      "total_tokens": 7566
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "violated",
+    "behavior_verdict": "violated",
+    "intent_verdict": "undetermined",
+    "reason": "Target adapter fails on mixed-dtype inputs (indices 9,12,15): tf.stack rejects float32+float64 or float16+float64 packs, while torch.stack promotes dtypes. The source reference outputs show successful promotion (e.g. s13 float64, s21/s27/s29 float64). The adapter does not promote input dtypes before calling tf.stack, so the target behavior diverges from the source operation's dtype-promotion semantics. This is a genuine behavioral defect in the controlled adapter, not merely a test artifact. Intent is undetermined because the recorded outputs are replay references, not human labels, and the full original frontend modes are out of scope.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ]
+  },
+  "seconds": 2.201
+}

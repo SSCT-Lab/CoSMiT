@@ -1,0 +1,41 @@
+{
+  "job_id": "d9f3cba81ee0a23bb9b095e7cfdbe1da92a85397d3ffa52fe584ded1c4d0c0f7",
+  "candidate_id": "D0003",
+  "kind": "direct-llm",
+  "input_indices": [
+    47
+  ],
+  "prompt_sha256": "149739e11b444e6edf115fbe75aa1d5bb97d727bf1e55b2941c9c0b974b6d2f9",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795783061.8977304,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Batch index 47 is a dense bfloat16 arccos case. Source torch.arccos and target tf.acos both produce nan for out-of-domain inputs (-2.5e38, 1.1015625) and 1.5703125 for tiny magnitudes, 0.0 for 1.0, matching the recorded source_reference. The adapter decodes bfloat16, converts to the target framework, and value_test compares with nan_to_num and dtype/shape checks; official_sign is false so no extra shape assert. No evidence of adapter defect in this controlled case. Unadapted frontend modes are out of scope.\",\"input_indices\":[47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 3528,
+      "completion_tokens": 166,
+      "total_tokens": 3694
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Batch index 47 is a dense bfloat16 arccos case. Source torch.arccos and target tf.acos both produce nan for out-of-domain inputs (-2.5e38, 1.1015625) and 1.5703125 for tiny magnitudes, 0.0 for 1.0, matching the recorded source_reference. The adapter decodes bfloat16, converts to the target framework, and value_test compares with nan_to_num and dtype/shape checks; official_sign is false so no extra shape assert. No evidence of adapter defect in this controlled case. Unadapted frontend modes are out of scope.",
+    "input_indices": [
+      47
+    ]
+  },
+  "seconds": 1.514
+}

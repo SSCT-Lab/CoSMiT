@@ -1,0 +1,61 @@
+{
+  "job_id": "53c70e94c8c09adab54e5f5d8207a37766780cd6f00531d742a43229b379c087",
+  "candidate_id": "D0006",
+  "kind": "trace-llm",
+  "input_indices": [
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "80264151d60aa50aa8af64656abd99712afebb6f810cb9bc2869d262677789f0",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795786848.408028,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 11 assessed inputs (37-47) are dense-mode asin cases. The adapter decodes inputs, converts to the target framework, invokes tf.asin, and compares against recorded source references via value_test with the specified tolerances. Observations show target outputs matching source references across all indices, including nan handling (39,41,43,45-47) and bfloat16/float32 dtypes. No sparse or gradient paths are exercised by these inputs, so those branches are irrelevant here. The unadapted frontend modes are explicitly out of scope. The bounded adapter-test preservation claim holds for this batch.\",\"input_indices\":[37,38,39,40,41,42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 5959,
+      "completion_tokens": 179,
+      "total_tokens": 6138
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 11 assessed inputs (37-47) are dense-mode asin cases. The adapter decodes inputs, converts to the target framework, invokes tf.asin, and compares against recorded source references via value_test with the specified tolerances. Observations show target outputs matching source references across all indices, including nan handling (39,41,43,45-47) and bfloat16/float32 dtypes. No sparse or gradient paths are exercised by these inputs, so those branches are irrelevant here. The unadapted frontend modes are explicitly out of scope. The bounded adapter-test preservation claim holds for this batch.",
+    "input_indices": [
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 2.193
+}

@@ -1,0 +1,51 @@
+{
+  "job_id": "edecf2c223243f27c84685dbb1c4ffff1bb170dae7242a77e3ba137efc2f1ae7",
+  "candidate_id": "D0046",
+  "kind": "intenttester-source-tdl",
+  "input_indices": [
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "5a409898fd79774f7a5bd913036c329898ecdfceb0f24cc89bae0098376ddc76",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795782968.8848257,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"TDL matches the adapter: for indices 41-47 it requires dtype/shape identity via value_test(test_dtypes=True) and value comparison against frozen source references with the shared tolerances (atol 1e-06, rtol null, tolerance_dict null). All listed inputs are dense, so no sparse/gradient obligations apply.\",\"input_indices\":[41,42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 4402,
+      "completion_tokens": 95,
+      "total_tokens": 4497
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "TDL matches the adapter: for indices 41-47 it requires dtype/shape identity via value_test(test_dtypes=True) and value comparison against frozen source references with the shared tolerances (atol 1e-06, rtol null, tolerance_dict null). All listed inputs are dense, so no sparse/gradient obligations apply.",
+    "input_indices": [
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 1.076
+}

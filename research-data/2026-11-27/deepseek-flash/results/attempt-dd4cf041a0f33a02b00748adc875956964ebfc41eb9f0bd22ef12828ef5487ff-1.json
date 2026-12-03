@@ -1,0 +1,69 @@
+{
+  "job_id": "dd4cf041a0f33a02b00748adc875956964ebfc41eb9f0bd22ef12828ef5487ff",
+  "candidate_id": "D0007",
+  "kind": "direct-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "prompt_sha256": "7eeb8f7e26fe7d87303abf6b9815d5ba20cc306732631284e0d451a15e6cdd29",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795782934.7562752,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"The adapter replays captured inputs through torch.atan and tf.math.atan, comparing against recorded source references with the shared oracle settings. All 15 assessed inputs are dense scalar/array cases; the runtime decodes shared refs, converts dtypes (including bfloat16), and applies value_test with the specified tolerances. No sparse or gradient paths are exercised by these indices, and the unadapted frontend modes are explicitly out of scope. The recorded expectations are treated as replay oracles, not human labels, and the samples do not establish whole-domain correctness. Nothing in the controlled adapter tests contradicts the bounded preservation claim.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 9125,
+      "completion_tokens": 187,
+      "total_tokens": 9312
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "The adapter replays captured inputs through torch.atan and tf.math.atan, comparing against recorded source references with the shared oracle settings. All 15 assessed inputs are dense scalar/array cases; the runtime decodes shared refs, converts dtypes (including bfloat16), and applies value_test with the specified tolerances. No sparse or gradient paths are exercised by these indices, and the unadapted frontend modes are explicitly out of scope. The recorded expectations are treated as replay oracles, not human labels, and the samples do not establish whole-domain correctness. Nothing in the controlled adapter tests contradicts the bounded preservation claim.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ]
+  },
+  "seconds": 1.939
+}

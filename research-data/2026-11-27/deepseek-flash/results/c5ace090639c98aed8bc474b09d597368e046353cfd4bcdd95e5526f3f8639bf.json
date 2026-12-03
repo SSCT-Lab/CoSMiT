@@ -1,0 +1,55 @@
+{
+  "job_id": "c5ace090639c98aed8bc474b09d597368e046353cfd4bcdd95e5526f3f8639bf",
+  "candidate_id": "E016",
+  "kind": "direct-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "prompt_sha256": "1b6e53adc05e99ef0753be9f1efc519128efbe9e7cf5f7bc756014ca832aae6c",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795782937.211047,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"The adapter replays captured inputs through torch.atan2 and compares against recorded TensorFlow atan2 outputs using value_test with the specified tolerances. Inputs cover scalar, vector, broadcast, bfloat16, float64, and large 4D float16 cases; source_reference values are consistent with atan2(y,x) semantics (e.g., atan2(-6.7e-5,-6.7e-5)≈-2.356, atan2(0.334,4.6e-30)≈π/2, atan2(-5.88e16,1.19e-7)≈-π/2). No target defect is evident in the bounded dense-mode claim; unadapted modes are out of scope.\",\"input_indices\":[0,1,2,3,4,5,6,7]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 9259,
+      "completion_tokens": 207,
+      "total_tokens": 9466
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "The adapter replays captured inputs through torch.atan2 and compares against recorded TensorFlow atan2 outputs using value_test with the specified tolerances. Inputs cover scalar, vector, broadcast, bfloat16, float64, and large 4D float16 cases; source_reference values are consistent with atan2(y,x) semantics (e.g., atan2(-6.7e-5,-6.7e-5)≈-2.356, atan2(0.334,4.6e-30)≈π/2, atan2(-5.88e16,1.19e-7)≈-π/2). No target defect is evident in the bounded dense-mode claim; unadapted modes are out of scope.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "seconds": 1.905
+}

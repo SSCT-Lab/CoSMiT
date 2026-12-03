@@ -1,0 +1,49 @@
+{
+  "job_id": "53214a551490abab4165da2508eec68c58a90a4596d7cdbfa98f1658e0f8a614",
+  "candidate_id": "D0020",
+  "kind": "trace-llm",
+  "input_indices": [
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "32609c6bd4b7ffd4ee3831fdf6f7c1006cfa5b129be6541880ad3de87e6d9c2f",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795785736.465681,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All five assessed dense inputs (43-47) replay torch.sigmoid against tf.sigmoid with matching recorded outputs within tolerance. Indices 43/44 use the 2-element array, 45 the single 1.9 value, and 46/47 the tiny scalar; recorded source and target outputs agree (e.g. 0.86989158 vs 0.86989152, 0.5 vs 0.5). No sparse or gradient paths are exercised, and unadapted frontend modes are out of scope. The adapter correctly converts arrays, applies value_test with the given tolerances, and the target operation matches the source semantics. No defect in the bounded claim is evident.\",\"input_indices\":[43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 4272,
+      "completion_tokens": 186,
+      "total_tokens": 4458
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All five assessed dense inputs (43-47) replay torch.sigmoid against tf.sigmoid with matching recorded outputs within tolerance. Indices 43/44 use the 2-element array, 45 the single 1.9 value, and 46/47 the tiny scalar; recorded source and target outputs agree (e.g. 0.86989158 vs 0.86989152, 0.5 vs 0.5). No sparse or gradient paths are exercised, and unadapted frontend modes are out of scope. The adapter correctly converts arrays, applies value_test with the given tolerances, and the target operation matches the source semantics. No defect in the bounded claim is evident.",
+    "input_indices": [
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 1.445
+}

@@ -1,0 +1,41 @@
+{
+  "job_id": "112cba9ea9cca6929d2af0543051533256e47ab3739d48d09add753ba64c8c79",
+  "candidate_id": "E026",
+  "kind": "intenttester-source-tdl",
+  "input_indices": [
+    10,
+    11
+  ],
+  "prompt_sha256": "fd9eb097f8e3ca48bc781ea57a4ea40280f8e3a8840147118e260a45e9ad5ce8",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780110.867331,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"TDL matches the adapter's value_test obligations for inputs 10 and 11: dtype and shape checks via test_dtypes=True, and value comparison with the listed rtol/atol/tolerance_dict. No other assertions apply (official_sign false, dense mode, no source_gradient).\",\"input_indices\":[10,11]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7695,
+      "completion_tokens": 75,
+      "total_tokens": 7770
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "TDL matches the adapter's value_test obligations for inputs 10 and 11: dtype and shape checks via test_dtypes=True, and value comparison with the listed rtol/atol/tolerance_dict. No other assertions apply (official_sign false, dense mode, no source_gradient).",
+    "input_indices": [
+      10,
+      11
+    ]
+  },
+  "seconds": 1.05
+}

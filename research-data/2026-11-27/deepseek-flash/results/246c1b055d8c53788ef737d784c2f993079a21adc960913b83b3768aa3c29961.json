@@ -1,0 +1,49 @@
+{
+  "job_id": "246c1b055d8c53788ef737d784c2f993079a21adc960913b83b3768aa3c29961",
+  "candidate_id": "E023",
+  "kind": "intenttester-target-api",
+  "input_indices": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "637da4dd7eb46a29a4dee3524e6bc8d844b9439fa7f79eef974f9bb16bb7453d",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795783069.1481636,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"Adapter test code is syntactically valid and API usage is correct for the assessed batch. tf.expand_dims(input, axis=dim) matches the source torch.unsqueeze semantics for the listed dense inputs; decode/convert/array helpers and value_test invocation use valid APIs. No target defects found in indices 42-47.\",\"input_indices\":[42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 4055,
+      "completion_tokens": 93,
+      "total_tokens": 4148
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "Adapter test code is syntactically valid and API usage is correct for the assessed batch. tf.expand_dims(input, axis=dim) matches the source torch.unsqueeze semantics for the listed dense inputs; decode/convert/array helpers and value_test invocation use valid APIs. No target defects found in indices 42-47.",
+    "input_indices": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 1.495
+}

@@ -1,0 +1,41 @@
+{
+  "job_id": "e5622be3fc773289695193fef08af1cb3a0711c46afaa7eb378fda21149c0f61",
+  "candidate_id": "D0065",
+  "kind": "trace-llm",
+  "input_indices": [
+    44
+  ],
+  "prompt_sha256": "297e843c7bf2de95450da06794208a350e619cdbfe9e620c865fa4d894d78a0b",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795784889.8347187,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Batch index 44 is a dense complex128 sinh case. The adapter decodes the shared-reference payload, converts to torch complex tensors, calls torch.sinh, and compares against the recorded source reference via value_test with atol=1e-06. The observed target output matches the source reference structure (shape [2,2,1,6,10], complex128) with nan/inf handled by nan_to_num in the helper. No target error is reported. The controlled adapter test therefore preserves the bounded behavior and intent for this input; unadapted frontend modes are out of scope.\",\"input_indices\":[44]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 14378,
+      "completion_tokens": 154,
+      "total_tokens": 14532
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Batch index 44 is a dense complex128 sinh case. The adapter decodes the shared-reference payload, converts to torch complex tensors, calls torch.sinh, and compares against the recorded source reference via value_test with atol=1e-06. The observed target output matches the source reference structure (shape [2,2,1,6,10], complex128) with nan/inf handled by nan_to_num in the helper. No target error is reported. The controlled adapter test therefore preserves the bounded behavior and intent for this input; unadapted frontend modes are out of scope.",
+    "input_indices": [
+      44
+    ]
+  },
+  "seconds": 2.022
+}

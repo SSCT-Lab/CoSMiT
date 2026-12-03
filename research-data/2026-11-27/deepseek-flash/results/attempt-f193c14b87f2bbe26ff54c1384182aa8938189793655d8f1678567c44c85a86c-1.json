@@ -1,0 +1,51 @@
+{
+  "job_id": "f193c14b87f2bbe26ff54c1384182aa8938189793655d8f1678567c44c85a86c",
+  "candidate_id": "D0022",
+  "kind": "direct-llm",
+  "input_indices": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "b63dc9bb7d02ce062f132a10af41cf20f2c64658b7ce2460cc830f3b0776463c",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780059.248037,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Adapter replays captured inputs through torch.sin and tf.sin, comparing against recorded source references with the shared oracle settings. Inputs 42-47 are dense scalar/array cases; sin is elementwise and the recorded references match expected sin values (e.g. sin(1.9)≈0.9463, sin(-1.0)≈-0.8415, sin(1.29e-38)≈1.29e-38). No sparse/gradient branches triggered. Unadapted frontend modes are out of scope. No defect in the bounded adapter-test preservation claim.\",\"input_indices\":[42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 3916,
+      "completion_tokens": 164,
+      "total_tokens": 4080
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Adapter replays captured inputs through torch.sin and tf.sin, comparing against recorded source references with the shared oracle settings. Inputs 42-47 are dense scalar/array cases; sin is elementwise and the recorded references match expected sin values (e.g. sin(1.9)≈0.9463, sin(-1.0)≈-0.8415, sin(1.29e-38)≈1.29e-38). No sparse/gradient branches triggered. Unadapted frontend modes are out of scope. No defect in the bounded adapter-test preservation claim.",
+    "input_indices": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 1.859
+}

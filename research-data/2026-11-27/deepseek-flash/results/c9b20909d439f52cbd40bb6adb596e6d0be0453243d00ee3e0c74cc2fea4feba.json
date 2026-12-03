@@ -1,0 +1,81 @@
+{
+  "job_id": "c9b20909d439f52cbd40bb6adb596e6d0be0453243d00ee3e0c74cc2fea4feba",
+  "candidate_id": "D0013",
+  "kind": "trace-llm",
+  "input_indices": [
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44
+  ],
+  "prompt_sha256": "9509ef1f7bf39f357181d0edb22d6b1a2fc0d0dd2ae454331e7595ba1effc22a",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795783052.8047554,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 21 assessed inputs (24-44) show source and target outputs matching the recorded source_reference oracles, including edge cases (subnormals, bfloat16, large magnitudes, negative values). The adapter correctly decodes shared refs, converts dtypes, and applies value_test with the specified tolerances. No target test failures or intent loss observed within the bounded dense-mode claim; unadapted modes are out of scope.\",\"input_indices\":[24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7698,
+      "completion_tokens": 161,
+      "total_tokens": 7859
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 21 assessed inputs (24-44) show source and target outputs matching the recorded source_reference oracles, including edge cases (subnormals, bfloat16, large magnitudes, negative values). The adapter correctly decodes shared refs, converts dtypes, and applies value_test with the specified tolerances. No target test failures or intent loss observed within the bounded dense-mode claim; unadapted modes are out of scope.",
+    "input_indices": [
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44
+    ]
+  },
+  "seconds": 1.748
+}

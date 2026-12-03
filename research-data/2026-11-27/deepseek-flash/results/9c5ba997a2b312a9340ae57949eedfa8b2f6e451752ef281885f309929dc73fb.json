@@ -1,0 +1,67 @@
+{
+  "job_id": "9c5ba997a2b312a9340ae57949eedfa8b2f6e451752ef281885f309929dc73fb",
+  "candidate_id": "E007",
+  "kind": "trace-llm",
+  "input_indices": [
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37
+  ],
+  "prompt_sha256": "f52565105e29db068ccf4c5e54277f9efc11446d89570319d17ef4c83c64f340",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795782950.288191,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"violated\",\"behavior_verdict\":\"violated\",\"intent_verdict\":\"undetermined\",\"reason\":\"Target adapter casts `other` to `input.dtype` before dividing, changing semantics versus torch.div. Inputs 25, 28, 33, 34 show target outputs diverging from source references (e.g., 25: -43.178082 vs -43.178081; 28: 0.009615 vs -0.041667; 33/34 large relative errors). These are genuine behavioral mismatches, not tolerance artifacts. The intent of matching torch.div semantics is not preserved by the cast. Intent verdict undetermined because the frozen source outputs are replay references, not intent gold labels, and the cast may reflect a deliberate adapter choice; but the bounded preservation claim fails on behavior.\",\"input_indices\":[24,25,26,27,28,29,30,31,32,33,34,35,36,37]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7993,
+      "completion_tokens": 205,
+      "total_tokens": 8198
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "violated",
+    "behavior_verdict": "violated",
+    "intent_verdict": "undetermined",
+    "reason": "Target adapter casts `other` to `input.dtype` before dividing, changing semantics versus torch.div. Inputs 25, 28, 33, 34 show target outputs diverging from source references (e.g., 25: -43.178082 vs -43.178081; 28: 0.009615 vs -0.041667; 33/34 large relative errors). These are genuine behavioral mismatches, not tolerance artifacts. The intent of matching torch.div semantics is not preserved by the cast. Intent verdict undetermined because the frozen source outputs are replay references, not intent gold labels, and the cast may reflect a deliberate adapter choice; but the bounded preservation claim fails on behavior.",
+    "input_indices": [
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37
+    ]
+  },
+  "seconds": 1.48
+}

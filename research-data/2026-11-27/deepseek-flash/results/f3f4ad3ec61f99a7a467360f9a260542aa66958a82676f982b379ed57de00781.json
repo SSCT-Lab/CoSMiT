@@ -1,0 +1,39 @@
+{
+  "job_id": "f3f4ad3ec61f99a7a467360f9a260542aa66958a82676f982b379ed57de00781",
+  "candidate_id": "D0043",
+  "kind": "intenttester-target-tdl-extension",
+  "input_indices": [
+    46
+  ],
+  "prompt_sha256": "ad128d92e3a60878b17a3146fb940ad78cd067a9b6986a6580648be3e09f491a",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780000.7945461,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"TDL matches the adapter test for input 46: value_test with test_dtypes=True enforces dtype/shape via assert_same_type_and_shape and value comparison with rtol=null/atol=1e-6, consistent with the code and oracle settings.\",\"input_indices\":[46]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 12059,
+      "completion_tokens": 69,
+      "total_tokens": 12128
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "TDL matches the adapter test for input 46: value_test with test_dtypes=True enforces dtype/shape via assert_same_type_and_shape and value comparison with rtol=null/atol=1e-6, consistent with the code and oracle settings.",
+    "input_indices": [
+      46
+    ]
+  },
+  "seconds": 0.976
+}

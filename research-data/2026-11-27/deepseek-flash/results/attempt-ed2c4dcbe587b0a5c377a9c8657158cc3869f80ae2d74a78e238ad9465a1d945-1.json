@@ -1,0 +1,65 @@
+{
+  "job_id": "ed2c4dcbe587b0a5c377a9c8657158cc3869f80ae2d74a78e238ad9465a1d945",
+  "candidate_id": "H010",
+  "kind": "direct-llm",
+  "input_indices": [
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "b230afdde1fb73189b8986c645e9f7bd2f279109bff50da72f4475ee473d2d4a",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795783042.4453368,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Adapter replays captured inputs through torch.diagonal-based trace and compares to recorded source outputs with value_test tolerances. For all listed indices (35-47), the target operation computes trace over last two dims and reshapes >2D results to (batch, -1), matching the recorded source_reference shapes/values within tolerance. No sparse/gradient branches triggered. Unadapted frontend modes are out of scope. No evidence of behavioral or intent loss in this bounded batch.\",\"input_indices\":[35,36,37,38,39,40,41,42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 6265,
+      "completion_tokens": 155,
+      "total_tokens": 6420
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Adapter replays captured inputs through torch.diagonal-based trace and compares to recorded source outputs with value_test tolerances. For all listed indices (35-47), the target operation computes trace over last two dims and reshapes >2D results to (batch, -1), matching the recorded source_reference shapes/values within tolerance. No sparse/gradient branches triggered. Unadapted frontend modes are out of scope. No evidence of behavioral or intent loss in this bounded batch.",
+    "input_indices": [
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 1.699
+}

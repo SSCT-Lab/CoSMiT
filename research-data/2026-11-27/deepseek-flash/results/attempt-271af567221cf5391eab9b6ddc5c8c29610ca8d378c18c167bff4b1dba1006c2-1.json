@@ -1,0 +1,59 @@
+{
+  "job_id": "271af567221cf5391eab9b6ddc5c8c29610ca8d378c18c167bff4b1dba1006c2",
+  "candidate_id": "D0025",
+  "kind": "trace-llm",
+  "input_indices": [
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "4c8c90056ca2b98769d0b6e8c506a7e3ce6a1a73a0ecea3e382cd88b705565fb",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780503.6487305,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All ten assessed inputs (38-47) show source and target outputs matching the recorded source_reference under the oracle settings, including bfloat16/float16/float64 squares, subnormal underflow to 0, and inf cases. The adapter correctly decodes shared refs, converts dtypes, and applies value_test with the specified tolerances. No target test fails; behavior and intent are preserved for this bounded adapter claim. Unadapted frontend modes are out of scope.\",\"input_indices\":[38,39,40,41,42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 5352,
+      "completion_tokens": 149,
+      "total_tokens": 5501
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All ten assessed inputs (38-47) show source and target outputs matching the recorded source_reference under the oracle settings, including bfloat16/float16/float64 squares, subnormal underflow to 0, and inf cases. The adapter correctly decodes shared refs, converts dtypes, and applies value_test with the specified tolerances. No target test fails; behavior and intent are preserved for this bounded adapter claim. Unadapted frontend modes are out of scope.",
+    "input_indices": [
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 1.689
+}

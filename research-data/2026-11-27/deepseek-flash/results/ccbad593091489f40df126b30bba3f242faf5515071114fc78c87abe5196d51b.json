@@ -1,0 +1,83 @@
+{
+  "job_id": "ccbad593091489f40df126b30bba3f242faf5515071114fc78c87abe5196d51b",
+  "candidate_id": "D0039",
+  "kind": "trace-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+  ],
+  "prompt_sha256": "4610bb392e6408bb97a3966c6f02cfab82fa7d90e355a85d45b4d2113aee480b",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795779696.436648,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"violated\",\"behavior_verdict\":\"violated\",\"intent_verdict\":\"undetermined\",\"reason\":\"Input 5 target output differs from source_reference s8: e.g. element [0,1] is -1.0409332513809204 vs expected -1.04093337059021, and [1,0] is -0.5235987901687622 vs -0.5235987305641174. These exceed the float32 tolerance (rtol 1e-5, atol 1e-6), so the target test fails. Input 19 also shows small deviations in float64 values (e.g. -0.6187043240567309 vs -0.6187043240567309 matches, but -0.20844171838179765 vs -0.20844171838179767 is within tolerance). The clear failure at input 5 means the bounded adapter-test preservation claim is violated. Intent (asin semantics) is not shown lost; the discrepancy is a precision/rounding difference, so intent is undetermined rather than violated.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7811,
+      "completion_tokens": 280,
+      "total_tokens": 8091
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "violated",
+    "behavior_verdict": "violated",
+    "intent_verdict": "undetermined",
+    "reason": "Input 5 target output differs from source_reference s8: e.g. element [0,1] is -1.0409332513809204 vs expected -1.04093337059021, and [1,0] is -0.5235987901687622 vs -0.5235987305641174. These exceed the float32 tolerance (rtol 1e-5, atol 1e-6), so the target test fails. Input 19 also shows small deviations in float64 values (e.g. -0.6187043240567309 vs -0.6187043240567309 matches, but -0.20844171838179765 vs -0.20844171838179767 is within tolerance). The clear failure at input 5 means the bounded adapter-test preservation claim is violated. Intent (asin semantics) is not shown lost; the discrepancy is a precision/rounding difference, so intent is undetermined rather than violated.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ]
+  },
+  "seconds": 2.552
+}

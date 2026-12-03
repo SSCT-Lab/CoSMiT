@@ -1,0 +1,57 @@
+{
+  "job_id": "8132a789d58bd999ef7b30a2113243ab168056dc313c4c1c8c2f062e8b57ef56",
+  "candidate_id": "E027",
+  "kind": "trace-llm",
+  "input_indices": [
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26
+  ],
+  "prompt_sha256": "181b97b6d1e8ab41a525facef7e3c7e9d0974f84ef10ccc9ebd7c8b3c7648a0c",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795786909.6921375,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"violated\",\"behavior_verdict\":\"violated\",\"intent_verdict\":\"undetermined\",\"reason\":\"Indices 18 and 20 fail: source torch.stack accepts mixed bfloat16/float64 tensors (promoting), while target tf.stack raises InvalidArgumentError on mixed dtypes. The adapter's convert() does not unify dtypes, so the target cannot reproduce source behavior for these recorded inputs. Indices 19,21,26 pass (uniform float16); 22,24,25 pass (uniform dtype). The failure is a genuine behavioral divergence in the controlled adapter, not a test artifact. Intent (whether tf.stack should promote) is not established by these samples, so intent is undetermined.\",\"input_indices\":[18,19,20,21,22,23,24,25,26]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 6402,
+      "completion_tokens": 175,
+      "total_tokens": 6577
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "violated",
+    "behavior_verdict": "violated",
+    "intent_verdict": "undetermined",
+    "reason": "Indices 18 and 20 fail: source torch.stack accepts mixed bfloat16/float64 tensors (promoting), while target tf.stack raises InvalidArgumentError on mixed dtypes. The adapter's convert() does not unify dtypes, so the target cannot reproduce source behavior for these recorded inputs. Indices 19,21,26 pass (uniform float16); 22,24,25 pass (uniform dtype). The failure is a genuine behavioral divergence in the controlled adapter, not a test artifact. Intent (whether tf.stack should promote) is not established by these samples, so intent is undetermined.",
+    "input_indices": [
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26
+    ]
+  },
+  "seconds": 1.281
+}

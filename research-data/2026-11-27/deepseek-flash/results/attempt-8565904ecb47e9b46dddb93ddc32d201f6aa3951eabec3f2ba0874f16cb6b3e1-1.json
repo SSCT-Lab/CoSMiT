@@ -1,0 +1,77 @@
+{
+  "job_id": "8565904ecb47e9b46dddb93ddc32d201f6aa3951eabec3f2ba0874f16cb6b3e1",
+  "candidate_id": "D0026",
+  "kind": "trace-llm",
+  "input_indices": [
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42
+  ],
+  "prompt_sha256": "f30f11acc6b9aa6e5fd3b022dc333705ca06d8b343bc8f999ce5403bb5c17ada",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787207.8098052,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 19 assessed inputs (24-42) replay through the controlled adapter. Recorded source and target outputs match for every case, including dense float64/float32 scalars, arrays, and subnormal/tiny values. The adapter's value_test compares actual tf.tan output against the recorded source_reference with the given tolerances; observations show no source/target errors and identical outputs. No sparse or gradient branches are exercised in this batch, and unadapted frontend modes are out of scope. The bounded preservation claim holds for these inputs.\",\"input_indices\":[24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7721,
+      "completion_tokens": 180,
+      "total_tokens": 7901
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 19 assessed inputs (24-42) replay through the controlled adapter. Recorded source and target outputs match for every case, including dense float64/float32 scalars, arrays, and subnormal/tiny values. The adapter's value_test compares actual tf.tan output against the recorded source_reference with the given tolerances; observations show no source/target errors and identical outputs. No sparse or gradient branches are exercised in this batch, and unadapted frontend modes are out of scope. The bounded preservation claim holds for these inputs.",
+    "input_indices": [
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42
+    ]
+  },
+  "seconds": 2.685
+}

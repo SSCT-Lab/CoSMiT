@@ -1,0 +1,55 @@
+{
+  "job_id": "7e717aa2a53ed2e0f43d7d9d8d1d4d635a1ab5db91c1a7834f7869bed35849a4",
+  "candidate_id": "D0039",
+  "kind": "trace-llm",
+  "input_indices": [
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "9f9e4a565a88325e35b3841b2b99480981f4e0b1bf72c2b91506ef3d9de1045e",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795783065.5296502,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All eight assessed inputs (40-47) show source and target outputs matching within the recorded oracle tolerances; the only numeric difference (input 44/45: 0.091034777 vs 0.091034785) is well within float32 rtol/atol. Dense asin adapter faithfully replays captured inputs and oracle. No target test failure, no intent loss. Unadapted modes are out of scope.\",\"input_indices\":[40,41,42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 4731,
+      "completion_tokens": 135,
+      "total_tokens": 4866
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All eight assessed inputs (40-47) show source and target outputs matching within the recorded oracle tolerances; the only numeric difference (input 44/45: 0.091034777 vs 0.091034785) is well within float32 rtol/atol. Dense asin adapter faithfully replays captured inputs and oracle. No target test failure, no intent loss. Unadapted modes are out of scope.",
+    "input_indices": [
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 1.726
+}

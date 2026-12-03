@@ -1,0 +1,41 @@
+{
+  "job_id": "33ca5d28bb3ae44a7352e0203f4976b8a26f38b4aacbf4d7a48af78d1ad1a7c1",
+  "candidate_id": "D0055",
+  "kind": "direct-llm",
+  "input_indices": [
+    45
+  ],
+  "prompt_sha256": "205d8e93fed86b44624beca77c0a1a7cffae01975a317cd355c0829f0209a644",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795779982.0824564,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Batch index 45 is a dense-mode complex128 sinh case. The adapter decodes the ndarray, converts to torch complex tensor, calls torch.sinh, and compares against the recorded TensorFlow reference via value_test with atol=1e-06 and dtype/shape checks. The reference contains inf/-inf encodings, which decode to IEEE infinities; np.nan_to_num in assert_all_close maps them consistently, and torch.sinh on complex inputs matches the recorded real/imag structure. No sparse or gradient path applies. The controlled adapter faithfully replays the captured input and oracle for this index; no defect in the bounded claim is evident.\",\"input_indices\":[45]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 12288,
+      "completion_tokens": 166,
+      "total_tokens": 12454
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Batch index 45 is a dense-mode complex128 sinh case. The adapter decodes the ndarray, converts to torch complex tensor, calls torch.sinh, and compares against the recorded TensorFlow reference via value_test with atol=1e-06 and dtype/shape checks. The reference contains inf/-inf encodings, which decode to IEEE infinities; np.nan_to_num in assert_all_close maps them consistently, and torch.sinh on complex inputs matches the recorded real/imag structure. No sparse or gradient path applies. The controlled adapter faithfully replays the captured input and oracle for this index; no defect in the bounded claim is evident.",
+    "input_indices": [
+      45
+    ]
+  },
+  "seconds": 3.013
+}

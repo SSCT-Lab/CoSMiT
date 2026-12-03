@@ -1,0 +1,41 @@
+{
+  "job_id": "6ae5618043c24be8436dec70436d65b1e5ba48ac9baab798297ef6ffc7fd883e",
+  "candidate_id": "D0065",
+  "kind": "trace-llm",
+  "input_indices": [
+    47
+  ],
+  "prompt_sha256": "ee2116ac70c48656be7ee87aaf10cde457e78725b49ec9908537e6c1e7fa8340",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795786820.428093,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Input 47 is a dense complex128 sinh case. The target torch.sinh output matches the recorded source reference under the adapter's value_test (rtol from TOLERANCE_DICT, atol 1e-6), including inf/nan handling via nan_to_num and dtype/shape checks. The observation shows no source or target error, and the recorded target output equals the shared source reference. No evidence of adapter defect within the bounded claim; unadapted frontend modes are out of scope.\",\"input_indices\":[47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 14362,
+      "completion_tokens": 135,
+      "total_tokens": 14497
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Input 47 is a dense complex128 sinh case. The target torch.sinh output matches the recorded source reference under the adapter's value_test (rtol from TOLERANCE_DICT, atol 1e-6), including inf/nan handling via nan_to_num and dtype/shape checks. The observation shows no source or target error, and the recorded target output equals the shared source reference. No evidence of adapter defect within the bounded claim; unadapted frontend modes are out of scope.",
+    "input_indices": [
+      47
+    ]
+  },
+  "seconds": 2.117
+}

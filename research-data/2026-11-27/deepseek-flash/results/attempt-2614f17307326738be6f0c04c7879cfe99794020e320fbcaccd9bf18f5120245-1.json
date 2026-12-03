@@ -1,0 +1,49 @@
+{
+  "job_id": "2614f17307326738be6f0c04c7879cfe99794020e320fbcaccd9bf18f5120245",
+  "candidate_id": "E028",
+  "kind": "intenttester-source-tdl",
+  "input_indices": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "8003ae29d9ee6e23c19bd97f1543c099619775b5af12e952a5798c8afddb4e94",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787388.8794043,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"TDL matches the adapter's value_test obligations: dtype/shape via test_dtypes=True and value comparison with listed tolerances, applied to all six batch indices 42-47. No extra assertions are claimed beyond the controlled adapter scope.\",\"input_indices\":[42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 4973,
+      "completion_tokens": 72,
+      "total_tokens": 5045
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "TDL matches the adapter's value_test obligations: dtype/shape via test_dtypes=True and value comparison with listed tolerances, applied to all six batch indices 42-47. No extra assertions are claimed beyond the controlled adapter scope.",
+    "input_indices": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 0.839
+}

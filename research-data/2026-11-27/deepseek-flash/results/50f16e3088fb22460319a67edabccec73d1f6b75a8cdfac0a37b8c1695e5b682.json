@@ -1,0 +1,49 @@
+{
+  "job_id": "50f16e3088fb22460319a67edabccec73d1f6b75a8cdfac0a37b8c1695e5b682",
+  "candidate_id": "D0045",
+  "kind": "intenttester-target-api",
+  "input_indices": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "ebf399418a18fc37c3750ab60421e7405c1787752c241efe8febc7ac6cf6255c",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795786905.9569323,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"The adapter test code is syntactically valid and uses APIs correctly. Shared oracle settings resolve to a dict with rtol/atol/test_dtypes/tolerance_dict, decode handles ndarray/float encodings, and invoke_test calls value_test with matching parameters. No syntax or API usage errors found in the assessed batch.\",\"input_indices\":[42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 3898,
+      "completion_tokens": 90,
+      "total_tokens": 3988
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "The adapter test code is syntactically valid and uses APIs correctly. Shared oracle settings resolve to a dict with rtol/atol/test_dtypes/tolerance_dict, decode handles ndarray/float encodings, and invoke_test calls value_test with matching parameters. No syntax or API usage errors found in the assessed batch.",
+    "input_indices": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 1.197
+}

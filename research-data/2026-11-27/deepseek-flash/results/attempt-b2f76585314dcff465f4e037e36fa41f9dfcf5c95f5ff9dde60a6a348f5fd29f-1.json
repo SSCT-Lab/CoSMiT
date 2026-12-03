@@ -1,0 +1,55 @@
+{
+  "job_id": "b2f76585314dcff465f4e037e36fa41f9dfcf5c95f5ff9dde60a6a348f5fd29f",
+  "candidate_id": "H012",
+  "kind": "trace-llm",
+  "input_indices": [
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28
+  ],
+  "prompt_sha256": "e222b5b5e6ade40d63055813ec7139dff3090de4ce7a854ee7af6da8977c60fb",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787210.8442628,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"violated\",\"behavior_verdict\":\"violated\",\"intent_verdict\":\"undetermined\",\"reason\":\"Indices 27 and 28 (exclusive=True, reverse=True, axis=1) fail: target raises RuntimeError from torch.cat because the ones tensor has size 1 in the axis while cumprod[:-1] has size 6, so shapes mismatch. The adapter's exclusive+reverse path is broken for multi-element axes, so the bounded preservation claim is violated. Dense non-reverse cases (21-26) pass. Intent is undetermined because the fixture's recorded outputs are not human labels and the failure is a concrete implementation bug rather than evidence of lost intent.\",\"input_indices\":[21,22,23,24,25,26,27,28]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8378,
+      "completion_tokens": 166,
+      "total_tokens": 8544
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "violated",
+    "behavior_verdict": "violated",
+    "intent_verdict": "undetermined",
+    "reason": "Indices 27 and 28 (exclusive=True, reverse=True, axis=1) fail: target raises RuntimeError from torch.cat because the ones tensor has size 1 in the axis while cumprod[:-1] has size 6, so shapes mismatch. The adapter's exclusive+reverse path is broken for multi-element axes, so the bounded preservation claim is violated. Dense non-reverse cases (21-26) pass. Intent is undetermined because the fixture's recorded outputs are not human labels and the failure is a concrete implementation bug rather than evidence of lost intent.",
+    "input_indices": [
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28
+    ]
+  },
+  "seconds": 2.116
+}

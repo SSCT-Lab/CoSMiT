@@ -1,0 +1,75 @@
+{
+  "job_id": "dccb4a8d9699fc1daa64c332e396156c9c00580da250d64d5dae9c462cc61b77",
+  "candidate_id": "D0035",
+  "kind": "trace-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+  ],
+  "prompt_sha256": "ea8fb3a61500194c957e189e0ca02081288731f7bbd3cb5f9e0e230792facfa3",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780008.7799013,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 18 assessed dense inputs replay tf.exp against torch.exp with matching source/target outputs (including inf and bfloat16/float16 cases) under the shared oracle settings. The adapter converts dtypes, handles bfloat16, and applies value_test tolerances consistently. No target failures or intent loss observed within the bounded controlled adapter scope; unadapted frontend modes are out of scope.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7860,
+      "completion_tokens": 146,
+      "total_tokens": 8006
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 18 assessed dense inputs replay tf.exp against torch.exp with matching source/target outputs (including inf and bfloat16/float16 cases) under the shared oracle settings. The adapter converts dtypes, handles bfloat16, and applies value_test tolerances consistently. No target failures or intent loss observed within the bounded controlled adapter scope; unadapted frontend modes are out of scope.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ]
+  },
+  "seconds": 1.314
+}

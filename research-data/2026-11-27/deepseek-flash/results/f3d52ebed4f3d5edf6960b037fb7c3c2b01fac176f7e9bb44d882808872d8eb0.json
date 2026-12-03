@@ -1,0 +1,45 @@
+{
+  "job_id": "f3d52ebed4f3d5edf6960b037fb7c3c2b01fac176f7e9bb44d882808872d8eb0",
+  "candidate_id": "D0016",
+  "kind": "direct-llm",
+  "input_indices": [
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "338d7d854a36993b2a89687e8ceea0b8cc482da5489966fb67d6eb7eb2e8cf61",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795783037.5219846,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Indices 45-47 exercise torch.neg vs tf.negative on complex64 (45) and a large float64 tensor (46,47). Source reference for 45 is exact negation of the complex input; 46/47 reference is the negated float64 tensor (s21 = -s2). tf.negative computes elementwise negation, matching torch.neg for these dtypes, and the adapter's value_test compares dtype/shape/values with atol 1e-6. No NaN/inf edge cases in these inputs. The bounded adapter claim (native-output equivalence for these controlled cases) is preserved; unadapted frontend modes are out of scope.\",\"input_indices\":[45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8084,
+      "completion_tokens": 175,
+      "total_tokens": 8259
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Indices 45-47 exercise torch.neg vs tf.negative on complex64 (45) and a large float64 tensor (46,47). Source reference for 45 is exact negation of the complex input; 46/47 reference is the negated float64 tensor (s21 = -s2). tf.negative computes elementwise negation, matching torch.neg for these dtypes, and the adapter's value_test compares dtype/shape/values with atol 1e-6. No NaN/inf edge cases in these inputs. The bounded adapter claim (native-output equivalence for these controlled cases) is preserved; unadapted frontend modes are out of scope.",
+    "input_indices": [
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 1.792
+}

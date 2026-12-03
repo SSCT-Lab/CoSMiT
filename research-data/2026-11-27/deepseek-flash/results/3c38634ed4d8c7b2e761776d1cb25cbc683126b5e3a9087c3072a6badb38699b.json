@@ -1,0 +1,87 @@
+{
+  "job_id": "3c38634ed4d8c7b2e761776d1cb25cbc683126b5e3a9087c3072a6badb38699b",
+  "candidate_id": "H001",
+  "kind": "trace-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "prompt_sha256": "96e6563ec8e40539b7f181b2767815c2ddde94f92d274c7b74571e4568b70116",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780106.4354918,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"violated\",\"behavior_verdict\":\"violated\",\"intent_verdict\":\"undetermined\",\"reason\":\"The adapter's value_test enforces dtype equality (test_dtypes=true). Several recorded target outputs differ in dtype from source references: indices 1,4,20 (int16 vs int64), 2 (int16 vs int64), 5 (int16 vs int64). These would fail assert_same_type_and_shape, so the controlled target tests do not preserve the source oracle behavior. Additionally index 18 target output (9.999996564e-33) differs from source (9.999998033e-33) beyond rtol=1e-5, and index 19 differs (217068864 vs 217068848) beyond tolerance; index 22 real part differs (2977.9868 vs 2977.9873). These are genuine behavioral mismatches, not just dtype. Intent (torch.prod semantics) is not clearly lost—the target uses tf.reduce_prod, which is the intended mapping—so intent is undetermined rather than violated.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7711,
+      "completion_tokens": 283,
+      "total_tokens": 7994
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "violated",
+    "behavior_verdict": "violated",
+    "intent_verdict": "undetermined",
+    "reason": "The adapter's value_test enforces dtype equality (test_dtypes=true). Several recorded target outputs differ in dtype from source references: indices 1,4,20 (int16 vs int64), 2 (int16 vs int64), 5 (int16 vs int64). These would fail assert_same_type_and_shape, so the controlled target tests do not preserve the source oracle behavior. Additionally index 18 target output (9.999996564e-33) differs from source (9.999998033e-33) beyond rtol=1e-5, and index 19 differs (217068864 vs 217068848) beyond tolerance; index 22 real part differs (2977.9868 vs 2977.9873). These are genuine behavioral mismatches, not just dtype. Intent (torch.prod semantics) is not clearly lost—the target uses tf.reduce_prod, which is the intended mapping—so intent is undetermined rather than violated.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ]
+  },
+  "seconds": 1.879
+}

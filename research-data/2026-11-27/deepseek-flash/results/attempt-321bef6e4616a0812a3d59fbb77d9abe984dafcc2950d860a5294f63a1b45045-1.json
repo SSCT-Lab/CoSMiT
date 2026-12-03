@@ -1,0 +1,93 @@
+{
+  "job_id": "321bef6e4616a0812a3d59fbb77d9abe984dafcc2950d860a5294f63a1b45045",
+  "candidate_id": "E004",
+  "kind": "direct-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26
+  ],
+  "prompt_sha256": "7a35225915d845cea19b8b319e9a28cefdf0edb1ee420e5f60d329e56daac178",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795784888.5443578,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"The adapter replays captured inputs through torch.sub and compares against recorded source outputs via value_test with the specified tolerances. All 27 batch inputs are dense subtract cases with matching dtypes/shapes; the oracle expectations are consistent with elementwise subtraction (including inf, uint wraparound, and bfloat16/complex handling). No target defect is evidenced in the controlled scope; unadapted frontend modes are out of scope.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7508,
+      "completion_tokens": 171,
+      "total_tokens": 7679
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "The adapter replays captured inputs through torch.sub and compares against recorded source outputs via value_test with the specified tolerances. All 27 batch inputs are dense subtract cases with matching dtypes/shapes; the oracle expectations are consistent with elementwise subtraction (including inf, uint wraparound, and bfloat16/complex handling). No target defect is evidenced in the controlled scope; unadapted frontend modes are out of scope.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26
+    ]
+  },
+  "seconds": 2.971
+}

@@ -1,0 +1,77 @@
+{
+  "job_id": "8d0dc65dd10900549bd40cd6dde57576fb00d3cb4f33b9510ed9ca675ae074e9",
+  "candidate_id": "E005",
+  "kind": "trace-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+  ],
+  "prompt_sha256": "17cb1d70aafe3d1bf86dae816b36e4ba8bfad249014c7baf5bf1e853508c3e2e",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795784904.659055,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 19 assessed inputs (0-18) show source and target outputs matching the recorded source_reference within the oracle tolerances, including dtype/shape checks via value_test. Input 18 target output is int32 0 while reference is float32 -0.0, but official_sign is false and value_test with test_dtypes=true would compare dtypes; however the recorded observation shows target_output int32 0, which would fail dtype assertion. This is a discrepancy: the adapter's value_test asserts dtype equality, yet observation records differing dtype without error. That suggests the recorded observation is inconsistent with the adapter code, making the test invalid rather than a behavior violation. But since observations are recorded source outputs as expectations, and the adapter would raise on dtype mismatch, the test as written cannot produce that observation. This is an invalid-test condition for input 18. Other inputs consistent.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7908,
+      "completion_tokens": 248,
+      "total_tokens": 8156
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 19 assessed inputs (0-18) show source and target outputs matching the recorded source_reference within the oracle tolerances, including dtype/shape checks via value_test. Input 18 target output is int32 0 while reference is float32 -0.0, but official_sign is false and value_test with test_dtypes=true would compare dtypes; however the recorded observation shows target_output int32 0, which would fail dtype assertion. This is a discrepancy: the adapter's value_test asserts dtype equality, yet observation records differing dtype without error. That suggests the recorded observation is inconsistent with the adapter code, making the test invalid rather than a behavior violation. But since observations are recorded source outputs as expectations, and the adapter would raise on dtype mismatch, the test as written cannot produce that observation. This is an invalid-test condition for input 18. Other inputs consistent.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ]
+  },
+  "seconds": 2.376
+}

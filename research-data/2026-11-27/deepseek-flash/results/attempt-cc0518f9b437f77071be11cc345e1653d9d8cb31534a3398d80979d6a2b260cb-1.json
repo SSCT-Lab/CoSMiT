@@ -1,0 +1,41 @@
+{
+  "job_id": "cc0518f9b437f77071be11cc345e1653d9d8cb31534a3398d80979d6a2b260cb",
+  "candidate_id": "D0034",
+  "kind": "trace-llm",
+  "input_indices": [
+    12
+  ],
+  "prompt_sha256": "0ec949324a8b53f30b8d684af89153bd96961b005fe199add293802767d7c8d1",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795782959.6663735,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Batch index 12 is a dense-mode case for tf.cosh vs torch.cosh. The recorded source output (s0) and target output match elementwise, including inf values from large inputs; value_test with atol=1e-6 and dtype/shape checks passes. The adapter correctly decodes the ndarray input, converts to torch, and compares against the shared source reference. No sparse or gradient path is exercised here. The unadapted frontend modes are out of scope. The controlled adapter test preserves the bounded behavior and intent for this input.\",\"input_indices\":[12]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8546,
+      "completion_tokens": 146,
+      "total_tokens": 8692
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Batch index 12 is a dense-mode case for tf.cosh vs torch.cosh. The recorded source output (s0) and target output match elementwise, including inf values from large inputs; value_test with atol=1e-6 and dtype/shape checks passes. The adapter correctly decodes the ndarray input, converts to torch, and compares against the shared source reference. No sparse or gradient path is exercised here. The unadapted frontend modes are out of scope. The controlled adapter test preserves the bounded behavior and intent for this input.",
+    "input_indices": [
+      12
+    ]
+  },
+  "seconds": 1.482
+}

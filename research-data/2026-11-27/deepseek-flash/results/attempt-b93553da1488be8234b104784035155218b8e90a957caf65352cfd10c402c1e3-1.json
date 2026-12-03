@@ -1,0 +1,77 @@
+{
+  "job_id": "b93553da1488be8234b104784035155218b8e90a957caf65352cfd10c402c1e3",
+  "candidate_id": "E019",
+  "kind": "direct-llm",
+  "input_indices": [
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45
+  ],
+  "prompt_sha256": "7585ba9b2d06c307352ebc72b2fe83c91a1598470a83dc0e7621474057e3cafa",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795786813.3675241,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Adapter replays captured inputs through torch.transpose and tf.transpose with matching negative-dim normalization and permutation logic. Dense cases (27-45) compare against recorded source references via value_test with dtype/shape checks; no sparse or gradient branches triggered. Inputs include bfloat16, float32, float64 arrays and edge dims (0, -1, -2), all handled by the target operation's dim normalization. No target defect evident in the assessed batch; unadapted modes are out of scope.\",\"input_indices\":[27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8928,
+      "completion_tokens": 173,
+      "total_tokens": 9101
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Adapter replays captured inputs through torch.transpose and tf.transpose with matching negative-dim normalization and permutation logic. Dense cases (27-45) compare against recorded source references via value_test with dtype/shape checks; no sparse or gradient branches triggered. Inputs include bfloat16, float32, float64 arrays and edge dims (0, -1, -2), all handled by the target operation's dim normalization. No target defect evident in the assessed batch; unadapted modes are out of scope.",
+    "input_indices": [
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45
+    ]
+  },
+  "seconds": 2.053
+}

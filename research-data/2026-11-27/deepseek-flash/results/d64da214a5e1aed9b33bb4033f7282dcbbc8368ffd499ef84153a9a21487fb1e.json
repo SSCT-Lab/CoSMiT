@@ -1,0 +1,83 @@
+{
+  "job_id": "d64da214a5e1aed9b33bb4033f7282dcbbc8368ffd499ef84153a9a21487fb1e",
+  "candidate_id": "E014",
+  "kind": "trace-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+  ],
+  "prompt_sha256": "078e211e5a8b573e5e8822962ce76b11ce1bb7048118c782e88af977f1455937",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787371.2256129,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 22 assessed inputs show source and target outputs matching the recorded source_reference within oracle tolerances, including float16/float32/float64/int32 dtypes and shapes. The adapter correctly decodes shared refs, converts arrays per framework, and applies value_test with the specified settings. No target test fails; behavior and intent of the bounded native-output adapter claim are preserved. Unadapted frontend modes are out of scope.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7477,
+      "completion_tokens": 163,
+      "total_tokens": 7640
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 22 assessed inputs show source and target outputs matching the recorded source_reference within oracle tolerances, including float16/float32/float64/int32 dtypes and shapes. The adapter correctly decodes shared refs, converts arrays per framework, and applies value_test with the specified settings. No target test fails; behavior and intent of the bounded native-output adapter claim are preserved. Unadapted frontend modes are out of scope.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ]
+  },
+  "seconds": 1.588
+}

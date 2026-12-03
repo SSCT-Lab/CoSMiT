@@ -1,0 +1,75 @@
+{
+  "job_id": "f08133d30b77c38e7a809281674b221253b97ceb67ae768c46ff3079b9e0bd97",
+  "candidate_id": "E029",
+  "kind": "direct-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+  ],
+  "prompt_sha256": "118646c4e48dcc78ac498fad310d08e614f0ec1ffa4d06e8a09e8e2134b592b1",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787113.9829988,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"The adapter replays captured inputs through the target tensorflow_call and compares against recorded source_reference via value_test with the given tolerances. The target operation implements clip semantics (cast bounds, then where-based lower/upper clamping), matching torch.clip for the dense cases shown. Inputs cover float32, bfloat16, int16, int32, int8, float64, with min-only, max-only, and both bounds; recorded expectations are consistent with clamping behavior. No target defect is evidenced in the assessed batch. Unadapted frontend modes are out of scope.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8611,
+      "completion_tokens": 184,
+      "total_tokens": 8795
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "The adapter replays captured inputs through the target tensorflow_call and compares against recorded source_reference via value_test with the given tolerances. The target operation implements clip semantics (cast bounds, then where-based lower/upper clamping), matching torch.clip for the dense cases shown. Inputs cover float32, bfloat16, int16, int32, int8, float64, with min-only, max-only, and both bounds; recorded expectations are consistent with clamping behavior. No target defect is evidenced in the assessed batch. Unadapted frontend modes are out of scope.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ]
+  },
+  "seconds": 1.459
+}

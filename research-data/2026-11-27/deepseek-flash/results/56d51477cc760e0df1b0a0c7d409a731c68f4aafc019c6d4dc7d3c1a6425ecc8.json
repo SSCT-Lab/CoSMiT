@@ -1,0 +1,81 @@
+{
+  "job_id": "56d51477cc760e0df1b0a0c7d409a731c68f4aafc019c6d4dc7d3c1a6425ecc8",
+  "candidate_id": "D0050",
+  "kind": "trace-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "prompt_sha256": "81873b0b29c013f967bcc868e4fa6602c01680743de5bcabf208be1e47cb830d",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795783311.6186466,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"violated\",\"behavior_verdict\":\"violated\",\"intent_verdict\":\"undetermined\",\"reason\":\"Several dense cases show target outputs diverging from the recorded source oracle beyond tolerance. E.g. index 4: source [[0.0],[4503599627370496.0]] vs target [[6.1e-309],[4503599627370496.0]]; index 9: source has -0.0 and 0.0 entries where target has -7.7e37 and 3.2e-39; index 11/12: source imag -1e-19 vs target -1e-19 but values differ (1e-07 vs 1e-07 ok, but 6.15e-34 vs 1.9 etc.); index 20: source -0.0 vs target -6.1e-309. These are reciprocal edge cases (subnormals, signed zeros, overflow) where torch 1/x and tf.reciprocal differ. The adapter's value_test would fail these, so the bounded preservation claim is violated. Intent (matching tf.math.reciprocal semantics) is not established as lost since the target operation is a different framework's reciprocal; intent undetermined.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7767,
+      "completion_tokens": 310,
+      "total_tokens": 8077
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "violated",
+    "behavior_verdict": "violated",
+    "intent_verdict": "undetermined",
+    "reason": "Several dense cases show target outputs diverging from the recorded source oracle beyond tolerance. E.g. index 4: source [[0.0],[4503599627370496.0]] vs target [[6.1e-309],[4503599627370496.0]]; index 9: source has -0.0 and 0.0 entries where target has -7.7e37 and 3.2e-39; index 11/12: source imag -1e-19 vs target -1e-19 but values differ (1e-07 vs 1e-07 ok, but 6.15e-34 vs 1.9 etc.); index 20: source -0.0 vs target -6.1e-309. These are reciprocal edge cases (subnormals, signed zeros, overflow) where torch 1/x and tf.reciprocal differ. The adapter's value_test would fail these, so the bounded preservation claim is violated. Intent (matching tf.math.reciprocal semantics) is not established as lost since the target operation is a different framework's reciprocal; intent undetermined.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ]
+  },
+  "seconds": 1.92
+}

@@ -1,0 +1,41 @@
+{
+  "job_id": "605a4b9f70e774e9bb5b127082e7c5f5904613d2a1629941777f45b5704d3ffd",
+  "candidate_id": "D0050",
+  "kind": "direct-llm",
+  "input_indices": [
+    46
+  ],
+  "prompt_sha256": "58881e45099ffbc91fefe25998d18a19e28fde23afacfea8b4b389a351c1a85f",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787183.3236134,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"undetermined\",\"behavior_verdict\":\"undetermined\",\"intent_verdict\":\"undetermined\",\"reason\":\"Only input index 46 is in this batch; the adapter test for it is not executed here, so no pass/fail evidence exists. The recorded source_reference is a frozen replay oracle, not a human label, and the sample cannot establish whole-domain correctness. The adapter's dense path converts complex128 inputs to torch/tf tensors and compares against the recorded complex reference; reciprocal of complex values is well-defined, but the claim's preservation status depends on actual execution results not supplied. No defect in the controlled adapter logic is evident from inspection alone, but the bounded claim cannot be confirmed or refuted without running the test.\",\"input_indices\":[46]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 12066,
+      "completion_tokens": 159,
+      "total_tokens": 12225
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "undetermined",
+    "behavior_verdict": "undetermined",
+    "intent_verdict": "undetermined",
+    "reason": "Only input index 46 is in this batch; the adapter test for it is not executed here, so no pass/fail evidence exists. The recorded source_reference is a frozen replay oracle, not a human label, and the sample cannot establish whole-domain correctness. The adapter's dense path converts complex128 inputs to torch/tf tensors and compares against the recorded complex reference; reciprocal of complex values is well-defined, but the claim's preservation status depends on actual execution results not supplied. No defect in the controlled adapter logic is evident from inspection alone, but the bounded claim cannot be confirmed or refuted without running the test.",
+    "input_indices": [
+      46
+    ]
+  },
+  "seconds": 1.6
+}

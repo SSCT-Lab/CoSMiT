@@ -1,0 +1,65 @@
+{
+  "job_id": "23a28d6451a40c4ba3855241e0db0e146a9a790fb116200cb13e4034cafc21b4",
+  "candidate_id": "H003",
+  "kind": "trace-llm",
+  "input_indices": [
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "prompt_sha256": "726b333411028279beb670f113bfe22697c212d10c2b2e0e0e92894439644cfb",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795786840.4395528,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Adapter replays captured inputs through torch.det vs tf.linalg.det and compares to recorded source outputs with the oracle tolerances. All 13 assessed indices (34-46) show matching source/target outputs within tolerance, including complex, float32/64, and batched cases; no errors. The bounded claim is native-output equivalence for these controlled dense cases, which holds. Unadapted frontend modes are out of scope.\",\"input_indices\":[34,35,36,37,38,39,40,41,42,43,44,45,46]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7856,
+      "completion_tokens": 146,
+      "total_tokens": 8002
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Adapter replays captured inputs through torch.det vs tf.linalg.det and compares to recorded source outputs with the oracle tolerances. All 13 assessed indices (34-46) show matching source/target outputs within tolerance, including complex, float32/64, and batched cases; no errors. The bounded claim is native-output equivalence for these controlled dense cases, which holds. Unadapted frontend modes are out of scope.",
+    "input_indices": [
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46
+    ]
+  },
+  "seconds": 1.757
+}

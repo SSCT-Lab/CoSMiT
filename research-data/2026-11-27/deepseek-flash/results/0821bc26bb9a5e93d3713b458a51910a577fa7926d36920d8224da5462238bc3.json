@@ -1,0 +1,41 @@
+{
+  "job_id": "0821bc26bb9a5e93d3713b458a51910a577fa7926d36920d8224da5462238bc3",
+  "candidate_id": "D0043",
+  "kind": "intenttester-target-tdl-extension",
+  "input_indices": [
+    12,
+    13
+  ],
+  "prompt_sha256": "df13045e7ef246043a258a3f6cfa997b5d30b99f91e6ec512587f4463a10f76b",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780015.2473192,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"TDL matches the adapter: for inputs 12 and 13, value_test(test_dtypes=True) enforces identical dtype and shape via assert_same_type_and_shape, and compares values against frozen source references with the listed tolerances. Scope correctly excludes unimplemented frontend modes.\",\"input_indices\":[12,13]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8882,
+      "completion_tokens": 74,
+      "total_tokens": 8956
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "TDL matches the adapter: for inputs 12 and 13, value_test(test_dtypes=True) enforces identical dtype and shape via assert_same_type_and_shape, and compares values against frozen source references with the listed tolerances. Scope correctly excludes unimplemented frontend modes.",
+    "input_indices": [
+      12,
+      13
+    ]
+  },
+  "seconds": 1.045
+}

@@ -1,0 +1,45 @@
+{
+  "job_id": "768952d7e5e6807408947538c6fcbd2d419eda569abef89ef0d5bab4062ea264",
+  "candidate_id": "E030",
+  "kind": "intenttester-target-tdl-extension",
+  "input_indices": [
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "046ade6f7e97e6e2cd4e8228bd326896f06eaace406038538c48234e71ba991e",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795783331.5567615,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"TDL matches the adapter test: for indices 44-47 it requires dtype and shape equality via value_test(test_dtypes=True) and value comparison against frozen source references with the shared tolerances (rtol null, atol 1e-6). These are the obligations the runtime enforces for dense mode.\",\"input_indices\":[44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 4234,
+      "completion_tokens": 84,
+      "total_tokens": 4318
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "TDL matches the adapter test: for indices 44-47 it requires dtype and shape equality via value_test(test_dtypes=True) and value comparison against frozen source references with the shared tolerances (rtol null, atol 1e-6). These are the obligations the runtime enforces for dense mode.",
+    "input_indices": [
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 0.912
+}

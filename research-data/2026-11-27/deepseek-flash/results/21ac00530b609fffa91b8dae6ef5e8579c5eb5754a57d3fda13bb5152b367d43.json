@@ -1,0 +1,55 @@
+{
+  "job_id": "21ac00530b609fffa91b8dae6ef5e8579c5eb5754a57d3fda13bb5152b367d43",
+  "candidate_id": "E002",
+  "kind": "direct-llm",
+  "input_indices": [
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34
+  ],
+  "prompt_sha256": "ef073917a358c45fbd3d021b98ff9513cc7c10a32f7d517ef5afffbc2c277ec9",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795786813.369031,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"The controlled adapter replays captured inputs through torch.add and compares against recorded TensorFlow source outputs using the shared value_test oracle. For the assessed indices 27-34, the adapter decodes shared references, converts arrays to the target framework, and applies the same tolerance/dtype checks. No target-specific defect is evident in the adapter logic for these dense cases; the unadapted frontend modes are explicitly out of scope. The recorded expectations are treated as replay references, not human labels, and the batch does not establish whole-domain correctness.\",\"input_indices\":[27,28,29,30,31,32,33,34]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 9477,
+      "completion_tokens": 154,
+      "total_tokens": 9631
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "The controlled adapter replays captured inputs through torch.add and compares against recorded TensorFlow source outputs using the shared value_test oracle. For the assessed indices 27-34, the adapter decodes shared references, converts arrays to the target framework, and applies the same tolerance/dtype checks. No target-specific defect is evident in the adapter logic for these dense cases; the unadapted frontend modes are explicitly out of scope. The recorded expectations are treated as replay references, not human labels, and the batch does not establish whole-domain correctness.",
+    "input_indices": [
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34
+    ]
+  },
+  "seconds": 2.481
+}

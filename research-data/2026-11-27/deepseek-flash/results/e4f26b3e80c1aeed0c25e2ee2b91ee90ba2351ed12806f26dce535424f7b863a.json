@@ -1,0 +1,93 @@
+{
+  "job_id": "e4f26b3e80c1aeed0c25e2ee2b91ee90ba2351ed12806f26dce535424f7b863a",
+  "candidate_id": "E027",
+  "kind": "direct-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26
+  ],
+  "prompt_sha256": "8d7fb30e67f38bc46bf78733c2845aebf7d9f1fd64e2d34a4f9e44728c50dbf2",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780473.9965212,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Adapter replays captured inputs through torch.stack/tf.stack and compares against recorded source references via value_test with dtype/shape checks. Inputs cover dense stacking across dims, mixed dtypes, and extreme values; expectations match stack semantics (e.g., dim=-1 produces [n,2], dim=0 produces [k,n]). No sparse/gradient cases present, so those branches are inert. Unadapted frontend modes are out of scope. No evidence of behavioral or intent loss within the bounded claim.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8244,
+      "completion_tokens": 188,
+      "total_tokens": 8432
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Adapter replays captured inputs through torch.stack/tf.stack and compares against recorded source references via value_test with dtype/shape checks. Inputs cover dense stacking across dims, mixed dtypes, and extreme values; expectations match stack semantics (e.g., dim=-1 produces [n,2], dim=0 produces [k,n]). No sparse/gradient cases present, so those branches are inert. Unadapted frontend modes are out of scope. No evidence of behavioral or intent loss within the bounded claim.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26
+    ]
+  },
+  "seconds": 2.051
+}

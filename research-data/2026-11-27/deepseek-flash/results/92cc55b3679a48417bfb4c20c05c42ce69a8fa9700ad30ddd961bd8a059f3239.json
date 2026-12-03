@@ -1,0 +1,39 @@
+{
+  "job_id": "92cc55b3679a48417bfb4c20c05c42ce69a8fa9700ad30ddd961bd8a059f3239",
+  "candidate_id": "D0043",
+  "kind": "intenttester-target-api",
+  "input_indices": [
+    45
+  ],
+  "prompt_sha256": "5b36fcbdb0bdc7065d52e440400ec407fd8a2e690db68bd6b5243c3568961ca1",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780470.1797729,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"The adapter test code is syntactically valid and uses APIs correctly: decode/convert/array helpers handle ndarray, sparse, bfloat16, and complex cases; value_test is called with matching keyword arguments; and the dense-mode input at index 45 is consistent with the torch.cosh target. No syntax or API-usage defects found in this batch.\",\"input_indices\":[45]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 11877,
+      "completion_tokens": 87,
+      "total_tokens": 11964
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "The adapter test code is syntactically valid and uses APIs correctly: decode/convert/array helpers handle ndarray, sparse, bfloat16, and complex cases; value_test is called with matching keyword arguments; and the dense-mode input at index 45 is consistent with the torch.cosh target. No syntax or API-usage defects found in this batch.",
+    "input_indices": [
+      45
+    ]
+  },
+  "seconds": 1.566
+}

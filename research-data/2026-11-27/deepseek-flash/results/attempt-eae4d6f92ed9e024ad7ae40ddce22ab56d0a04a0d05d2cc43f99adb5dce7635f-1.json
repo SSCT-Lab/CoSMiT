@@ -1,0 +1,41 @@
+{
+  "job_id": "eae4d6f92ed9e024ad7ae40ddce22ab56d0a04a0d05d2cc43f99adb5dce7635f",
+  "candidate_id": "D0041",
+  "kind": "trace-llm",
+  "input_indices": [
+    47
+  ],
+  "prompt_sha256": "328cab63c2d903f73daa02faf6cfb67e0a6f70c04be013cf9fc3cf69fbb6bb29",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795784925.2192693,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Batch index 47: input 17.1875, source tf.math.ceil and target torch.ceil both produce 18.0 float32, matching the recorded source_reference. The adapter decodes the scalar ndarray, converts to the correct framework, and value_test passes with dtype/shape checks. No sparse, gradient, or official_sign branches apply. The controlled adapter test faithfully preserves the bounded native-output behavior and intent for this input; unadapted frontend modes are out of scope.\",\"input_indices\":[47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 3551,
+      "completion_tokens": 134,
+      "total_tokens": 3685
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Batch index 47: input 17.1875, source tf.math.ceil and target torch.ceil both produce 18.0 float32, matching the recorded source_reference. The adapter decodes the scalar ndarray, converts to the correct framework, and value_test passes with dtype/shape checks. No sparse, gradient, or official_sign branches apply. The controlled adapter test faithfully preserves the bounded native-output behavior and intent for this input; unadapted frontend modes are out of scope.",
+    "input_indices": [
+      47
+    ]
+  },
+  "seconds": 2.149
+}

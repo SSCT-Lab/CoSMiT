@@ -1,0 +1,53 @@
+{
+  "job_id": "f70e4d08f4e60a8fb5ef68a1c8a81a62dac5f652fc6eacce62a1014af3636beb",
+  "candidate_id": "D0049",
+  "kind": "trace-llm",
+  "input_indices": [
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "5286cb0988d182b087224699224f50e30371f46ed01d8fe0f709cb395e2b4989",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780065.2764695,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All seven assessed inputs (41-47) replay captured source outputs as expectations and target outputs match them. Negation semantics hold: int32 vector and scalar negation, bfloat16 scalar negation, int8 negation, and zero cases all agree with source_reference. The adapter converts arrays per framework, applies value_test with recorded tolerances, and the observations show no source/target errors and identical outputs across repeats. Unadapted frontend modes are explicitly out of scope. No target defect or intent loss is evidenced within this bounded batch.\",\"input_indices\":[41,42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 4546,
+      "completion_tokens": 152,
+      "total_tokens": 4698
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All seven assessed inputs (41-47) replay captured source outputs as expectations and target outputs match them. Negation semantics hold: int32 vector and scalar negation, bfloat16 scalar negation, int8 negation, and zero cases all agree with source_reference. The adapter converts arrays per framework, applies value_test with recorded tolerances, and the observations show no source/target errors and identical outputs across repeats. Unadapted frontend modes are explicitly out of scope. No target defect or intent loss is evidenced within this bounded batch.",
+    "input_indices": [
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 2.003
+}

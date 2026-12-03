@@ -1,0 +1,61 @@
+{
+  "job_id": "bbcf25aee4d3cf8d26d2a8e38c46246fe8d1d82fcfe139d617cd2dfcac4177d0",
+  "candidate_id": "H008",
+  "kind": "intenttester-source-tdl",
+  "input_indices": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "prompt_sha256": "185cc299886b43dbbcd586661c0523f6c0526e4e1ff276b78f16f498a6fc47cf",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795779693.0598936,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"TDL matches the adapter: for indices 12-23 it requires dtype/shape equality via value_test(test_dtypes=True) and value comparison against frozen source_reference using oracle_settings tolerances. Inputs and expectations align with the listed fixture entries.\",\"input_indices\":[12,13,14,15,16,17,18,19,20,21,22,23]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8208,
+      "completion_tokens": 87,
+      "total_tokens": 8295
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "TDL matches the adapter: for indices 12-23 it requires dtype/shape equality via value_test(test_dtypes=True) and value comparison against frozen source_reference using oracle_settings tolerances. Inputs and expectations align with the listed fixture entries.",
+    "input_indices": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ]
+  },
+  "seconds": 1.323
+}

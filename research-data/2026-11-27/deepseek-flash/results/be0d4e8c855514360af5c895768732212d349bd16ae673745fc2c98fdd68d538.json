@@ -1,0 +1,49 @@
+{
+  "job_id": "be0d4e8c855514360af5c895768732212d349bd16ae673745fc2c98fdd68d538",
+  "candidate_id": "D0018",
+  "kind": "intenttester-target-api",
+  "input_indices": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "54a3765fbb6cfc78d1ce01998d206d961d426bfb2deb9a3b7d9d8d04339d9f2a",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795783317.6618862,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":false,\"reason\":\"The target operation defines tensorflow_call(input), but invoke_test calls fn(**kwargs) with keyword 'input' from arguments, which is fine; however for mode 'sparse' it passes x=, and the gradient path passes x=, both matching. The real defect: value_test is called with ret_np_flat=[array(actual)] where array(actual) for a scalar tf.Tensor returns a 0-d ndarray, and assert_same_type_and_shape zips over the list elements treating each ndarray as iterable—0-d arrays are not iterable, causing TypeError. Also expected decode of source_reference is a 0-d ndarray, same issue.\",\"input_indices\":[42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 5225,
+      "completion_tokens": 164,
+      "total_tokens": 5389
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": false,
+    "reason": "The target operation defines tensorflow_call(input), but invoke_test calls fn(**kwargs) with keyword 'input' from arguments, which is fine; however for mode 'sparse' it passes x=, and the gradient path passes x=, both matching. The real defect: value_test is called with ret_np_flat=[array(actual)] where array(actual) for a scalar tf.Tensor returns a 0-d ndarray, and assert_same_type_and_shape zips over the list elements treating each ndarray as iterable—0-d arrays are not iterable, causing TypeError. Also expected decode of source_reference is a 0-d ndarray, same issue.",
+    "input_indices": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 2.451
+}

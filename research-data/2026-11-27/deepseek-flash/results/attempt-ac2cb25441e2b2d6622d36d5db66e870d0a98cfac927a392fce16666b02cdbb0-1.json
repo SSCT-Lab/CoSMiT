@@ -1,0 +1,41 @@
+{
+  "job_id": "ac2cb25441e2b2d6622d36d5db66e870d0a98cfac927a392fce16666b02cdbb0",
+  "candidate_id": "D0043",
+  "kind": "direct-llm",
+  "input_indices": [
+    46
+  ],
+  "prompt_sha256": "5db02dbfa87d784a8b7db79930685df5cf1300683143876c85584ae68293dce5",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795785702.0636573,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Batch index 46 is a dense complex128 cosh case. The adapter decodes the recorded input, converts to torch, calls torch.cosh, and compares against the recorded TensorFlow source reference via value_test with atol=1e-6 and dtype/shape checks. The reference contains inf/-inf entries; np.nan_to_num in assert_all_close maps them to finite large values, and torch.cosh on the corresponding large complex inputs yields matching inf behavior, so the comparison is consistent. No evidence of a target defect in the controlled adapter test; unadapted frontend modes are out of scope.\",\"input_indices\":[46]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 11955,
+      "completion_tokens": 156,
+      "total_tokens": 12111
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Batch index 46 is a dense complex128 cosh case. The adapter decodes the recorded input, converts to torch, calls torch.cosh, and compares against the recorded TensorFlow source reference via value_test with atol=1e-6 and dtype/shape checks. The reference contains inf/-inf entries; np.nan_to_num in assert_all_close maps them to finite large values, and torch.cosh on the corresponding large complex inputs yields matching inf behavior, so the comparison is consistent. No evidence of a target defect in the controlled adapter test; unadapted frontend modes are out of scope.",
+    "input_indices": [
+      46
+    ]
+  },
+  "seconds": 1.416
+}

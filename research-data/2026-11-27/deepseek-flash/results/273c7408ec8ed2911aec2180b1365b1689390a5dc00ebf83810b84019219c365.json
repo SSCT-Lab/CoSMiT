@@ -1,0 +1,75 @@
+{
+  "job_id": "273c7408ec8ed2911aec2180b1365b1689390a5dc00ebf83810b84019219c365",
+  "candidate_id": "E001",
+  "kind": "trace-llm",
+  "input_indices": [
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36
+  ],
+  "prompt_sha256": "30f4a7593881a18626eb55bad54dd52b9bfc5bb6310cd27ba637967e71251cb9",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795782951.3312333,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"violated\",\"behavior_verdict\":\"violated\",\"intent_verdict\":\"undetermined\",\"reason\":\"Target adapter casts `other` to `input.dtype` before tf.add, but source torch.add promotes types. Input 19: int32 3818 + float64 0.333 -> source 3818.333 (float64), target 3818 (int32), dtype mismatch fails value_test. Input 29: int32 + int64 source yields int64 [5636,...], target int32 [5636,16704021,37004,5133,-50557,-352] (truncated), dtype mismatch. Inputs 30/31: int64 + float64 source float64, target int64, dtype mismatch. These are genuine behavioral divergences in the controlled adapter tests, so preservation is violated. Intent (whether original frontend semantics intended promotion) is not established from these samples alone, hence undetermined.\",\"input_indices\":[19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7725,
+      "completion_tokens": 241,
+      "total_tokens": 7966
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "violated",
+    "behavior_verdict": "violated",
+    "intent_verdict": "undetermined",
+    "reason": "Target adapter casts `other` to `input.dtype` before tf.add, but source torch.add promotes types. Input 19: int32 3818 + float64 0.333 -> source 3818.333 (float64), target 3818 (int32), dtype mismatch fails value_test. Input 29: int32 + int64 source yields int64 [5636,...], target int32 [5636,16704021,37004,5133,-50557,-352] (truncated), dtype mismatch. Inputs 30/31: int64 + float64 source float64, target int64, dtype mismatch. These are genuine behavioral divergences in the controlled adapter tests, so preservation is violated. Intent (whether original frontend semantics intended promotion) is not established from these samples alone, hence undetermined.",
+    "input_indices": [
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36
+    ]
+  },
+  "seconds": 1.954
+}

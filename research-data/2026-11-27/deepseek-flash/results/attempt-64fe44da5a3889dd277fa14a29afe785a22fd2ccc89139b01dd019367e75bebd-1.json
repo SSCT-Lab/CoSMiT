@@ -1,0 +1,67 @@
+{
+  "job_id": "64fe44da5a3889dd277fa14a29afe785a22fd2ccc89139b01dd019367e75bebd",
+  "candidate_id": "D0049",
+  "kind": "direct-llm",
+  "input_indices": [
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "49dabd876c43094862d8c879ba4c2cf680495f6557581ec0fd37eab5d67fe839",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780045.3869689,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 14 assessed inputs (34-47) are dense negation cases. Source reference values are exact negations of inputs across float64, int16, int32, int8, and bfloat16, including zero and extreme values. The adapter converts inputs to the target framework, calls torch.neg, and compares against the recorded source reference via value_test with dtype/shape checks. torch.neg matches tf.math.negative for these dtypes and values, including int8 wraparound (42 -> -42) and int32 negation. No sparse or gradient cases appear in this batch. Unadapted modes (out buffer, inplace, wrappers, precision_mode) are outside the batch claim. Behavior and intent are preserved for the bounded adapter-test claim.\",\"input_indices\":[34,35,36,37,38,39,40,41,42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 4632,
+      "completion_tokens": 213,
+      "total_tokens": 4845
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 14 assessed inputs (34-47) are dense negation cases. Source reference values are exact negations of inputs across float64, int16, int32, int8, and bfloat16, including zero and extreme values. The adapter converts inputs to the target framework, calls torch.neg, and compares against the recorded source reference via value_test with dtype/shape checks. torch.neg matches tf.math.negative for these dtypes and values, including int8 wraparound (42 -> -42) and int32 negation. No sparse or gradient cases appear in this batch. Unadapted modes (out buffer, inplace, wrappers, precision_mode) are outside the batch claim. Behavior and intent are preserved for the bounded adapter-test claim.",
+    "input_indices": [
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 1.629
+}

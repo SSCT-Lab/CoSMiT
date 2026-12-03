@@ -1,0 +1,81 @@
+{
+  "job_id": "338df9702ce092479f049d8f7aac621ce6aafa6b296fe2038e57e3e18e16087b",
+  "candidate_id": "H005",
+  "kind": "trace-llm",
+  "input_indices": [
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42
+  ],
+  "prompt_sha256": "42ee99fdf436f0e25f67081cb81dd04d697f8bababeb616a842f8ab413c75e12",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795783055.6462076,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"violated\",\"behavior_verdict\":\"violated\",\"intent_verdict\":\"undetermined\",\"reason\":\"The adapter's value_test enforces dtype equality (assert_same_type_and_shape) when test_dtypes is true, and all oracle_settings have test_dtypes=true. Several recorded target outputs differ in dtype from the source reference: indices 22, 26, 29, 33, 41, 42 show int32 target vs int64 source, and index 23 shows int32 vs int64. These would fail the dtype assertion, so the controlled adapter tests do not preserve the recorded source behavior for those inputs. Additionally, index 40's target complex64 output differs numerically from the source reference (values/imag mismatch), which would also fail. The intent (cumsum semantics) is not clearly lost since the numeric cumsum values match; only dtype promotion differs, so intent is undetermined rather than violated.\",\"input_indices\":[22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7483,
+      "completion_tokens": 240,
+      "total_tokens": 7723
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "violated",
+    "behavior_verdict": "violated",
+    "intent_verdict": "undetermined",
+    "reason": "The adapter's value_test enforces dtype equality (assert_same_type_and_shape) when test_dtypes is true, and all oracle_settings have test_dtypes=true. Several recorded target outputs differ in dtype from the source reference: indices 22, 26, 29, 33, 41, 42 show int32 target vs int64 source, and index 23 shows int32 vs int64. These would fail the dtype assertion, so the controlled adapter tests do not preserve the recorded source behavior for those inputs. Additionally, index 40's target complex64 output differs numerically from the source reference (values/imag mismatch), which would also fail. The intent (cumsum semantics) is not clearly lost since the numeric cumsum values match; only dtype promotion differs, so intent is undetermined rather than violated.",
+    "input_indices": [
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42
+    ]
+  },
+  "seconds": 1.789
+}

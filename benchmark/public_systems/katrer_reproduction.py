@@ -204,6 +204,7 @@ def api_call(
     prompt: str,
     config: ModelConfig,
     timeout: int,
+    thinking: str | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     payload = {
         "model": config.model_id,
@@ -218,6 +219,10 @@ def api_call(
         "stream": True,
         "stream_options": {"include_usage": True},
     }
+    if thinking is not None:
+        if thinking not in {"enabled", "disabled"}:
+            raise ValueError("Invalid thinking mode")
+        payload["thinking"] = {"type": thinking}
     request = urllib.request.Request(
         f"{base_url.rstrip('/')}/chat/completions",
         data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),

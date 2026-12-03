@@ -1,0 +1,73 @@
+{
+  "job_id": "be35ac1159c514c88cf6031c89bad64e58d9155e6aa585b03bda9b6173e1892e",
+  "candidate_id": "E005",
+  "kind": "trace-llm",
+  "input_indices": [
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35
+  ],
+  "prompt_sha256": "f8721e88c3faef9bf534ff1bb42744421286e11dbf43aa877b2e9995c38c4281",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787133.6024048,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"violated\",\"behavior_verdict\":\"violated\",\"intent_verdict\":\"undetermined\",\"reason\":\"Target adapter casts input to other.dtype before multiply, while source torch.mul promotes types. Several cases expose this: index 19 source float32 output vs target int32 (other is int32); index 21 source complex64 vs target int64; index 26 source complex128 vs target complex64. These are dtype/shape mismatches under value_test test_dtypes, so the controlled target tests fail. The adapter's cast changes semantics relative to torch.mul promotion, so behavior is not preserved. Intent is undetermined because the recorded source outputs are replay references, not human labels, and the batch claim is only about adapter-test preservation.\",\"input_indices\":[19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7684,
+      "completion_tokens": 196,
+      "total_tokens": 7880
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "violated",
+    "behavior_verdict": "violated",
+    "intent_verdict": "undetermined",
+    "reason": "Target adapter casts input to other.dtype before multiply, while source torch.mul promotes types. Several cases expose this: index 19 source float32 output vs target int32 (other is int32); index 21 source complex64 vs target int64; index 26 source complex128 vs target complex64. These are dtype/shape mismatches under value_test test_dtypes, so the controlled target tests fail. The adapter's cast changes semantics relative to torch.mul promotion, so behavior is not preserved. Intent is undetermined because the recorded source outputs are replay references, not human labels, and the batch claim is only about adapter-test preservation.",
+    "input_indices": [
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35
+    ]
+  },
+  "seconds": 2.318
+}

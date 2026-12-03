@@ -1,0 +1,53 @@
+{
+  "job_id": "2f7476fdc497d5c68769ee80f527f0dad32eaa6dfb52232dc6c66d11736c5f77",
+  "candidate_id": "H012",
+  "kind": "trace-llm",
+  "input_indices": [
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35
+  ],
+  "prompt_sha256": "c943a7545bd697429722519b574788fbb82abd1cadd78fb1dbff93616010d3a3",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795783310.2699404,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"violated\",\"behavior_verdict\":\"violated\",\"intent_verdict\":\"undetermined\",\"reason\":\"Input 29 (exclusive=True, reverse=True, axis=1) fails on target with a RuntimeError from torch.cat: the exclusive branch builds ones_tensor with shape[axis]=1 but concatenates with cumprod[:-1], whose axis-1 size is 9, not 1. The source reference is a valid float64 [2,7,10] output, so the adapter's exclusive+reverse path is broken. Other assessed inputs (30-35) match. This is a genuine target behavior defect in the controlled adapter, not a test artifact. Intent (whether the original frontend semantics were preserved) is undetermined since only the bounded adapter claim is assessed and the exclusive/reverse combination is a real functional path.\",\"input_indices\":[29,30,31,32,33,34,35]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8745,
+      "completion_tokens": 196,
+      "total_tokens": 8941
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "violated",
+    "behavior_verdict": "violated",
+    "intent_verdict": "undetermined",
+    "reason": "Input 29 (exclusive=True, reverse=True, axis=1) fails on target with a RuntimeError from torch.cat: the exclusive branch builds ones_tensor with shape[axis]=1 but concatenates with cumprod[:-1], whose axis-1 size is 9, not 1. The source reference is a valid float64 [2,7,10] output, so the adapter's exclusive+reverse path is broken. Other assessed inputs (30-35) match. This is a genuine target behavior defect in the controlled adapter, not a test artifact. Intent (whether the original frontend semantics were preserved) is undetermined since only the bounded adapter claim is assessed and the exclusive/reverse combination is a real functional path.",
+    "input_indices": [
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35
+    ]
+  },
+  "seconds": 1.524
+}

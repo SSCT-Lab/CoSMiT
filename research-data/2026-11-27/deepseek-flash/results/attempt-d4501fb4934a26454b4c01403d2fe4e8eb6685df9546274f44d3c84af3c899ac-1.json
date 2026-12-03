@@ -1,0 +1,89 @@
+{
+  "job_id": "d4501fb4934a26454b4c01403d2fe4e8eb6685df9546274f44d3c84af3c899ac",
+  "candidate_id": "D0042",
+  "kind": "trace-llm",
+  "input_indices": [
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41
+  ],
+  "prompt_sha256": "9202ed5f9df9582b5b4194db648eb6c780cb2c7263d1b112ff65268594f4a477",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787201.859275,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 25 assessed inputs (17-41) replay captured source outputs against torch.cos via the shared adapter. Observations show source and target outputs matching within the oracle tolerances for every index, including bfloat16/float16/float32/float64 dtypes and the near-zero and large-magnitude edge cases. The one apparent discrepancy at index 27/28 (0.5403022766113281 vs 0.5403023362159729) is within float32 rtol/atol and is a recorded source-vs-target numeric difference, not a preservation failure. No target errors are recorded. The adapter correctly handles dtype conversion, bfloat16, and value_test tolerance logic. Unadapted frontend modes are out of scope.\",\"input_indices\":[17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7710,
+      "completion_tokens": 234,
+      "total_tokens": 7944
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 25 assessed inputs (17-41) replay captured source outputs against torch.cos via the shared adapter. Observations show source and target outputs matching within the oracle tolerances for every index, including bfloat16/float16/float32/float64 dtypes and the near-zero and large-magnitude edge cases. The one apparent discrepancy at index 27/28 (0.5403022766113281 vs 0.5403023362159729) is within float32 rtol/atol and is a recorded source-vs-target numeric difference, not a preservation failure. No target errors are recorded. The adapter correctly handles dtype conversion, bfloat16, and value_test tolerance logic. Unadapted frontend modes are out of scope.",
+    "input_indices": [
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41
+    ]
+  },
+  "seconds": 1.677
+}

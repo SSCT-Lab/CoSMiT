@@ -1,0 +1,65 @@
+{
+  "job_id": "40ca15003a9626bc6c6a89390b183853d58149abb2f942aa36a432c18e03221c",
+  "candidate_id": "D0002",
+  "kind": "trace-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "prompt_sha256": "4d7053f2f6076d4db81a6b24301185455637e968c50bccf96426d4c79e0b5003",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787381.332976,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 13 assessed inputs show source and target outputs matching the recorded source_reference oracles (including nan cases and shared refs). The adapter converts inputs per framework, invokes tf.acos vs torch.acos, and value_test compares against the recorded expectations with dtype/shape checks. No target test failure or intent loss is evidenced within this bounded scope; unadapted frontend modes are out of scope.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 6090,
+      "completion_tokens": 139,
+      "total_tokens": 6229
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 13 assessed inputs show source and target outputs matching the recorded source_reference oracles (including nan cases and shared refs). The adapter converts inputs per framework, invokes tf.acos vs torch.acos, and value_test compares against the recorded expectations with dtype/shape checks. No target test failure or intent loss is evidenced within this bounded scope; unadapted frontend modes are out of scope.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
+  },
+  "seconds": 1.2
+}

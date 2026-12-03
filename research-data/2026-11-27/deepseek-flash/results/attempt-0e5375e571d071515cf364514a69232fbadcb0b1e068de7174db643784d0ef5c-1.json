@@ -1,0 +1,83 @@
+{
+  "job_id": "0e5375e571d071515cf364514a69232fbadcb0b1e068de7174db643784d0ef5c",
+  "candidate_id": "E019",
+  "kind": "intenttester-source-tdl",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22
+  ],
+  "prompt_sha256": "f6da8f270be2280201ee7eaa9ff089b18068f88da375832663632dc48aa90a62",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795786829.0624704,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"TDL matches the adapter: all 23 listed inputs are covered, and value_test(test_dtypes=True) enforces dtype and shape via assert_same_type_and_shape plus value comparison with the recorded tolerances. Sparse/gradient branches are not triggered by these dense inputs, and unadapted frontend modes are out of scope.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8385,
+      "completion_tokens": 125,
+      "total_tokens": 8510
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "TDL matches the adapter: all 23 listed inputs are covered, and value_test(test_dtypes=True) enforces dtype and shape via assert_same_type_and_shape plus value comparison with the recorded tolerances. Sparse/gradient branches are not triggered by these dense inputs, and unadapted frontend modes are out of scope.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22
+    ]
+  },
+  "seconds": 1.466
+}

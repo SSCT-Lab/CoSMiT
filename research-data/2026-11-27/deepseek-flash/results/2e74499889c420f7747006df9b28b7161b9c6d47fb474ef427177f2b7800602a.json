@@ -1,0 +1,71 @@
+{
+  "job_id": "2e74499889c420f7747006df9b28b7161b9c6d47fb474ef427177f2b7800602a",
+  "candidate_id": "E004",
+  "kind": "intenttester-source-tdl",
+  "input_indices": [
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "928361205e7c069326224fe1bb2014c3f0fda366f1a8fbd36d4cbbada877378c",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795784903.1560137,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"TDL matches the adapter: value_test(test_dtypes=True) enforces dtype and shape via assert_same_type_and_shape, and value comparison uses frozen source_reference with oracle tolerances (rtol null, atol 1e-6, tolerance_dict null). All listed indices 31-47 are covered.\",\"input_indices\":[31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7551,
+      "completion_tokens": 111,
+      "total_tokens": 7662
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "TDL matches the adapter: value_test(test_dtypes=True) enforces dtype and shape via assert_same_type_and_shape, and value comparison uses frozen source_reference with oracle tolerances (rtol null, atol 1e-6, tolerance_dict null). All listed indices 31-47 are covered.",
+    "input_indices": [
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 1.275
+}

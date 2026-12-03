@@ -1,0 +1,81 @@
+{
+  "job_id": "6279b7e44755a7bb89af72437e821d13a88b05871af8f8095e16aa18757fbccd",
+  "candidate_id": "D0047",
+  "kind": "trace-llm",
+  "input_indices": [
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41
+  ],
+  "prompt_sha256": "12b725540a1e08adb1376208c059fc35b045e5c42781cb4a8cbbab4e0375c2d1",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795786836.4658124,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 21 assessed inputs (21-41) show source and target outputs matching the recorded source_reference oracles, including nan/inf handling, float32/float64 dtypes, and shapes. The adapter replays captured inputs through tf.math.log and torch.log with value_test tolerances; no mismatches or errors appear in observations. Unadapted frontend modes are out of scope. No evidence of behavioral or intent loss within the bounded claim.\",\"input_indices\":[21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7533,
+      "completion_tokens": 164,
+      "total_tokens": 7697
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 21 assessed inputs (21-41) show source and target outputs matching the recorded source_reference oracles, including nan/inf handling, float32/float64 dtypes, and shapes. The adapter replays captured inputs through tf.math.log and torch.log with value_test tolerances; no mismatches or errors appear in observations. Unadapted frontend modes are out of scope. No evidence of behavioral or intent loss within the bounded claim.",
+    "input_indices": [
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41
+    ]
+  },
+  "seconds": 1.688
+}

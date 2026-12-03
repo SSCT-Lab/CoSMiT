@@ -1,0 +1,45 @@
+{
+  "job_id": "7fc95e0a321a0bad311f1964e80f4b97320d2b4369230479e56be2e2948e5fa8",
+  "candidate_id": "H002",
+  "kind": "trace-llm",
+  "input_indices": [
+    24,
+    25,
+    26
+  ],
+  "prompt_sha256": "9fc529b8afc7bc4959b3ebebe7e552b9a8661956ce46e38908aa539e7b65d406",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795784919.8198552,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All three dense inputs (24,25,26) replay through the adapter: torch.matmul source vs tf.matmul target, with recorded source outputs as expectations. Observations show source and target outputs identical (shared refs s0, s8, s11) across repeats, and value_test with rtol=0.01/atol=1e-6 passes. Shapes are consistent (3x3x5·3x5x3→3x3x3; 2x4x2·2x2x2→2x4x2; 4x4x5·4x5x5→4x4x5). No sparse/gradient paths triggered. Unadapted modes are out of scope. Behavior and intent preserved for the bounded claim.\",\"input_indices\":[24,25,26]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7519,
+      "completion_tokens": 197,
+      "total_tokens": 7716
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All three dense inputs (24,25,26) replay through the adapter: torch.matmul source vs tf.matmul target, with recorded source outputs as expectations. Observations show source and target outputs identical (shared refs s0, s8, s11) across repeats, and value_test with rtol=0.01/atol=1e-6 passes. Shapes are consistent (3x3x5·3x5x3→3x3x3; 2x4x2·2x2x2→2x4x2; 4x4x5·4x5x5→4x4x5). No sparse/gradient paths triggered. Unadapted modes are out of scope. Behavior and intent preserved for the bounded claim.",
+    "input_indices": [
+      24,
+      25,
+      26
+    ]
+  },
+  "seconds": 1.888
+}

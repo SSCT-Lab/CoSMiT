@@ -1,0 +1,63 @@
+{
+  "job_id": "076d2ec21059b875035c5b46da6d06fcc18cbf22ecac5d66420e6b8ac90cb276",
+  "candidate_id": "H008",
+  "kind": "intenttester-target-tdl-extension",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "prompt_sha256": "2b2e6b2daf07d2cd87c2c565fe6f95eedd85ac9b14c2fb818b0a00bea28d1c10",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780495.0223415,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"TDL matches the adapter's value_test obligations: dtype/shape via test_dtypes and value comparison with listed tolerances across all 13 batch inputs. Sparse/gradient branches are not triggered by these dense inputs, and unadapted frontend modes are out of scope.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8365,
+      "completion_tokens": 93,
+      "total_tokens": 8458
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "TDL matches the adapter's value_test obligations: dtype/shape via test_dtypes and value comparison with listed tolerances across all 13 batch inputs. Sparse/gradient branches are not triggered by these dense inputs, and unadapted frontend modes are out of scope.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
+  },
+  "seconds": 1.405
+}

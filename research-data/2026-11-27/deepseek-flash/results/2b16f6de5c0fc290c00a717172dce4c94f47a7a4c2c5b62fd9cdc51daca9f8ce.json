@@ -1,0 +1,95 @@
+{
+  "job_id": "2b16f6de5c0fc290c00a717172dce4c94f47a7a4c2c5b62fd9cdc51daca9f8ce",
+  "candidate_id": "E014",
+  "kind": "direct-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27
+  ],
+  "prompt_sha256": "b52d7e20423840942857f48b759843f3d1813f2184feb78116f31d285df2289d",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795785706.2556424,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"The adapter replays captured inputs through torch.pow and compares against recorded TensorFlow pow outputs using value_test with dtype/shape checks. All 28 listed inputs are dense mode with matching dtypes and shapes; expected values are consistent with x**y (e.g., 3**4=81, 0**0=1, 2**4=16, elementwise powers). No sparse or gradient paths are exercised by these indices, and unadapted frontend modes are out of scope. The controlled adapter faithfully preserves the bounded source-to-target pow behavior and intent for the assessed batch.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7908,
+      "completion_tokens": 206,
+      "total_tokens": 8114
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "The adapter replays captured inputs through torch.pow and compares against recorded TensorFlow pow outputs using value_test with dtype/shape checks. All 28 listed inputs are dense mode with matching dtypes and shapes; expected values are consistent with x**y (e.g., 3**4=81, 0**0=1, 2**4=16, elementwise powers). No sparse or gradient paths are exercised by these indices, and unadapted frontend modes are out of scope. The controlled adapter faithfully preserves the bounded source-to-target pow behavior and intent for the assessed batch.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
+    ]
+  },
+  "seconds": 1.94
+}

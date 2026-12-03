@@ -1,0 +1,45 @@
+{
+  "job_id": "8f1bf832de918b76771037ea7dc648d43311751da924631c6827f181c10f171f",
+  "candidate_id": "E027",
+  "kind": "intenttester-target-api",
+  "input_indices": [
+    27,
+    28,
+    29,
+    30
+  ],
+  "prompt_sha256": "b2cfb3bc6d5bccc32d91b49c1ba76ca533e3da332d3bfe0613d7d5964cba9f2e",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787119.7072825,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"Adapter test code is syntactically valid and uses APIs correctly: decode/convert/array handle ndarray, sparse, bfloat16, and tensor cases; invoke_test loads case/inputs/protocol, calls value_test with proper keyword args, and gradient/sparse assertions are consistent. No syntax or API usage errors found in the assessed batch.\",\"input_indices\":[27,28,29,30]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8974,
+      "completion_tokens": 90,
+      "total_tokens": 9064
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "Adapter test code is syntactically valid and uses APIs correctly: decode/convert/array handle ndarray, sparse, bfloat16, and tensor cases; invoke_test loads case/inputs/protocol, calls value_test with proper keyword args, and gradient/sparse assertions are consistent. No syntax or API usage errors found in the assessed batch.",
+    "input_indices": [
+      27,
+      28,
+      29,
+      30
+    ]
+  },
+  "seconds": 1.582
+}

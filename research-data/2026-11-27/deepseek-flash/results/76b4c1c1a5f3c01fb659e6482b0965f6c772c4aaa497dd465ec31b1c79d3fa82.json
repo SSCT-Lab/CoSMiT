@@ -1,0 +1,83 @@
+{
+  "job_id": "76b4c1c1a5f3c01fb659e6482b0965f6c772c4aaa497dd465ec31b1c79d3fa82",
+  "candidate_id": "D0023",
+  "kind": "trace-llm",
+  "input_indices": [
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "2187bf6e01ba3c9b301fb3628178f3d357b3da28cd6fa9d0f4794cda49b646df",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795786894.0335534,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 22 assessed inputs (26-47) show source and target outputs matching the recorded source_reference expectations, including inf/-inf cases and dtype/shape checks. The adapter correctly decodes shared refs, converts arrays per framework, and applies value_test with the shared oracle settings. No target failures or intent loss observed within the bounded dense-mode claim; unadapted frontend modes are out of scope.\",\"input_indices\":[26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7447,
+      "completion_tokens": 157,
+      "total_tokens": 7604
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 22 assessed inputs (26-47) show source and target outputs matching the recorded source_reference expectations, including inf/-inf cases and dtype/shape checks. The adapter correctly decodes shared refs, converts arrays per framework, and applies value_test with the shared oracle settings. No target failures or intent loss observed within the bounded dense-mode claim; unadapted frontend modes are out of scope.",
+    "input_indices": [
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 1.317
+}

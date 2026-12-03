@@ -1,0 +1,27 @@
+Run from F:\codes\python\CoSMiT
+Edit .env.deepseek: DEEPSEEK_API_KEY=<your key>
+Model: deepseek-flash; thinking disabled; 4 workers; 15 groups; 1428 planned jobs.
+Run one group at a time. Successful jobs are skipped when resuming. Final failed jobs are retained and skipped, not automatically retried on resume.
+Three attempts for retryable transport errors, 1200-second request deadline, 17700-second session deadline.
+Old estimated_hours values come from R1 and do not predict Flash runtime.
+Stop: Ctrl+C; allow active requests to finish. Next launch resumes incomplete jobs.
+
+.\.venvs\real-test-ablation\Scripts\python.exe .\benchmark\baselines\run_deepseek_flash_group.py --group 1 --execute
+.\.venvs\real-test-ablation\Scripts\python.exe .\benchmark\baselines\run_deepseek_flash_group.py --group 2 --execute
+.\.venvs\real-test-ablation\Scripts\python.exe .\benchmark\baselines\run_deepseek_flash_group.py --group 3 --execute
+.\.venvs\real-test-ablation\Scripts\python.exe .\benchmark\baselines\run_deepseek_flash_group.py --group 4 --execute
+.\.venvs\real-test-ablation\Scripts\python.exe .\benchmark\baselines\run_deepseek_flash_group.py --group 5 --execute
+.\.venvs\real-test-ablation\Scripts\python.exe .\benchmark\baselines\run_deepseek_flash_group.py --group 6 --execute
+.\.venvs\real-test-ablation\Scripts\python.exe .\benchmark\baselines\run_deepseek_flash_group.py --group 7 --execute
+.\.venvs\real-test-ablation\Scripts\python.exe .\benchmark\baselines\run_deepseek_flash_group.py --group 8 --execute
+.\.venvs\real-test-ablation\Scripts\python.exe .\benchmark\baselines\run_deepseek_flash_group.py --group 9 --execute
+.\.venvs\real-test-ablation\Scripts\python.exe .\benchmark\baselines\run_deepseek_flash_group.py --group 10 --execute
+.\.venvs\real-test-ablation\Scripts\python.exe .\benchmark\baselines\run_deepseek_flash_group.py --group 11 --execute
+.\.venvs\real-test-ablation\Scripts\python.exe .\benchmark\baselines\run_deepseek_flash_group.py --group 12 --execute
+.\.venvs\real-test-ablation\Scripts\python.exe .\benchmark\baselines\run_deepseek_flash_group.py --group 13 --execute
+.\.venvs\real-test-ablation\Scripts\python.exe .\benchmark\baselines\run_deepseek_flash_group.py --group 14 --execute
+.\.venvs\real-test-ablation\Scripts\python.exe .\benchmark\baselines\run_deepseek_flash_group.py --group 15 --execute
+
+.\.venvs\real-test-ablation\Scripts\python.exe .\benchmark\baselines\run_deepseek_flash_group.py --group 1 --status
+Results: research-data/2026-11-27/deepseek-flash/results
+Inputs/prompts are unchanged; new protocol hash isolates the model campaign.

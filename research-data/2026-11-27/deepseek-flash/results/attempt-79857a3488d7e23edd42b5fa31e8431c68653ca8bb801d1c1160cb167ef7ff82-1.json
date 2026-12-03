@@ -1,0 +1,41 @@
+{
+  "job_id": "79857a3488d7e23edd42b5fa31e8431c68653ca8bb801d1c1160cb167ef7ff82",
+  "candidate_id": "D0050",
+  "kind": "trace-llm",
+  "input_indices": [
+    44
+  ],
+  "prompt_sha256": "12567b7e72eedca720efa26c874b7773d5405a1d0f9366f0380e21d43f22e67b",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795779680.4850912,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Batch index 44 is a dense complex128 reciprocal case. The target adapter computes 1/x via torch.Tensor.__rtruediv__, and the recorded target output matches the source reference within the configured rtol/atol=0.001, with matching dtype/shape. The source and target observations both succeed (no errors), and the shared-ref expansion is consistent. No evidence of a preservation defect in the controlled adapter test for this input.\",\"input_indices\":[44]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 17026,
+      "completion_tokens": 124,
+      "total_tokens": 17150
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Batch index 44 is a dense complex128 reciprocal case. The target adapter computes 1/x via torch.Tensor.__rtruediv__, and the recorded target output matches the source reference within the configured rtol/atol=0.001, with matching dtype/shape. The source and target observations both succeed (no errors), and the shared-ref expansion is consistent. No evidence of a preservation defect in the controlled adapter test for this input.",
+    "input_indices": [
+      44
+    ]
+  },
+  "seconds": 1.683
+}

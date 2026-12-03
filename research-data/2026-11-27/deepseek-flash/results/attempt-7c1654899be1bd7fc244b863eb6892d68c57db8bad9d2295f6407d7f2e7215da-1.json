@@ -1,0 +1,59 @@
+{
+  "job_id": "7c1654899be1bd7fc244b863eb6892d68c57db8bad9d2295f6407d7f2e7215da",
+  "candidate_id": "D0007",
+  "kind": "intenttester-target-tdl-extension",
+  "input_indices": [
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "prompt_sha256": "4572ae1039a9d259289d3b28e5ff7cdd2e3bcf98dd29ce4402040e0dafa6e958",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780495.867901,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"TDL matches the adapter's value_test obligations: dtype/shape checks via test_dtypes and value comparison with listed tolerances across all batch indices 13-23. Inputs and source expectations align with the fixture, and unadapted frontend modes are correctly excluded from scope.\",\"input_indices\":[13,14,15,16,17,18,19,20,21,22,23]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 9072,
+      "completion_tokens": 90,
+      "total_tokens": 9162
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "TDL matches the adapter's value_test obligations: dtype/shape checks via test_dtypes and value comparison with listed tolerances across all batch indices 13-23. Inputs and source expectations align with the fixture, and unadapted frontend modes are correctly excluded from scope.",
+    "input_indices": [
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ]
+  },
+  "seconds": 0.998
+}

@@ -1,0 +1,39 @@
+{
+  "job_id": "364efa5d5e3e7accb079b8e45a97098241270327d8b7a708dec7fb78f185203c",
+  "candidate_id": "D0055",
+  "kind": "intenttester-source-tdl",
+  "input_indices": [
+    44
+  ],
+  "prompt_sha256": "3e4ee87a4f44bc7a26b9735a4ded98cfd16ad8f09234504d8b3b905d348da099",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795779680.4850912,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"TDL matches the adapter: input 44 is the only batch case, value_test(test_dtypes=True) enforces dtype and shape via assert_same_type_and_shape, and values are compared with the listed rtol/atol. No extra assertions are claimed beyond the adapter's scope.\",\"input_indices\":[44]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 12592,
+      "completion_tokens": 73,
+      "total_tokens": 12665
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "TDL matches the adapter: input 44 is the only batch case, value_test(test_dtypes=True) enforces dtype and shape via assert_same_type_and_shape, and values are compared with the listed rtol/atol. No extra assertions are claimed beyond the adapter's scope.",
+    "input_indices": [
+      44
+    ]
+  },
+  "seconds": 1.202
+}

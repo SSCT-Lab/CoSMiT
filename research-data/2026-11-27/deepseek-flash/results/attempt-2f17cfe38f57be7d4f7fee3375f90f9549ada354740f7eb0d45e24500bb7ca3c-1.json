@@ -1,0 +1,47 @@
+{
+  "job_id": "2f17cfe38f57be7d4f7fee3375f90f9549ada354740f7eb0d45e24500bb7ca3c",
+  "candidate_id": "D0055",
+  "kind": "direct-llm",
+  "input_indices": [
+    40,
+    41,
+    42,
+    43
+  ],
+  "prompt_sha256": "d55d11196d01f3f0a4cf21cab2661f5b4fb14918c4ca2b682f4bbc3be10d866f",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780017.3448207,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Adapter replays captured inputs through torch.sinh/tf.math.sinh and compares to recorded source references with the shared oracle settings. Inputs 40-43 are dense scalar cases: 40 is a tiny float32; 41 is a complex128 scalar; 42/43 share a complex128 scalar with large real/imag parts. The target torch.sinh supports complex inputs, and the value_test tolerance path handles dtype/shape and allclose. No evidence of a defect in the bounded adapter claim; unadapted frontend modes are out of scope.\",\"input_indices\":[40,41,42,43]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 3793,
+      "completion_tokens": 152,
+      "total_tokens": 3945
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Adapter replays captured inputs through torch.sinh/tf.math.sinh and compares to recorded source references with the shared oracle settings. Inputs 40-43 are dense scalar cases: 40 is a tiny float32; 41 is a complex128 scalar; 42/43 share a complex128 scalar with large real/imag parts. The target torch.sinh supports complex inputs, and the value_test tolerance path handles dtype/shape and allclose. No evidence of a defect in the bounded adapter claim; unadapted frontend modes are out of scope.",
+    "input_indices": [
+      40,
+      41,
+      42,
+      43
+    ]
+  },
+  "seconds": 1.264
+}

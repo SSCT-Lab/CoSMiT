@@ -1,0 +1,89 @@
+{
+  "job_id": "76440d9fd37a4f5818a2cb4ab88058c9313a4f74ab865fc11b42c43648f11397",
+  "candidate_id": "E028",
+  "kind": "direct-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24
+  ],
+  "prompt_sha256": "8d3914ff47a76cd8137158597b443c255191e71948511ab29f6be9e96f86a188",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780474.2518094,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"The adapter replays captured inputs through torch.stack and compares against recorded TensorFlow stack outputs using value_test with the given tolerances. All 25 assessed indices are dense stack cases with consistent axis/values/source_reference structure; shared refs resolve to matching arrays. No sparse or gradient paths are exercised, and unadapted frontend modes are out of scope. Nothing in the controlled tests contradicts the stack preservation claim.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8173,
+      "completion_tokens": 165,
+      "total_tokens": 8338
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "The adapter replays captured inputs through torch.stack and compares against recorded TensorFlow stack outputs using value_test with the given tolerances. All 25 assessed indices are dense stack cases with consistent axis/values/source_reference structure; shared refs resolve to matching arrays. No sparse or gradient paths are exercised, and unadapted frontend modes are out of scope. Nothing in the controlled tests contradicts the stack preservation claim.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24
+    ]
+  },
+  "seconds": 1.752
+}

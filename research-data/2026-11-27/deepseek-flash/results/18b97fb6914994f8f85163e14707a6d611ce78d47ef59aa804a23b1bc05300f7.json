@@ -1,0 +1,49 @@
+{
+  "job_id": "18b97fb6914994f8f85163e14707a6d611ce78d47ef59aa804a23b1bc05300f7",
+  "candidate_id": "H002",
+  "kind": "trace-llm",
+  "input_indices": [
+    31,
+    32,
+    33,
+    34,
+    35
+  ],
+  "prompt_sha256": "8050876c77e9fa3a633df6aafb2761987af62e032034800e086cf8e51404c6e3",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795786847.084561,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All five assessed inputs (31-35) show source and target outputs matching the recorded source_reference oracles under the adapter's value_test tolerances. Input 31 and 35 dense matmul outputs equal references; 32/33 shared 2x2x2 matmul matches; 34 float32 matmul matches within rtol 0.01/atol 1e-6. The target operation tf.matmul with 1-D expansion is a faithful adapter for torch.matmul on these dense inputs. No sparse/gradient paths triggered. Unadapted frontend modes are out of scope. No evidence of behavioral or intent loss in the bounded claim.\",\"input_indices\":[31,32,33,34,35]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7006,
+      "completion_tokens": 176,
+      "total_tokens": 7182
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All five assessed inputs (31-35) show source and target outputs matching the recorded source_reference oracles under the adapter's value_test tolerances. Input 31 and 35 dense matmul outputs equal references; 32/33 shared 2x2x2 matmul matches; 34 float32 matmul matches within rtol 0.01/atol 1e-6. The target operation tf.matmul with 1-D expansion is a faithful adapter for torch.matmul on these dense inputs. No sparse/gradient paths triggered. Unadapted frontend modes are out of scope. No evidence of behavioral or intent loss in the bounded claim.",
+    "input_indices": [
+      31,
+      32,
+      33,
+      34,
+      35
+    ]
+  },
+  "seconds": 1.514
+}

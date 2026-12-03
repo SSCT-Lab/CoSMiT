@@ -1,0 +1,65 @@
+{
+  "job_id": "25b39a014f564f90482e4119fee12e300c507953623953382780ba50c0038c02",
+  "candidate_id": "D0006",
+  "kind": "direct-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "prompt_sha256": "85b9880d10cbfdf3b50f0ab9660a0d9e89a598a47914d24de0e23030d080c7ee",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787195.622361,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"The adapter replays captured inputs through torch.asin and tf.asin, comparing against recorded source outputs with the shared value_test oracle. Inputs cover scalar/array dtypes (float32, float64, bfloat16), subnormals, NaN-producing out-of-domain values, and shared references; the lossless-subtree-sharing encoding is resolved correctly. The oracle uses nan_to_num so NaN expectations match NaN outputs, and dtype/shape checks are applied. No target defect is evidenced in the assessed batch; unadapted frontend modes are out of scope.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 4839,
+      "completion_tokens": 170,
+      "total_tokens": 5009
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "The adapter replays captured inputs through torch.asin and tf.asin, comparing against recorded source outputs with the shared value_test oracle. Inputs cover scalar/array dtypes (float32, float64, bfloat16), subnormals, NaN-producing out-of-domain values, and shared references; the lossless-subtree-sharing encoding is resolved correctly. The oracle uses nan_to_num so NaN expectations match NaN outputs, and dtype/shape checks are applied. No target defect is evidenced in the assessed batch; unadapted frontend modes are out of scope.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
+  },
+  "seconds": 1.592
+}

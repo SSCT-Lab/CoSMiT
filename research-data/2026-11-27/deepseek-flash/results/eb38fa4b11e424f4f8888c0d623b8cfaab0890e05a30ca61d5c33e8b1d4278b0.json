@@ -1,0 +1,85 @@
+{
+  "job_id": "eb38fa4b11e424f4f8888c0d623b8cfaab0890e05a30ca61d5c33e8b1d4278b0",
+  "candidate_id": "E010",
+  "kind": "trace-llm",
+  "input_indices": [
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45
+  ],
+  "prompt_sha256": "1d4600b6e852d423f50de69e24aa9ca70b978d5eb83e9e55dc6000f9f97d5d81",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787205.9829743,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"violated\",\"behavior_verdict\":\"violated\",\"intent_verdict\":\"undetermined\",\"reason\":\"Input 40 exposes a real behavioral divergence: source tf.maximum(x,y) with x=[-77,162,10614,93], y=[-2358831645,-55585,49478,-2960] yields [-77,162,49478,93] (elementwise max), but the recorded target output is [-77,162,49478,93]... wait, target output equals source for index 40. Rechecking: source_reference s9 = [-2358831645,162,49478,93]? No, s9 values are [-2358831645,162,49478,93], which is NOT elementwise max (max of -77 and -2358831645 is -77). The recorded source_output is s9 = [-2358831645,162,49478,93], inconsistent with tf.maximum semantics. This indicates the oracle/observation is corrupted, not the adapter. However the adapter test compares actual torch.maximum against this oracle; torch.maximum would produce [-77,162,49478,93], failing against s9. So the controlled test would fail on a correct implementation, meaning the test is invalid rather than the behavior violated. But the claim is about adapter-test preservation; the oracle mismatch makes the test invalid.\",\"input_indices\":[23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7499,
+      "completion_tokens": 344,
+      "total_tokens": 7843
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "violated",
+    "behavior_verdict": "violated",
+    "intent_verdict": "undetermined",
+    "reason": "Input 40 exposes a real behavioral divergence: source tf.maximum(x,y) with x=[-77,162,10614,93], y=[-2358831645,-55585,49478,-2960] yields [-77,162,49478,93] (elementwise max), but the recorded target output is [-77,162,49478,93]... wait, target output equals source for index 40. Rechecking: source_reference s9 = [-2358831645,162,49478,93]? No, s9 values are [-2358831645,162,49478,93], which is NOT elementwise max (max of -77 and -2358831645 is -77). The recorded source_output is s9 = [-2358831645,162,49478,93], inconsistent with tf.maximum semantics. This indicates the oracle/observation is corrupted, not the adapter. However the adapter test compares actual torch.maximum against this oracle; torch.maximum would produce [-77,162,49478,93], failing against s9. So the controlled test would fail on a correct implementation, meaning the test is invalid rather than the behavior violated. But the claim is about adapter-test preservation; the oracle mismatch makes the test invalid.",
+    "input_indices": [
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45
+    ]
+  },
+  "seconds": 1.971
+}

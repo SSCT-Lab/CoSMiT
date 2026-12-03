@@ -1,0 +1,41 @@
+{
+  "job_id": "0e4ac96f236116a9156ccefdfe31f67978c44625b800cf9193584ce119500d2b",
+  "candidate_id": "D0034",
+  "kind": "trace-llm",
+  "input_indices": [
+    11
+  ],
+  "prompt_sha256": "372b87a196913db9c51970f4f15200e274796d8aed376a7861bffc522ec35790",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795783319.342989,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Batch index 11 is a dense-mode cosh case. The source reference (s0) and target output both decode to float64 arrays of shape [4,1,9,7] with matching values (cosh of the recorded inputs, including inf for overflow). The adapter invokes torch.cosh and compares against the recorded source oracle via value_test with atol=1e-06; dtypes and shapes match. No sparse/gradient branches apply. The controlled adapter test preserves the bounded native-output behavior and intent for this input.\",\"input_indices\":[11]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8553,
+      "completion_tokens": 143,
+      "total_tokens": 8696
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Batch index 11 is a dense-mode cosh case. The source reference (s0) and target output both decode to float64 arrays of shape [4,1,9,7] with matching values (cosh of the recorded inputs, including inf for overflow). The adapter invokes torch.cosh and compares against the recorded source oracle via value_test with atol=1e-06; dtypes and shapes match. No sparse/gradient branches apply. The controlled adapter test preserves the bounded native-output behavior and intent for this input.",
+    "input_indices": [
+      11
+    ]
+  },
+  "seconds": 1.401
+}

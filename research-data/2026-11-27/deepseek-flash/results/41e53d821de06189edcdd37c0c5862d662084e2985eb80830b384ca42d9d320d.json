@@ -1,0 +1,39 @@
+{
+  "job_id": "41e53d821de06189edcdd37c0c5862d662084e2985eb80830b384ca42d9d320d",
+  "candidate_id": "D0043",
+  "kind": "intenttester-source-tdl",
+  "input_indices": [
+    45
+  ],
+  "prompt_sha256": "4eaaa1e933a1a7dc87f7a03987081944045ff1add7d4f71d7263e4b9f938e291",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780099.884892,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"TDL matches the adapter test: input 45 is exercised via value_test with test_dtypes=True, which enforces dtype and shape equality plus value comparison using the listed tolerances. Scope correctly limits to controlled native-output adapter tests, excluding unimplemented frontend modes.\",\"input_indices\":[45]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 12259,
+      "completion_tokens": 69,
+      "total_tokens": 12328
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "TDL matches the adapter test: input 45 is exercised via value_test with test_dtypes=True, which enforces dtype and shape equality plus value comparison using the listed tolerances. Scope correctly limits to controlled native-output adapter tests, excluding unimplemented frontend modes.",
+    "input_indices": [
+      45
+    ]
+  },
+  "seconds": 1.616
+}

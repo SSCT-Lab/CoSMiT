@@ -1,0 +1,49 @@
+{
+  "job_id": "7f7e3875f5d33d0b79fcc396892b53060cfc126136a451c37fd3d629da41f5c1",
+  "candidate_id": "D0002",
+  "kind": "trace-llm",
+  "input_indices": [
+    13,
+    14,
+    15,
+    16,
+    17
+  ],
+  "prompt_sha256": "17c75ab60eeafc7561571fe98d56fbfc39c9262dea30899dbc94ec1881887035",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787202.1100454,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All five assessed inputs (13-17) show source and target outputs matching the recorded source_reference expectations across three repeats, with no errors. The adapter correctly decodes shared refs, handles bfloat16/float32/float64 dtypes, and nan encoding. Dense mode only; unadapted modes are out of scope. No target defect observed in the bounded claim.\",\"input_indices\":[13,14,15,16,17]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8774,
+      "completion_tokens": 118,
+      "total_tokens": 8892
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All five assessed inputs (13-17) show source and target outputs matching the recorded source_reference expectations across three repeats, with no errors. The adapter correctly decodes shared refs, handles bfloat16/float32/float64 dtypes, and nan encoding. Dense mode only; unadapted modes are out of scope. No target defect observed in the bounded claim.",
+    "input_indices": [
+      13,
+      14,
+      15,
+      16,
+      17
+    ]
+  },
+  "seconds": 1.594
+}

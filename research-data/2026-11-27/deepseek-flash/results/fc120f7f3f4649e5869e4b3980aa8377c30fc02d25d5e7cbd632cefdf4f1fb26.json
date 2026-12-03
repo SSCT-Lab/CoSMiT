@@ -1,0 +1,41 @@
+{
+  "job_id": "fc120f7f3f4649e5869e4b3980aa8377c30fc02d25d5e7cbd632cefdf4f1fb26",
+  "candidate_id": "D0050",
+  "kind": "direct-llm",
+  "input_indices": [
+    45
+  ],
+  "prompt_sha256": "12215ef2a76ec6641a0b2c5362a7043990e279d0baa75f9bebf2ce5b8fa096fb",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787347.2770517,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Batch index 45 is a dense complex128 reciprocal case. The adapter decodes the recorded input, converts it to the target framework, invokes 1/x, and compares against the recorded source reference with the specified tolerances. The source reference is a frozen replay oracle, not a human label, and the adapter does not claim whole-domain correctness. No defect in the controlled adapter test is evident from the supplied inputs; the unadapted frontend modes are outside this batch claim.\",\"input_indices\":[45]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 12069,
+      "completion_tokens": 129,
+      "total_tokens": 12198
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Batch index 45 is a dense complex128 reciprocal case. The adapter decodes the recorded input, converts it to the target framework, invokes 1/x, and compares against the recorded source reference with the specified tolerances. The source reference is a frozen replay oracle, not a human label, and the adapter does not claim whole-domain correctness. No defect in the controlled adapter test is evident from the supplied inputs; the unadapted frontend modes are outside this batch claim.",
+    "input_indices": [
+      45
+    ]
+  },
+  "seconds": 1.552
+}

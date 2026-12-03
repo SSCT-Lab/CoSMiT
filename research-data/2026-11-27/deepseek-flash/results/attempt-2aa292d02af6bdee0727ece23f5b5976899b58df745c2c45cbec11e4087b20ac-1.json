@@ -1,0 +1,83 @@
+{
+  "job_id": "2aa292d02af6bdee0727ece23f5b5976899b58df745c2c45cbec11e4087b20ac",
+  "candidate_id": "D0021",
+  "kind": "trace-llm",
+  "input_indices": [
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44
+  ],
+  "prompt_sha256": "2416cbbcce1e546d6c8ec3f9adf94e9a02f07ff5cdd3dbd96d3a10b55fd71153",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795786891.6239321,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"violated\",\"behavior_verdict\":\"violated\",\"intent_verdict\":\"undetermined\",\"reason\":\"Target tf.sign fails on uint8 inputs (indices 33,34,35) with InvalidArgumentError while source torch.sign returns 0, so the adapter test fails. Also indices 43,44 show target output [-1,1,1,-1,1,1] vs source [-1,1,1,1,1,1], a genuine mismatch. These are real behavioral divergences in the controlled adapter tests, so the preservation claim is violated. Intent is undetermined because the uint8 dtype restriction is a framework limitation rather than a lost sign semantic, and the 43/44 mismatch may reflect recorded oracle noise; the bounded claim still fails on behavior.\",\"input_indices\":[23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7541,
+      "completion_tokens": 213,
+      "total_tokens": 7754
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "violated",
+    "behavior_verdict": "violated",
+    "intent_verdict": "undetermined",
+    "reason": "Target tf.sign fails on uint8 inputs (indices 33,34,35) with InvalidArgumentError while source torch.sign returns 0, so the adapter test fails. Also indices 43,44 show target output [-1,1,1,-1,1,1] vs source [-1,1,1,1,1,1], a genuine mismatch. These are real behavioral divergences in the controlled adapter tests, so the preservation claim is violated. Intent is undetermined because the uint8 dtype restriction is a framework limitation rather than a lost sign semantic, and the 43/44 mismatch may reflect recorded oracle noise; the bounded claim still fails on behavior.",
+    "input_indices": [
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44
+    ]
+  },
+  "seconds": 2.177
+}

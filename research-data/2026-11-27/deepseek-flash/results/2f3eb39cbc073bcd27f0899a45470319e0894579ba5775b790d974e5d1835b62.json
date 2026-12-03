@@ -1,0 +1,39 @@
+{
+  "job_id": "2f3eb39cbc073bcd27f0899a45470319e0894579ba5775b790d974e5d1835b62",
+  "candidate_id": "D0050",
+  "kind": "intenttester-target-api",
+  "input_indices": [
+    47
+  ],
+  "prompt_sha256": "a2f0fce62b25bb7d9f70b31ad94df5e721078fea4144d7a0bc98fda5277c1e7d",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787351.3765428,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"The adapter test code is syntactically valid and uses APIs correctly for the assessed dense case. decode/convert/array handle the complex128 ndarray payload, invoke_test loads the target operation and calls value_test with valid parameters, and the listed input index 47 is within the parametrized range. No syntax or API usage errors found.\",\"input_indices\":[47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 11983,
+      "completion_tokens": 83,
+      "total_tokens": 12066
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "The adapter test code is syntactically valid and uses APIs correctly for the assessed dense case. decode/convert/array handle the complex128 ndarray payload, invoke_test loads the target operation and calls value_test with valid parameters, and the listed input index 47 is within the parametrized range. No syntax or API usage errors found.",
+    "input_indices": [
+      47
+    ]
+  },
+  "seconds": 1.384
+}

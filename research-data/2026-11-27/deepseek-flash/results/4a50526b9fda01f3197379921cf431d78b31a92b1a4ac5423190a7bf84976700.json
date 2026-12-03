@@ -1,0 +1,87 @@
+{
+  "job_id": "4a50526b9fda01f3197379921cf431d78b31a92b1a4ac5423190a7bf84976700",
+  "candidate_id": "D0003",
+  "kind": "intenttester-target-tdl-extension",
+  "input_indices": [
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "492de3e17523ad55f96e322ed8540a269625ad0bb61cd9ec8d7c5c811c77d33e",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795779707.3082566,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"TDL matches the adapter: for indices 23-47 it requires value_test with test_dtypes=True, which enforces identical dtype and shape via assert_same_type_and_shape, plus value comparison against frozen source references using the listed tolerances. Inputs and expectations align with the fixture.\",\"input_indices\":[23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7262,
+      "completion_tokens": 121,
+      "total_tokens": 7383
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "TDL matches the adapter: for indices 23-47 it requires value_test with test_dtypes=True, which enforces identical dtype and shape via assert_same_type_and_shape, plus value comparison against frozen source references using the listed tolerances. Inputs and expectations align with the fixture.",
+    "input_indices": [
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 1.355
+}

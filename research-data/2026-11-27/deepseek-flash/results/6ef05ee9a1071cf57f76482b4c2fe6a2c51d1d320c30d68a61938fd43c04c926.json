@@ -1,0 +1,67 @@
+{
+  "job_id": "6ef05ee9a1071cf57f76482b4c2fe6a2c51d1d320c30d68a61938fd43c04c926",
+  "candidate_id": "E030",
+  "kind": "intenttester-source-tdl",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "prompt_sha256": "3182170792762d94b2cf803d27fdd940a6c596ef4f34aa6ec1e90d88c4a2aa80",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795783044.424285,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"TDL matches the adapter: value_test with test_dtypes=True enforces dtype and shape via assert_same_type_and_shape, and value comparison uses the frozen source references with the listed rtol/atol/tolerance_dict settings across all 15 batch inputs.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8545,
+      "completion_tokens": 95,
+      "total_tokens": 8640
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "TDL matches the adapter: value_test with test_dtypes=True enforces dtype and shape via assert_same_type_and_shape, and value comparison uses the frozen source references with the listed rtol/atol/tolerance_dict settings across all 15 batch inputs.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ]
+  },
+  "seconds": 1.115
+}

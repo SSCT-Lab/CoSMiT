@@ -1,0 +1,77 @@
+{
+  "job_id": "25495ea6527b6fceb273abd5bb81e7d881924f7fd5c94dcabd4dc0cbf2abe30e",
+  "candidate_id": "E006",
+  "kind": "trace-llm",
+  "input_indices": [
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38
+  ],
+  "prompt_sha256": "584b6c880a4696dc5760096f9ba5c9a0259a257da92baee9c482824d364d05b6",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795783313.8580642,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"violated\",\"behavior_verdict\":\"violated\",\"intent_verdict\":\"undetermined\",\"reason\":\"Input 26: source output -0.0, target output -1.49e-312 (subnormal), which fails allclose against -0.0 (atol 1e-6). Input 36: source output has -inf at index 0 and 0.0 at index 1; target has -inf and 2.45e-313, and index 2 differs (4.0 vs 4.000000000000001 within tolerance). The -inf matches, but the subnormal 2.45e-313 vs 0.0 fails allclose. These are genuine target mismatches in the controlled adapter tests, so the preservation claim is violated. Intent is undetermined because the fixture uses recorded source outputs, not human labels, and the mismatches are subnormal/underflow edge cases whose intended semantics are not established.\",\"input_indices\":[20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7592,
+      "completion_tokens": 247,
+      "total_tokens": 7839
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "violated",
+    "behavior_verdict": "violated",
+    "intent_verdict": "undetermined",
+    "reason": "Input 26: source output -0.0, target output -1.49e-312 (subnormal), which fails allclose against -0.0 (atol 1e-6). Input 36: source output has -inf at index 0 and 0.0 at index 1; target has -inf and 2.45e-313, and index 2 differs (4.0 vs 4.000000000000001 within tolerance). The -inf matches, but the subnormal 2.45e-313 vs 0.0 fails allclose. These are genuine target mismatches in the controlled adapter tests, so the preservation claim is violated. Intent is undetermined because the fixture uses recorded source outputs, not human labels, and the mismatches are subnormal/underflow edge cases whose intended semantics are not established.",
+    "input_indices": [
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38
+    ]
+  },
+  "seconds": 1.984
+}

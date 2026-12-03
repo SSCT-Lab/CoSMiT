@@ -1,0 +1,61 @@
+{
+  "job_id": "5c5a5695c372a80114d06a97bd11561d7fa7b86e0d5fd1bea331a0c511b0153c",
+  "candidate_id": "H010",
+  "kind": "trace-llm",
+  "input_indices": [
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "de9b2be5c357a418b0c9b4d69675c606bd05d691b632e2b956140a9ca25a2cc8",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795782962.1256154,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 11 assessed inputs (37-47) replay captured source outputs against the target adapter. Dense cases compare target trace outputs to source references within tolerance; shapes match (e.g., 4x4x4->[4,1], 2x2->scalar, 2x1x1->[2,1]). Inputs 43-47 share identical source references and target outputs match within float32 tolerance. No sparse or gradient branches triggered. The adapter faithfully reproduces tf.linalg.trace semantics via torch.diagonal+sum, including the 2D/3D reshaping. No target test failures observed; behavior and intent preserved for this bounded batch.\",\"input_indices\":[37,38,39,40,41,42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7011,
+      "completion_tokens": 194,
+      "total_tokens": 7205
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 11 assessed inputs (37-47) replay captured source outputs against the target adapter. Dense cases compare target trace outputs to source references within tolerance; shapes match (e.g., 4x4x4->[4,1], 2x2->scalar, 2x1x1->[2,1]). Inputs 43-47 share identical source references and target outputs match within float32 tolerance. No sparse or gradient branches triggered. The adapter faithfully reproduces tf.linalg.trace semantics via torch.diagonal+sum, including the 2D/3D reshaping. No target test failures observed; behavior and intent preserved for this bounded batch.",
+    "input_indices": [
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 2.034
+}

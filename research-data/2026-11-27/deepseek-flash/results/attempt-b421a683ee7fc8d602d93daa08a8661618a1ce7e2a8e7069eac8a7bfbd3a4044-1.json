@@ -1,0 +1,47 @@
+{
+  "job_id": "b421a683ee7fc8d602d93daa08a8661618a1ce7e2a8e7069eac8a7bfbd3a4044",
+  "candidate_id": "H002",
+  "kind": "direct-llm",
+  "input_indices": [
+    24,
+    25,
+    26,
+    27
+  ],
+  "prompt_sha256": "376a3e1f2f20fef68b808d29242af0c33ef8edec4866184395f5cae5734822ca",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787352.0593922,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"The controlled adapter replays captured inputs through the target tf.matmul operation and compares against recorded source references using the shared oracle settings (rtol 0.01, atol 1e-06). All four dense batch cases (24-27) have matching shapes and the target operation implements standard matmul semantics consistent with torch.matmul for these 3D batched inputs. No sparse, gradient, or official_sign checks apply here. The unadapted frontend modes are explicitly out of scope. No defect in the bounded adapter-test preservation claim is evident.\",\"input_indices\":[24,25,26,27]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8576,
+      "completion_tokens": 152,
+      "total_tokens": 8728
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "The controlled adapter replays captured inputs through the target tf.matmul operation and compares against recorded source references using the shared oracle settings (rtol 0.01, atol 1e-06). All four dense batch cases (24-27) have matching shapes and the target operation implements standard matmul semantics consistent with torch.matmul for these 3D batched inputs. No sparse, gradient, or official_sign checks apply here. The unadapted frontend modes are explicitly out of scope. No defect in the bounded adapter-test preservation claim is evident.",
+    "input_indices": [
+      24,
+      25,
+      26,
+      27
+    ]
+  },
+  "seconds": 1.481
+}

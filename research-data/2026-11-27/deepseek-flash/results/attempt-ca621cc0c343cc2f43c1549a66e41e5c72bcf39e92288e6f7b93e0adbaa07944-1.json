@@ -1,0 +1,41 @@
+{
+  "job_id": "ca621cc0c343cc2f43c1549a66e41e5c72bcf39e92288e6f7b93e0adbaa07944",
+  "candidate_id": "D0034",
+  "kind": "direct-llm",
+  "input_indices": [
+    45
+  ],
+  "prompt_sha256": "4fd89584e010af13ff773e62d478c44305e7db4a4c04416b70f17961ff8005b0",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795786813.366524,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Batch index 45 is a dense complex128 cosh case. The adapter decodes the ndarray, converts to torch complex tensor, calls torch.cosh, and compares against the recorded TensorFlow reference via value_test with atol=1e-06 and dtype/shape checks. The reference contains inf/-inf entries encoded as __float__; np.allclose with nan_to_num handles infinities consistently, and complex cosh of large real parts yields matching inf behavior. No evidence of a defect in the controlled adapter path for this input; unadapted frontend modes are out of scope.\",\"input_indices\":[45]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 11953,
+      "completion_tokens": 152,
+      "total_tokens": 12105
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Batch index 45 is a dense complex128 cosh case. The adapter decodes the ndarray, converts to torch complex tensor, calls torch.cosh, and compares against the recorded TensorFlow reference via value_test with atol=1e-06 and dtype/shape checks. The reference contains inf/-inf entries encoded as __float__; np.allclose with nan_to_num handles infinities consistently, and complex cosh of large real parts yields matching inf behavior. No evidence of a defect in the controlled adapter path for this input; unadapted frontend modes are out of scope.",
+    "input_indices": [
+      45
+    ]
+  },
+  "seconds": 1.843
+}

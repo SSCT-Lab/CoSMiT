@@ -1,0 +1,83 @@
+{
+  "job_id": "5ea94a83a919ee6a11bedfc86ec6f38fd5878199461893e5528e2bb413bf6166",
+  "candidate_id": "D0059",
+  "kind": "trace-llm",
+  "input_indices": [
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43
+  ],
+  "prompt_sha256": "c31d987be6bef779296ff42a38ce8fa9a47f579cf1c19f7501972c6bda1d2dde",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780488.521146,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 22 assessed inputs (22-43) are dense-mode tanh cases. The adapter decodes arguments, converts to torch tensors, calls torch.tanh, and compares against recorded source references via value_test with the shared oracle settings. Observations show source and target outputs matching for every index, including edge cases (large magnitudes, tiny denormals, complex, float16). No sparse or gradient paths are exercised. The unadapted frontend modes are explicitly out of scope. The controlled adapter faithfully replays the captured inputs and oracle expectations without introducing target defects.\",\"input_indices\":[22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7741,
+      "completion_tokens": 189,
+      "total_tokens": 7930
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 22 assessed inputs (22-43) are dense-mode tanh cases. The adapter decodes arguments, converts to torch tensors, calls torch.tanh, and compares against recorded source references via value_test with the shared oracle settings. Observations show source and target outputs matching for every index, including edge cases (large magnitudes, tiny denormals, complex, float16). No sparse or gradient paths are exercised. The unadapted frontend modes are explicitly out of scope. The controlled adapter faithfully replays the captured inputs and oracle expectations without introducing target defects.",
+    "input_indices": [
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43
+    ]
+  },
+  "seconds": 2.078
+}

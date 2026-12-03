@@ -1,0 +1,67 @@
+{
+  "job_id": "60a099fce0792bdcc739d1b8cf51e4b752fda07f73f61248483c7ae3083e10c8",
+  "candidate_id": "D0060",
+  "kind": "direct-llm",
+  "input_indices": [
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "a169cf7cef52fb4b043b7e53b8f213323a3f97b9758f5df900dd73218c102961",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787123.4581435,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"The adapter replays captured inputs through torch.negative and compares against recorded source outputs via value_test with dtype/shape checks. All 14 listed inputs are negation cases (float, int16/int32/int8, bfloat16, zeros, negatives) whose source_reference equals the negated argument, consistent with tf.negative semantics. torch.negative matches elementwise negation for these dtypes, including int wraparound and bfloat16. No sparse/gradient branches triggered. Unadapted frontend modes are out of scope. No defect found in the bounded claim.\",\"input_indices\":[34,35,36,37,38,39,40,41,42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 4630,
+      "completion_tokens": 174,
+      "total_tokens": 4804
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "The adapter replays captured inputs through torch.negative and compares against recorded source outputs via value_test with dtype/shape checks. All 14 listed inputs are negation cases (float, int16/int32/int8, bfloat16, zeros, negatives) whose source_reference equals the negated argument, consistent with tf.negative semantics. torch.negative matches elementwise negation for these dtypes, including int wraparound and bfloat16. No sparse/gradient branches triggered. Unadapted frontend modes are out of scope. No defect found in the bounded claim.",
+    "input_indices": [
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 1.731
+}

@@ -1,0 +1,69 @@
+{
+  "job_id": "3e76a6f0466ca0d25b113a8181bc3d566c840652009a474e20218c86fbde1fb6",
+  "candidate_id": "D0038",
+  "kind": "direct-llm",
+  "input_indices": [
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "8ba3f969a7b86e646a5bf89326d2db727905c3bcd072e64f766190c46ae25f95",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780001.4486825,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Adapter replays captured inputs through torch.acos vs tf.math.acos with value_test tolerances; inputs 33-47 are dense acos cases with recorded source outputs. No target defect indicated; unadapted frontend modes are out of scope.\",\"input_indices\":[33,34,35,36,37,38,39,40,41,42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 4765,
+      "completion_tokens": 111,
+      "total_tokens": 4876
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Adapter replays captured inputs through torch.acos vs tf.math.acos with value_test tolerances; inputs 33-47 are dense acos cases with recorded source outputs. No target defect indicated; unadapted frontend modes are out of scope.",
+    "input_indices": [
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 1.007
+}

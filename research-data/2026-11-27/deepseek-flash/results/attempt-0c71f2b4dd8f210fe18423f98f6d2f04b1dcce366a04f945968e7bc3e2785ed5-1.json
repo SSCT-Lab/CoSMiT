@@ -1,0 +1,69 @@
+{
+  "job_id": "0c71f2b4dd8f210fe18423f98f6d2f04b1dcce366a04f945968e7bc3e2785ed5",
+  "candidate_id": "E011",
+  "kind": "direct-llm",
+  "input_indices": [
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "768a0619bac2f9c81fb20b71ae52573081d6a679e636238212dd0b50168e4552",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780001.3991776,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Adapter replays captured inputs through torch.minimum and tf.minimum with a dtype cast on the target side. All 15 batch cases (33-47) are dense elementwise minimums; the cast to input.dtype is consistent with torch.minimum's type promotion for these same-dtype pairs, and the recorded source_reference values match elementwise minimum for each case (including the int8 and float32 arrays). No sparse or gradient paths are exercised in this batch, so those branches are irrelevant. The oracle settings and value_test comparison are applied uniformly. No evidence of a preservation defect within the bounded claim.\",\"input_indices\":[33,34,35,36,37,38,39,40,41,42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 5180,
+      "completion_tokens": 185,
+      "total_tokens": 5365
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Adapter replays captured inputs through torch.minimum and tf.minimum with a dtype cast on the target side. All 15 batch cases (33-47) are dense elementwise minimums; the cast to input.dtype is consistent with torch.minimum's type promotion for these same-dtype pairs, and the recorded source_reference values match elementwise minimum for each case (including the int8 and float32 arrays). No sparse or gradient paths are exercised in this batch, so those branches are irrelevant. The oracle settings and value_test comparison are applied uniformly. No evidence of a preservation defect within the bounded claim.",
+    "input_indices": [
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 1.713
+}

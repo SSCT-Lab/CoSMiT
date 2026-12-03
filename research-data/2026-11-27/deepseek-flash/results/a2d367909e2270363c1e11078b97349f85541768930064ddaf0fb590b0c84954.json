@@ -1,0 +1,55 @@
+{
+  "job_id": "a2d367909e2270363c1e11078b97349f85541768930064ddaf0fb590b0c84954",
+  "candidate_id": "H005",
+  "kind": "direct-llm",
+  "input_indices": [
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "9f018c97264bef5e0e1205ded97e9f18582c0e742df60471efba40221991c21e",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795784901.7148597,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Assessed indices 40-47. The adapter decodes shared refs, converts inputs to the target framework, invokes tf.cumsum, and compares against recorded source references with dtype/shape checks. Inputs 40-42 cover complex64 and int16/int32 cumsum along dim 0; 43-45 share a 9x5 int16 matrix with dim 1; 46-47 are similar matrices with one differing element. The recorded expectations are consistent with cumulative sums along the specified axis (e.g., index 46 row 0: -72,-114,-58,-17,51; index 47 row 6: -52,28,38,-16,-51). No adapter defect is evident in these controlled tests; unadapted frontend modes are outside this batch claim.\",\"input_indices\":[40,41,42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 4797,
+      "completion_tokens": 213,
+      "total_tokens": 5010
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Assessed indices 40-47. The adapter decodes shared refs, converts inputs to the target framework, invokes tf.cumsum, and compares against recorded source references with dtype/shape checks. Inputs 40-42 cover complex64 and int16/int32 cumsum along dim 0; 43-45 share a 9x5 int16 matrix with dim 1; 46-47 are similar matrices with one differing element. The recorded expectations are consistent with cumulative sums along the specified axis (e.g., index 46 row 0: -72,-114,-58,-17,51; index 47 row 6: -52,28,38,-16,-51). No adapter defect is evident in these controlled tests; unadapted frontend modes are outside this batch claim.",
+    "input_indices": [
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 1.79
+}

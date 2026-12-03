@@ -1,0 +1,43 @@
+{
+  "job_id": "02ea219a81c4a803e2a83c8aa77aefe9087fb5ae1788c54a395895df00a53cae",
+  "candidate_id": "E016",
+  "kind": "trace-llm",
+  "input_indices": [
+    7,
+    8
+  ],
+  "prompt_sha256": "94e23dd87966d56e3ebb92e3120676468a956f52df146257399f215a2e7d2319",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795782953.6117992,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Both assessed inputs (7,8) are dense-mode atan2 cases. Recorded source and target outputs match exactly (s0 and s23 respectively) across repeats, and the adapter's value_test with the shared oracle settings (atol 1e-6, test_dtypes true) would pass since outputs are identical. The target operation torch.atan2(y,x) mirrors the source tf.atan2(y,x) argument order, so intent is preserved for these controlled dense cases. Unadapted frontend modes are out of scope. No defect found in the bounded claim.\",\"input_indices\":[7,8]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 9648,
+      "completion_tokens": 153,
+      "total_tokens": 9801
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Both assessed inputs (7,8) are dense-mode atan2 cases. Recorded source and target outputs match exactly (s0 and s23 respectively) across repeats, and the adapter's value_test with the shared oracle settings (atol 1e-6, test_dtypes true) would pass since outputs are identical. The target operation torch.atan2(y,x) mirrors the source tf.atan2(y,x) argument order, so intent is preserved for these controlled dense cases. Unadapted frontend modes are out of scope. No defect found in the bounded claim.",
+    "input_indices": [
+      7,
+      8
+    ]
+  },
+  "seconds": 1.403
+}

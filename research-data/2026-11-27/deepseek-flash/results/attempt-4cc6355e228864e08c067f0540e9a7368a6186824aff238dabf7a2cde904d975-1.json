@@ -1,0 +1,85 @@
+{
+  "job_id": "4cc6355e228864e08c067f0540e9a7368a6186824aff238dabf7a2cde904d975",
+  "candidate_id": "H007",
+  "kind": "trace-llm",
+  "input_indices": [
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "bc9521156f319883d1b9f8cfb451ce02e15c5d8ec52eed4b02d5ef9ccf538e09",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795783060.2319634,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"violated\",\"behavior_verdict\":\"violated\",\"intent_verdict\":\"undetermined\",\"reason\":\"The target adapter calls torch.prod(input_tensor, dim=axis, keepdim=keepdims). With axis=None, torch.prod requires an explicit dim or treats None as a dimension name, raising RuntimeError 'Please look up dimensions by name, got: name = None.' Every recorded target observation for the assessed indices (25-47) shows this same RuntimeError, while source outputs are valid. Thus the adapter fails to reproduce the source behavior for the default axis=None case, so the bounded preservation claim is violated. Intent is undetermined because the failure is a mechanical adapter/API mismatch (torch.prod's dim semantics) rather than evidence the underlying reduction intent was lost; the original frontend modes are out of scope.\",\"input_indices\":[25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 6917,
+      "completion_tokens": 227,
+      "total_tokens": 7144
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "violated",
+    "behavior_verdict": "violated",
+    "intent_verdict": "undetermined",
+    "reason": "The target adapter calls torch.prod(input_tensor, dim=axis, keepdim=keepdims). With axis=None, torch.prod requires an explicit dim or treats None as a dimension name, raising RuntimeError 'Please look up dimensions by name, got: name = None.' Every recorded target observation for the assessed indices (25-47) shows this same RuntimeError, while source outputs are valid. Thus the adapter fails to reproduce the source behavior for the default axis=None case, so the bounded preservation claim is violated. Intent is undetermined because the failure is a mechanical adapter/API mismatch (torch.prod's dim semantics) rather than evidence the underlying reduction intent was lost; the original frontend modes are out of scope.",
+    "input_indices": [
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 2.155
+}

@@ -1,0 +1,49 @@
+{
+  "job_id": "4b9baeff1c0b0d8d0c116959a665518399ab249304decfcfe019bc55f434eb5b",
+  "candidate_id": "H002",
+  "kind": "intenttester-target-api",
+  "input_indices": [
+    34,
+    35,
+    36,
+    37,
+    38,
+    39
+  ],
+  "prompt_sha256": "d6555fe3a399b9128e243b59b615ee1b5124b3c888f1f4750661187c73028f98",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795779689.3299496,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"The adapter test code is syntactically valid and uses APIs correctly. decode, convert, array, invoke_test, value_test, and the torch/tf calls are consistent; the listed dense inputs (34-39) match the tensorflow_call signature and oracle settings. No syntax or API usage errors found.\",\"input_indices\":[34,35,36,37,38,39]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8174,
+      "completion_tokens": 86,
+      "total_tokens": 8260
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "The adapter test code is syntactically valid and uses APIs correctly. decode, convert, array, invoke_test, value_test, and the torch/tf calls are consistent; the listed dense inputs (34-39) match the tensorflow_call signature and oracle settings. No syntax or API usage errors found.",
+    "input_indices": [
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ]
+  },
+  "seconds": 1.074
+}

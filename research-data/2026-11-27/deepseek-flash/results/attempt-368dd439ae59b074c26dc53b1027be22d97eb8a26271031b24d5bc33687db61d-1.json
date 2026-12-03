@@ -1,0 +1,85 @@
+{
+  "job_id": "368dd439ae59b074c26dc53b1027be22d97eb8a26271031b24d5bc33687db61d",
+  "candidate_id": "E010",
+  "kind": "trace-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22
+  ],
+  "prompt_sha256": "23e919b26594d64452b5e391945b7e5b0fce73b98201551643a2036699d0aa37",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787131.9512126,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"violated\",\"behavior_verdict\":\"violated\",\"intent_verdict\":\"undetermined\",\"reason\":\"Target torch.maximum raises NotImplementedError for uint32 inputs (indices 5,10,11,12,13,14,18,19), while source tf.maximum returns values. The adapter test asserts target output matches source_reference, so these cases fail. This is a genuine behavioral divergence in the bounded adapter claim, not a test artifact: the inputs are valid uint32 arrays and the source produces defined outputs. Intent is undetermined because the original frontend modes (out buffer, inplace, wrappers, precision_mode) are out of scope and the samples do not establish whether uint32 support was intended. Other indices (dense float/int/bfloat16/uint8/int8) match.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7532,
+      "completion_tokens": 221,
+      "total_tokens": 7753
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "violated",
+    "behavior_verdict": "violated",
+    "intent_verdict": "undetermined",
+    "reason": "Target torch.maximum raises NotImplementedError for uint32 inputs (indices 5,10,11,12,13,14,18,19), while source tf.maximum returns values. The adapter test asserts target output matches source_reference, so these cases fail. This is a genuine behavioral divergence in the bounded adapter claim, not a test artifact: the inputs are valid uint32 arrays and the source produces defined outputs. Intent is undetermined because the original frontend modes (out buffer, inplace, wrappers, precision_mode) are out of scope and the samples do not establish whether uint32 support was intended. Other indices (dense float/int/bfloat16/uint8/int8) match.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22
+    ]
+  },
+  "seconds": 1.408
+}

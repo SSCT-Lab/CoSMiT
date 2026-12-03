@@ -1,0 +1,49 @@
+{
+  "job_id": "d061d134a18584e635c24fd0ac44dc3750d30aecda407675c3ebde521b856a93",
+  "candidate_id": "D0040",
+  "kind": "trace-llm",
+  "input_indices": [
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "0c17632db0dc9c59e2fd709c697530686909b48006f796c1bd69005a6e970d04",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787146.6966205,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All five assessed inputs (43-47) replay dense atan cases. Recorded source/target outputs match within tolerances: float32 0.9827937 vs 0.98279369 (rtol 1e-5), float16 1.5703125 exact, float32 1.57077956 exact. Adapter converts inputs, invokes torch.atan, and compares against recorded source references via value_test. No errors observed. Unadapted modes (out buffer, inplace, wrappers, precision_mode) are outside this batch claim. Behavior and intent preserved for the bounded controlled adapter tests.\",\"input_indices\":[43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 4239,
+      "completion_tokens": 169,
+      "total_tokens": 4408
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All five assessed inputs (43-47) replay dense atan cases. Recorded source/target outputs match within tolerances: float32 0.9827937 vs 0.98279369 (rtol 1e-5), float16 1.5703125 exact, float32 1.57077956 exact. Adapter converts inputs, invokes torch.atan, and compares against recorded source references via value_test. No errors observed. Unadapted modes (out buffer, inplace, wrappers, precision_mode) are outside this batch claim. Behavior and intent preserved for the bounded controlled adapter tests.",
+    "input_indices": [
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 1.329
+}

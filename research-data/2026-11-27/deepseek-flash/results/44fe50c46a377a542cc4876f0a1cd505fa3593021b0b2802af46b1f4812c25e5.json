@@ -1,0 +1,49 @@
+{
+  "job_id": "44fe50c46a377a542cc4876f0a1cd505fa3593021b0b2802af46b1f4812c25e5",
+  "candidate_id": "H008",
+  "kind": "direct-llm",
+  "input_indices": [
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "dcaa18ebfa70a9016062a3ce89175f687c29ef26a40f96db191049cae56cf8fa",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795786880.102355,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Adapter replays captured inputs through torch.matmul with transpose/adjoint/sparse handling and compares against recorded source references via value_test. Inputs 43-47 are dense complex64 matmul cases; transpose_b and adjoint flags are applied, and expected outputs are consistent with tf.matmul semantics. No target defect is evidenced in these controlled cases; unadapted frontend modes are out of scope.\",\"input_indices\":[43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 5425,
+      "completion_tokens": 122,
+      "total_tokens": 5547
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Adapter replays captured inputs through torch.matmul with transpose/adjoint/sparse handling and compares against recorded source references via value_test. Inputs 43-47 are dense complex64 matmul cases; transpose_b and adjoint flags are applied, and expected outputs are consistent with tf.matmul semantics. No target defect is evidenced in these controlled cases; unadapted frontend modes are out of scope.",
+    "input_indices": [
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 1.532
+}

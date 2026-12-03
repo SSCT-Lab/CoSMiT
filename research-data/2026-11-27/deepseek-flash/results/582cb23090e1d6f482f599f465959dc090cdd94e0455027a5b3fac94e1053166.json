@@ -1,0 +1,63 @@
+{
+  "job_id": "582cb23090e1d6f482f599f465959dc090cdd94e0455027a5b3fac94e1053166",
+  "candidate_id": "E007",
+  "kind": "trace-llm",
+  "input_indices": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "prompt_sha256": "c02aab600076b3543f0b55979806b9981c7d3d4260d14b315662799a44c9471e",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795779705.9343712,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"violated\",\"behavior_verdict\":\"violated\",\"intent_verdict\":\"undetermined\",\"reason\":\"Target adapter casts `other` to `input.dtype` before dividing, so integer inputs produce integer division instead of true division. Inputs 12,13,14,15,18,19,21,22,23 have integer `input`; observed target outputs differ from source (e.g. index 12 gives 0.0098 vs source -0.0065; index 21 gives 0.0039 vs -1.0; index 18 gives inf/-inf vs finite). These are genuine behavioral divergences, not tolerance artifacts. The source operation torch.div performs true division; the target's cast changes semantics. Intent (true division) is not preserved, but since intent is a separate claim and the adapter's cast is a deliberate but incorrect implementation, behavior is violated.\",\"input_indices\":[12,13,14,15,16,17,18,19,20,21,22,23]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7581,
+      "completion_tokens": 218,
+      "total_tokens": 7799
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "violated",
+    "behavior_verdict": "violated",
+    "intent_verdict": "undetermined",
+    "reason": "Target adapter casts `other` to `input.dtype` before dividing, so integer inputs produce integer division instead of true division. Inputs 12,13,14,15,18,19,21,22,23 have integer `input`; observed target outputs differ from source (e.g. index 12 gives 0.0098 vs source -0.0065; index 21 gives 0.0039 vs -1.0; index 18 gives inf/-inf vs finite). These are genuine behavioral divergences, not tolerance artifacts. The source operation torch.div performs true division; the target's cast changes semantics. Intent (true division) is not preserved, but since intent is a separate claim and the adapter's cast is a deliberate but incorrect implementation, behavior is violated.",
+    "input_indices": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ]
+  },
+  "seconds": 2.453
+}

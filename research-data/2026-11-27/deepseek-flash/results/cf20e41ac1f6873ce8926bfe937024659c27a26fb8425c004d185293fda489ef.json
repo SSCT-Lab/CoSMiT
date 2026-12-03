@@ -1,0 +1,41 @@
+{
+  "job_id": "cf20e41ac1f6873ce8926bfe937024659c27a26fb8425c004d185293fda489ef",
+  "candidate_id": "D0043",
+  "kind": "trace-llm",
+  "input_indices": [
+    45
+  ],
+  "prompt_sha256": "fe4de87aefd5d9214b07db268041c65ba5cf1ed6de0e7c8dbd0a2a65b65fa193",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795784889.4985826,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Batch index 45 is a dense complex128 cosh case. The target torch.cosh output matches the recorded source reference (s0) elementwise, including nan/inf encodings and shared references; the observation shows no target error. The adapter's value_test with rtol=1e-6/atol=1e-6 and dtype/shape checks is satisfied. No sparse or gradient branch applies. Unadapted frontend modes are out of scope. No defect in the bounded adapter-test preservation claim.\",\"input_indices\":[45]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 14464,
+      "completion_tokens": 138,
+      "total_tokens": 14602
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Batch index 45 is a dense complex128 cosh case. The target torch.cosh output matches the recorded source reference (s0) elementwise, including nan/inf encodings and shared references; the observation shows no target error. The adapter's value_test with rtol=1e-6/atol=1e-6 and dtype/shape checks is satisfied. No sparse or gradient branch applies. Unadapted frontend modes are out of scope. No defect in the bounded adapter-test preservation claim.",
+    "input_indices": [
+      45
+    ]
+  },
+  "seconds": 2.363
+}

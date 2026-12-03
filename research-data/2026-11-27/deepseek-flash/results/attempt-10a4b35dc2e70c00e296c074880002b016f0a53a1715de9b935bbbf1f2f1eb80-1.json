@@ -1,0 +1,45 @@
+{
+  "job_id": "10a4b35dc2e70c00e296c074880002b016f0a53a1715de9b935bbbf1f2f1eb80",
+  "candidate_id": "H002",
+  "kind": "intenttester-target-api",
+  "input_indices": [
+    24,
+    25,
+    26,
+    27
+  ],
+  "prompt_sha256": "87e20c46554a2da881d896244ea87152eff65ed7304532e8d7ae853959b1b97c",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795783041.2780375,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"The adapter test code is syntactically valid and uses APIs correctly for the assessed dense matmul cases (indices 24-27). decode/convert/array handle the recorded ndarray payloads, value_test is called with valid keyword arguments, and the tensorflow_call adapter uses tf.matmul appropriately. No syntax or API-usage defects found in this batch.\",\"input_indices\":[24,25,26,27]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8496,
+      "completion_tokens": 94,
+      "total_tokens": 8590
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "The adapter test code is syntactically valid and uses APIs correctly for the assessed dense matmul cases (indices 24-27). decode/convert/array handle the recorded ndarray payloads, value_test is called with valid keyword arguments, and the tensorflow_call adapter uses tf.matmul appropriately. No syntax or API-usage defects found in this batch.",
+    "input_indices": [
+      24,
+      25,
+      26,
+      27
+    ]
+  },
+  "seconds": 1.021
+}

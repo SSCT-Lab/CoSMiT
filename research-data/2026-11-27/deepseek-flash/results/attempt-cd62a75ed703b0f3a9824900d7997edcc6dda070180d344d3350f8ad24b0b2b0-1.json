@@ -1,0 +1,87 @@
+{
+  "job_id": "cd62a75ed703b0f3a9824900d7997edcc6dda070180d344d3350f8ad24b0b2b0",
+  "candidate_id": "D0036",
+  "kind": "trace-llm",
+  "input_indices": [
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "prompt_sha256": "e44f95306f9f1dcbf022434cec3cc96c6dbb6fea712b87cdea8f9054650e3998",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795783309.0868096,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 24 assessed inputs (23-46) show source and target outputs matching the recorded source_reference expectations under the adapter's value_test tolerances. Dense floor semantics (subnormal-to-zero, negative-to-(-1), truncation toward -inf) are consistent across float16/float32/float64/bfloat16. No errors, no shape/dtype mismatches, no sparse or gradient branches triggered. The adapter faithfully replays captured inputs and oracle outputs; unadapted frontend modes are out of scope. No evidence of preservation failure within the bounded claim.\",\"input_indices\":[23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7680,
+      "completion_tokens": 195,
+      "total_tokens": 7875
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 24 assessed inputs (23-46) show source and target outputs matching the recorded source_reference expectations under the adapter's value_test tolerances. Dense floor semantics (subnormal-to-zero, negative-to-(-1), truncation toward -inf) are consistent across float16/float32/float64/bfloat16. No errors, no shape/dtype mismatches, no sparse or gradient branches triggered. The adapter faithfully replays captured inputs and oracle outputs; unadapted frontend modes are out of scope. No evidence of preservation failure within the bounded claim.",
+    "input_indices": [
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46
+    ]
+  },
+  "seconds": 1.995
+}

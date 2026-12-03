@@ -1,0 +1,71 @@
+{
+  "job_id": "3aacb9bbe20396013dba01ccdd68dbf3654bb7416544ab988888c1bb9ec1aac8",
+  "candidate_id": "H008",
+  "kind": "direct-llm",
+  "input_indices": [
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42
+  ],
+  "prompt_sha256": "3ad0ce7b831abd1169d62aedbf9836276be9678ec2d83fcb7c6a8b71ad970be4",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795779985.335342,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"The controlled adapter replays captured inputs through torch.matmul with transpose/adjoint/sparse handling and compares against recorded source references via value_test. The listed dense inputs (27-42) exercise transpose_a/b, adjoint, int32, float32/64, complex64, and near-zero/denormal cases. The target operation implements the same transpose/adjoint semantics as tf.matmul, and the oracle tolerances are applied consistently. No evidence in the assessed batch shows a preservation failure; unadapted frontend modes are explicitly out of scope.\",\"input_indices\":[27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8325,
+      "completion_tokens": 175,
+      "total_tokens": 8500
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "The controlled adapter replays captured inputs through torch.matmul with transpose/adjoint/sparse handling and compares against recorded source references via value_test. The listed dense inputs (27-42) exercise transpose_a/b, adjoint, int32, float32/64, complex64, and near-zero/denormal cases. The target operation implements the same transpose/adjoint semantics as tf.matmul, and the oracle tolerances are applied consistently. No evidence in the assessed batch shows a preservation failure; unadapted frontend modes are explicitly out of scope.",
+    "input_indices": [
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42
+    ]
+  },
+  "seconds": 3.219
+}

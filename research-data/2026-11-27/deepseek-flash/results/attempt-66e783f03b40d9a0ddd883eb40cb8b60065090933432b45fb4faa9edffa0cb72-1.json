@@ -1,0 +1,85 @@
+{
+  "job_id": "66e783f03b40d9a0ddd883eb40cb8b60065090933432b45fb4faa9edffa0cb72",
+  "candidate_id": "E023",
+  "kind": "trace-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22
+  ],
+  "prompt_sha256": "bb3c1f0cbbf2dc46904d30fbe730ebefd13291488adc8ab00079be7a8c7bbea5",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795786837.320561,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 23 assessed inputs show source and target outputs matching the recorded source_reference expectations across dense modes (complex64/128, int8/16, uint8, float16/32/64, bfloat16). The adapter correctly maps torch.unsqueeze to tf.expand_dims with dim as axis, and value_test tolerances are satisfied. No sparse or gradient cases appear in this batch. Unadapted frontend modes are out of scope. No target defect observed.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7488,
+      "completion_tokens": 175,
+      "total_tokens": 7663
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 23 assessed inputs show source and target outputs matching the recorded source_reference expectations across dense modes (complex64/128, int8/16, uint8, float16/32/64, bfloat16). The adapter correctly maps torch.unsqueeze to tf.expand_dims with dim as axis, and value_test tolerances are satisfied. No sparse or gradient cases appear in this batch. Unadapted frontend modes are out of scope. No target defect observed.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22
+    ]
+  },
+  "seconds": 1.963
+}

@@ -1,0 +1,77 @@
+{
+  "job_id": "e2fe43814c79fb02596c07d9d05523e256ecade5399eec5e1f8f3f640ab1fbe9",
+  "candidate_id": "D0019",
+  "kind": "intenttester-target-tdl-extension",
+  "input_indices": [
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "81dd796df7964a9db199f57f7df861b1fa299430ddd7b7e75101222977c7087e",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795779710.0760589,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"TDL matches the adapter: for indices 28-47 it requires dtype/shape identity via value_test(test_dtypes=True) and value comparison against frozen source references with the listed tolerances. The test code indeed calls value_test with test_dtypes from oracle_settings and compares actual to source_reference; no gradient or sparse modes apply here.\",\"input_indices\":[28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 6663,
+      "completion_tokens": 121,
+      "total_tokens": 6784
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "TDL matches the adapter: for indices 28-47 it requires dtype/shape identity via value_test(test_dtypes=True) and value comparison against frozen source references with the listed tolerances. The test code indeed calls value_test with test_dtypes from oracle_settings and compares actual to source_reference; no gradient or sparse modes apply here.",
+    "input_indices": [
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 1.181
+}

@@ -1,0 +1,46 @@
+{
+  "pool": "research-data\\2026-10-18\\ablation\\campaign-v1\\execution",
+  "seeds": [
+    7,
+    19,
+    43
+  ],
+  "budget_per_candidate_strategy": 16,
+  "confirmations": 2,
+  "strategies": [
+    "original-order",
+    "random",
+    "generic-boundary",
+    "clause-diversity",
+    "clause-diversity-no-confirm"
+  ],
+  "search_unit": "public input generator pool, after exact deduplication; no old execution records",
+  "oracle": "original source test comparison, plus binding; true reference represents source obligation satisfaction",
+  "shrink": "smaller prequalified pool inputs, budget 12; not unrestricted tensor shrinking",
+  "conditions": [
+    "floating-only",
+    "finite-inputs",
+    "nonempty-inputs",
+    "rank-at-most-2"
+  ],
+  "condition_split": "deduplicated input pool split before target observations; discovery first half, validation second half; validation never selects a condition",
+  "limitations": [
+    "gradient/sparse-specific search not applicable to fixed official examples",
+    "no independent labels",
+    "API families already explored"
+  ],
+  "code_sha256": "e3e160bf30620e3af0b5ef660beeaa94af86295f7ecbaab22dcf27794e4a58ed",
+  "timing": {
+    "clock": "perf_counter",
+    "search": "ordering plus certify/evaluate, including both framework calls, conversions, checks, confirmation and evidence logging",
+    "preparation": "candidate decoding/features separately recorded",
+    "warmup": "one full pool pass per candidate; outputs cleared before measured search",
+    "order": "deterministically shuffled strategies per candidate/seed",
+    "device": "CPU"
+  },
+  "environment": {
+    "torch": "2.9.1+cpu",
+    "tensorflow": "2.20.0",
+    "numpy": "2.1.3"
+  }
+}

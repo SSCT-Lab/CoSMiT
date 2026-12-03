@@ -1,0 +1,67 @@
+{
+  "job_id": "dd857784201e2aebadb46f1db60f79aefc05b36aee3a24309c674f2fbf0fdfc8",
+  "candidate_id": "E004",
+  "kind": "direct-llm",
+  "input_indices": [
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "86252926bc1fc0f4dd72753d03270dfd359e793af744eb5733f2b5c68a2639e3",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787121.5129983,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Adapter replays captured inputs through torch.sub and compares to recorded source references via value_test with dtype/shape checks. All 14 listed inputs (34-47) are dense subtract cases; expected values match IEEE arithmetic including int32/int64 wraparound, float64, and bfloat16 cases. No sparse/gradient paths triggered. Unadapted modes (out buffer, inplace, wrappers, precision_mode) are explicitly out of scope. No defect found in the bounded claim.\",\"input_indices\":[34,35,36,37,38,39,40,41,42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 5089,
+      "completion_tokens": 157,
+      "total_tokens": 5246
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Adapter replays captured inputs through torch.sub and compares to recorded source references via value_test with dtype/shape checks. All 14 listed inputs (34-47) are dense subtract cases; expected values match IEEE arithmetic including int32/int64 wraparound, float64, and bfloat16 cases. No sparse/gradient paths triggered. Unadapted modes (out buffer, inplace, wrappers, precision_mode) are explicitly out of scope. No defect found in the bounded claim.",
+    "input_indices": [
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 1.832
+}

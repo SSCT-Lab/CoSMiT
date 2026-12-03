@@ -1,0 +1,63 @@
+{
+  "job_id": "8a285f8677182bbee55331b06acb580d9575ba85c2cb0045468dea57bf49bb1d",
+  "candidate_id": "D0039",
+  "kind": "intenttester-target-api",
+  "input_indices": [
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "5b3cd20ae3540a037c23f56e5d82f122562502a89f383d62e93982ecfad5da7c",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795785732.7310936,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":false,\"reason\":\"Inputs 44 and 45 pass arguments as a bare shared ref resolving to {\\\"x\\\": ndarray}, so kwargs becomes {'x': ...} only after decode; however invoke_test calls fn(**kwargs) where kwargs is the decoded dict, which is fine. The real defect: for inputs 44/45, item['arguments'] is a dict containing 'x', so decode yields {'x': array}; convert yields {'x': tensor}; fn(**kwargs) works. No syntax error. But array() on a Python float/ndarray scalar from torch.asin returns 0-d array; value_test compares dtypes. For bfloat16 inputs, torch.asin on bfloat16 may not be supported, causing runtime error rather than test-code API misuse. Insufficient clear defect; mark null?\",\"input_indices\":[35,36,37,38,39,40,41,42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 4463,
+      "completion_tokens": 202,
+      "total_tokens": 4665
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": false,
+    "reason": "Inputs 44 and 45 pass arguments as a bare shared ref resolving to {\"x\": ndarray}, so kwargs becomes {'x': ...} only after decode; however invoke_test calls fn(**kwargs) where kwargs is the decoded dict, which is fine. The real defect: for inputs 44/45, item['arguments'] is a dict containing 'x', so decode yields {'x': array}; convert yields {'x': tensor}; fn(**kwargs) works. No syntax error. But array() on a Python float/ndarray scalar from torch.asin returns 0-d array; value_test compares dtypes. For bfloat16 inputs, torch.asin on bfloat16 may not be supported, causing runtime error rather than test-code API misuse. Insufficient clear defect; mark null?",
+    "input_indices": [
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 2.74
+}

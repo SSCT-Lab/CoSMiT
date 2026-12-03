@@ -1,0 +1,47 @@
+{
+  "job_id": "14d2e9372f92c012833bac486f9699cd625de4e1b381d7c89183bfab8c78ef06",
+  "candidate_id": "H002",
+  "kind": "intenttester-source-tdl",
+  "input_indices": [
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "prompt_sha256": "31ad3f10d0de0a0a6d05e183ba3ad100e703799aafcd638ffdae1a508baaed38",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787362.822207,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"TDL matches the adapter's value_test obligations for indices 27-31: dtype/shape checks via test_dtypes=True and value comparison with rtol=0.01, atol=1e-06, null tolerance_dict. All listed inputs are dense mode with no gradients or sparse assertions, so the described assertions fully cover the executed checks.\",\"input_indices\":[27,28,29,30,31]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8328,
+      "completion_tokens": 93,
+      "total_tokens": 8421
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "TDL matches the adapter's value_test obligations for indices 27-31: dtype/shape checks via test_dtypes=True and value comparison with rtol=0.01, atol=1e-06, null tolerance_dict. All listed inputs are dense mode with no gradients or sparse assertions, so the described assertions fully cover the executed checks.",
+    "input_indices": [
+      27,
+      28,
+      29,
+      30,
+      31
+    ]
+  },
+  "seconds": 1.056
+}

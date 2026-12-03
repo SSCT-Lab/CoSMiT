@@ -1,0 +1,41 @@
+{
+  "job_id": "dd8d379a3a57adb520bf6bc70c3ddaa96bf6a6a6c3e5439b2cde86319acb6a1f",
+  "candidate_id": "D0002",
+  "kind": "direct-llm",
+  "input_indices": [
+    47
+  ],
+  "prompt_sha256": "27b47adca5cca5327fd5446015421db75dd83b16a620b9f7edd46e622e5d15bc",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780018.4494069,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Batch index 47 is a dense bfloat16 acos case. The adapter decodes the recorded input, converts it to the target framework, invokes tf.acos, and compares against the recorded source reference using value_test with atol=1e-06 and dtype/shape checks. The reference contains nan for out-of-domain inputs and 1.5703125 for ±1.294880495827676e-38, 0.0 for 1.0; nan_to_num in assert_all_close handles nan positions, and the finite values match acos semantics within tolerance. No sparse or gradient path applies. The unadapted frontend modes are outside this batch claim. No defect in the controlled adapter test is evident.\",\"input_indices\":[47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 3526,
+      "completion_tokens": 182,
+      "total_tokens": 3708
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Batch index 47 is a dense bfloat16 acos case. The adapter decodes the recorded input, converts it to the target framework, invokes tf.acos, and compares against the recorded source reference using value_test with atol=1e-06 and dtype/shape checks. The reference contains nan for out-of-domain inputs and 1.5703125 for ±1.294880495827676e-38, 0.0 for 1.0; nan_to_num in assert_all_close handles nan positions, and the finite values match acos semantics within tolerance. No sparse or gradient path applies. The unadapted frontend modes are outside this batch claim. No defect in the controlled adapter test is evident.",
+    "input_indices": [
+      47
+    ]
+  },
+  "seconds": 2.064
+}

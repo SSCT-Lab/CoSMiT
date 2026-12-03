@@ -1,0 +1,39 @@
+{
+  "job_id": "3efc0ba779a9f8c6c7d722fed6c00237207ede2ca72db36d7e685a5e8129f611",
+  "candidate_id": "D0034",
+  "kind": "intenttester-source-tdl",
+  "input_indices": [
+    47
+  ],
+  "prompt_sha256": "05962924f666c140e30934cc6614607707ff80f67bb80b803a6bb0e4396a5c6a",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795782942.2831295,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"TDL matches the adapter test for input 47: value_test with test_dtypes=True enforces dtype and shape via assert_same_type_and_shape, and value comparison uses the listed rtol/atol. Scope correctly limited to controlled native-output adapter tests.\",\"input_indices\":[47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 12249,
+      "completion_tokens": 67,
+      "total_tokens": 12316
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "TDL matches the adapter test for input 47: value_test with test_dtypes=True enforces dtype and shape via assert_same_type_and_shape, and value comparison uses the listed rtol/atol. Scope correctly limited to controlled native-output adapter tests.",
+    "input_indices": [
+      47
+    ]
+  },
+  "seconds": 1.194
+}

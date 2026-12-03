@@ -1,0 +1,83 @@
+{
+  "job_id": "0fcbeae7dd39d4de62bcb06c1889b003f272453949340265b8f68718baff99fa",
+  "candidate_id": "D0069",
+  "kind": "trace-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+  ],
+  "prompt_sha256": "5c9e9b2bf3732cd56db5c298ab87b48cff6f24fbfc23a6a0044ad55557396495",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780007.7160974,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 22 assessed inputs are dense-mode tanh cases. The adapter decodes shared refs, converts arrays to torch/tf tensors, invokes torch.tanh/tf.tanh, and compares against recorded source_reference via value_test with the specified tolerances. Observations show source and target outputs matching for every input (including complex, float16, extreme values, and shared-ref cases). No sparse or gradient paths are exercised in this batch, and unadapted frontend modes are out of scope. The controlled adapter faithfully replays the recorded oracle for the listed inputs; no preservation defect is evident.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7878,
+      "completion_tokens": 197,
+      "total_tokens": 8075
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 22 assessed inputs are dense-mode tanh cases. The adapter decodes shared refs, converts arrays to torch/tf tensors, invokes torch.tanh/tf.tanh, and compares against recorded source_reference via value_test with the specified tolerances. Observations show source and target outputs matching for every input (including complex, float16, extreme values, and shared-ref cases). No sparse or gradient paths are exercised in this batch, and unadapted frontend modes are out of scope. The controlled adapter faithfully replays the recorded oracle for the listed inputs; no preservation defect is evident.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ]
+  },
+  "seconds": 1.601
+}

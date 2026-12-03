@@ -1,0 +1,77 @@
+{
+  "job_id": "04dc989505f04b9cd066c67ec088b4cf59b3f94f18eca636bef65a03f6607794",
+  "candidate_id": "D0024",
+  "kind": "trace-llm",
+  "input_indices": [
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42
+  ],
+  "prompt_sha256": "99b24bd844552ade80b63c76deb2c35dc62c9f0038ab4adad5d9848ac3a38002",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780010.1626277,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 19 assessed inputs (24-42) show source and target outputs matching within the recorded oracle tolerances; nan/inf encodings align, dtype/shape checks pass, and no target errors appear. The adapter faithfully replays captured inputs against tf.sqrt vs torch.sqrt with the shared value_test oracle. Unadapted frontend modes are out of scope. No evidence of behavioral or intent loss in this bounded batch.\",\"input_indices\":[24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7614,
+      "completion_tokens": 154,
+      "total_tokens": 7768
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 19 assessed inputs (24-42) show source and target outputs matching within the recorded oracle tolerances; nan/inf encodings align, dtype/shape checks pass, and no target errors appear. The adapter faithfully replays captured inputs against tf.sqrt vs torch.sqrt with the shared value_test oracle. Unadapted frontend modes are out of scope. No evidence of behavioral or intent loss in this bounded batch.",
+    "input_indices": [
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42
+    ]
+  },
+  "seconds": 1.276
+}

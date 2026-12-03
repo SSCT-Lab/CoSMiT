@@ -1,0 +1,55 @@
+{
+  "job_id": "8a2377b6022a2836425842895fc62698992bfc588bf817d5991fba6420ab4f65",
+  "candidate_id": "E025",
+  "kind": "direct-llm",
+  "input_indices": [
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44
+  ],
+  "prompt_sha256": "4da7a41cec2adbd7a200a444035a2a1d970eeebb30cb52ec8313eebc061385c7",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795783297.2275455,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Adapter replays captured inputs through torch.concat vs tf.concat with value_test and shape checks; inputs 37-44 are dense concat cases with consistent source_reference shapes matching concatenation along the given dim. No sparse/gradient branches triggered. Tolerances and dtype checks align with oracle settings. No evidence of defect in the bounded claim.\",\"input_indices\":[37,38,39,40,41,42,43,44]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8940,
+      "completion_tokens": 116,
+      "total_tokens": 9056
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Adapter replays captured inputs through torch.concat vs tf.concat with value_test and shape checks; inputs 37-44 are dense concat cases with consistent source_reference shapes matching concatenation along the given dim. No sparse/gradient branches triggered. Tolerances and dtype checks align with oracle settings. No evidence of defect in the bounded claim.",
+    "input_indices": [
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44
+    ]
+  },
+  "seconds": 1.355
+}

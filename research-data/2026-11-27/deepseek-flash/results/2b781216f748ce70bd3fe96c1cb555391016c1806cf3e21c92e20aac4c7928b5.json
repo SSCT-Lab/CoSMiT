@@ -1,0 +1,59 @@
+{
+  "job_id": "2b781216f748ce70bd3fe96c1cb555391016c1806cf3e21c92e20aac4c7928b5",
+  "candidate_id": "E026",
+  "kind": "trace-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "prompt_sha256": "e742b764991a0cfcf1eb3ed0ba5c039836787d1bf0d053642f8354c8e94110aa",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795783324.7398608,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All ten assessed inputs (0-9) show source and target outputs matching the recorded source_reference expectations across repeats, including complex128/64, uint32, bfloat16, and int32/int64 cases. The adapter converts inputs per framework, invokes tf.concat vs torch.cat, and compares via value_test with dtype/shape checks. No target errors or mismatches appear in observations. Unadapted modes (out buffer, inplace, wrappers, precision_mode) are explicitly out of scope. The bounded adapter-test preservation claim holds for these controlled inputs.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 6452,
+      "completion_tokens": 166,
+      "total_tokens": 6618
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All ten assessed inputs (0-9) show source and target outputs matching the recorded source_reference expectations across repeats, including complex128/64, uint32, bfloat16, and int32/int64 cases. The adapter converts inputs per framework, invokes tf.concat vs torch.cat, and compares via value_test with dtype/shape checks. No target errors or mismatches appear in observations. Unadapted modes (out buffer, inplace, wrappers, precision_mode) are explicitly out of scope. The bounded adapter-test preservation claim holds for these controlled inputs.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "seconds": 1.483
+}

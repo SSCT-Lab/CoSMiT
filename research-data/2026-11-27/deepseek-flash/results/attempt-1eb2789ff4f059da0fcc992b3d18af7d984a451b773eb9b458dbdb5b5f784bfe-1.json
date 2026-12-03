@@ -1,0 +1,67 @@
+{
+  "job_id": "1eb2789ff4f059da0fcc992b3d18af7d984a451b773eb9b458dbdb5b5f784bfe",
+  "candidate_id": "E028",
+  "kind": "trace-llm",
+  "input_indices": [
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+  ],
+  "prompt_sha256": "5758d7f53b26cf91e918acfb2d0c4f481d5eee5fa678c1e99e0746a5df26a177",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795786840.881023,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 14 assessed inputs (17-30) replay captured source outputs as expectations; observations show source and target outputs identical for every index, including dense stack cases with axis 0/-1 and float32/float64 dtypes. The adapter converts arrays per framework, invokes torch.stack/tf.stack, and compares via value_test with recorded tolerances. No target failures appear; unadapted frontend modes are explicitly out of scope. No evidence of behavior or intent loss within the bounded claim.\",\"input_indices\":[17,18,19,20,21,22,23,24,25,26,27,28,29,30]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7943,
+      "completion_tokens": 159,
+      "total_tokens": 8102
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 14 assessed inputs (17-30) replay captured source outputs as expectations; observations show source and target outputs identical for every index, including dense stack cases with axis 0/-1 and float32/float64 dtypes. The adapter converts arrays per framework, invokes torch.stack/tf.stack, and compares via value_test with recorded tolerances. No target failures appear; unadapted frontend modes are explicitly out of scope. No evidence of behavior or intent loss within the bounded claim.",
+    "input_indices": [
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30
+    ]
+  },
+  "seconds": 1.841
+}

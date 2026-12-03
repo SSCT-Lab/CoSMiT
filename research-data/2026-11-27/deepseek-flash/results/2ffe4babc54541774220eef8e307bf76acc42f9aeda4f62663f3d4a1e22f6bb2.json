@@ -1,0 +1,79 @@
+{
+  "job_id": "2ffe4babc54541774220eef8e307bf76acc42f9aeda4f62663f3d4a1e22f6bb2",
+  "candidate_id": "D0052",
+  "kind": "trace-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "prompt_sha256": "680405cd541e3a6541b0d4ddf8b98b6f7571c817927ace52005e3885a590ca18",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787136.6394389,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 20 assessed inputs replay through the controlled adapter. Source and target outputs match within the oracle tolerances for every index, including bfloat16, float16/32/64, and complex64/128 cases. The only apparent discrepancies (indices 5 and 17) are tiny imaginary residuals (~1e-309, ~3e-39) far below atol=0.01, so value_test passes. Dtypes and shapes agree, and no source/target errors are recorded. The adapter faithfully preserves the sigmoid behavior and the bounded native-output intent; unadapted frontend modes are out of scope.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7507,
+      "completion_tokens": 198,
+      "total_tokens": 7705
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 20 assessed inputs replay through the controlled adapter. Source and target outputs match within the oracle tolerances for every index, including bfloat16, float16/32/64, and complex64/128 cases. The only apparent discrepancies (indices 5 and 17) are tiny imaginary residuals (~1e-309, ~3e-39) far below atol=0.01, so value_test passes. Dtypes and shapes agree, and no source/target errors are recorded. The adapter faithfully preserves the sigmoid behavior and the bounded native-output intent; unadapted frontend modes are out of scope.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ]
+  },
+  "seconds": 1.295
+}

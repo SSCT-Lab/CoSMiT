@@ -1,0 +1,61 @@
+{
+  "job_id": "c832957c52987205cb743485c5a243d19cd74ad28da8cbe425863d11f3912c99",
+  "candidate_id": "D0059",
+  "kind": "direct-llm",
+  "input_indices": [
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "50b40cf6c5cccf21fa9145078c7f11126540d6f1d5275fb4441c80f16cf42d43",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795782947.0351353,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Adapter replays captured inputs through torch.tanh vs tf.math.tanh with value_test tolerances and dtype/shape checks. Inputs 37-47 are dense float32/float16/complex128 cases; source_reference values are consistent with tanh of the arguments (e.g. tanh(1.5)=0.9051, tanh(0.3333)=0.3215, tanh(1.0) float16=0.7617, complex tanh matches). Shared refs resolve to identical argument/reference pairs. No sparse/gradient branches triggered. Bounded claim preserved.\",\"input_indices\":[37,38,39,40,41,42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 4690,
+      "completion_tokens": 180,
+      "total_tokens": 4870
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Adapter replays captured inputs through torch.tanh vs tf.math.tanh with value_test tolerances and dtype/shape checks. Inputs 37-47 are dense float32/float16/complex128 cases; source_reference values are consistent with tanh of the arguments (e.g. tanh(1.5)=0.9051, tanh(0.3333)=0.3215, tanh(1.0) float16=0.7617, complex tanh matches). Shared refs resolve to identical argument/reference pairs. No sparse/gradient branches triggered. Bounded claim preserved.",
+    "input_indices": [
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 1.436
+}

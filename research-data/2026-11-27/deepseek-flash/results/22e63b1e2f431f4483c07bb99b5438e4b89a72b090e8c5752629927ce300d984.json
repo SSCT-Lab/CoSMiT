@@ -1,0 +1,51 @@
+{
+  "job_id": "22e63b1e2f431f4483c07bb99b5438e4b89a72b090e8c5752629927ce300d984",
+  "candidate_id": "D0048",
+  "kind": "intenttester-target-api",
+  "input_indices": [
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "4f1504869b423b3c8b2bc9cc2095c9613279ca0e647fde312bbc791515d6e34e",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780022.3640914,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"Adapter test code is syntactically valid and API usage is consistent: decode/convert/array helpers, value_test signature, torch.log1p and tf.SparseTensor handling all match the listed inputs. No undefined references or malformed statements found in the assessed batch.\",\"input_indices\":[41,42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 3987,
+      "completion_tokens": 80,
+      "total_tokens": 4067
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "Adapter test code is syntactically valid and API usage is consistent: decode/convert/array helpers, value_test signature, torch.log1p and tf.SparseTensor handling all match the listed inputs. No undefined references or malformed statements found in the assessed batch.",
+    "input_indices": [
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 1.189
+}

@@ -1,0 +1,59 @@
+{
+  "job_id": "85688b00b7b82a42086124cbae4e7ccb00e3c7fa8192285971091a8e40826934",
+  "candidate_id": "H012",
+  "kind": "direct-llm",
+  "input_indices": [
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36
+  ],
+  "prompt_sha256": "bd631eb510dd869c982770ca7257900c4e0d4d9ada15b3f92623665d492c8b84",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795786816.0634892,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"The adapter replays captured inputs through the target torch.cumprod wrapper and compares against recorded source references using value_test with the specified tolerances. The wrapper correctly implements exclusive/reverse semantics via flip and shifted ones concatenation. Inputs 27-31 exercise dense float64 cumprod with various axis/exclusive/reverse combinations; 32-36 cover edge cases (scalar, single-element, int64, uint8). The recorded expectations are consistent with cumprod semantics (e.g., index 35 all zeros from a zero element, index 36 identity). No target defect is evident in the bounded adapter tests; unadapted frontend modes are out of scope.\",\"input_indices\":[27,28,29,30,31,32,33,34,35,36]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8921,
+      "completion_tokens": 186,
+      "total_tokens": 9107
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "The adapter replays captured inputs through the target torch.cumprod wrapper and compares against recorded source references using value_test with the specified tolerances. The wrapper correctly implements exclusive/reverse semantics via flip and shifted ones concatenation. Inputs 27-31 exercise dense float64 cumprod with various axis/exclusive/reverse combinations; 32-36 cover edge cases (scalar, single-element, int64, uint8). The recorded expectations are consistent with cumprod semantics (e.g., index 35 all zeros from a zero element, index 36 identity). No target defect is evident in the bounded adapter tests; unadapted frontend modes are out of scope.",
+    "input_indices": [
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36
+    ]
+  },
+  "seconds": 2.137
+}

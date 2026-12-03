@@ -1,0 +1,49 @@
+{
+  "job_id": "fc8852d68aaf3c5adb868cdcd206a2faae8d68abd9823a9245c011e75c99b2cb",
+  "candidate_id": "H002",
+  "kind": "intenttester-target-api",
+  "input_indices": [
+    28,
+    29,
+    30,
+    31,
+    32,
+    33
+  ],
+  "prompt_sha256": "6ace7f6759f6800fe2cefdf5e96f66f934699ec4f4f166a50551976c5a4d5fbb",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787357.638419,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"Adapter test code is syntactically valid and uses APIs correctly: decode/convert/array helpers, value_test signature, tf.matmul calls, sparse handling, and gradient paths are consistent with the listed inputs. No syntax or API usage errors found in the assessed batch.\",\"input_indices\":[28,29,30,31,32,33]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7840,
+      "completion_tokens": 78,
+      "total_tokens": 7918
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "Adapter test code is syntactically valid and uses APIs correctly: decode/convert/array helpers, value_test signature, tf.matmul calls, sparse handling, and gradient paths are consistent with the listed inputs. No syntax or API usage errors found in the assessed batch.",
+    "input_indices": [
+      28,
+      29,
+      30,
+      31,
+      32,
+      33
+    ]
+  },
+  "seconds": 1.421
+}

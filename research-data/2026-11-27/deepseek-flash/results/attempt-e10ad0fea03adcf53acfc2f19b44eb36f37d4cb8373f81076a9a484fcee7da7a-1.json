@@ -1,0 +1,65 @@
+{
+  "job_id": "e10ad0fea03adcf53acfc2f19b44eb36f37d4cb8373f81076a9a484fcee7da7a",
+  "candidate_id": "E025",
+  "kind": "trace-llm",
+  "input_indices": [
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35
+  ],
+  "prompt_sha256": "b2e4b4606eb273cc9e6fe91332d50c8a4f43e7af3dc89eaf8f94e8342f1cd701",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787373.0885046,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"violated\",\"behavior_verdict\":\"violated\",\"intent_verdict\":\"undetermined\",\"reason\":\"Target adapter fails on mixed-dtype inputs (23,25,27,28) because tf.concat requires matching dtypes, while torch.concat promotes. Inputs 24,26,29-35 pass. The adapter does not implement dtype promotion, so the bounded preservation claim is violated for the assessed batch. Intent (whether promotion is the intended behavior) is not established by recorded outputs alone.\",\"input_indices\":[23,24,25,26,27,28,29,30,31,32,33,34,35]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8040,
+      "completion_tokens": 136,
+      "total_tokens": 8176
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "violated",
+    "behavior_verdict": "violated",
+    "intent_verdict": "undetermined",
+    "reason": "Target adapter fails on mixed-dtype inputs (23,25,27,28) because tf.concat requires matching dtypes, while torch.concat promotes. Inputs 24,26,29-35 pass. The adapter does not implement dtype promotion, so the bounded preservation claim is violated for the assessed batch. Intent (whether promotion is the intended behavior) is not established by recorded outputs alone.",
+    "input_indices": [
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35
+    ]
+  },
+  "seconds": 1.565
+}

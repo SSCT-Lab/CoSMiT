@@ -1,0 +1,61 @@
+{
+  "job_id": "2b120c759def5dc8432cea9f1645dfb3bd3eaff464354f80f0c1c80ae878ff57",
+  "candidate_id": "E004",
+  "kind": "trace-llm",
+  "input_indices": [
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27
+  ],
+  "prompt_sha256": "4c9c5d31ad4c6d67a56bea1ad93cf4cf3c349397f79a52f2ea68fb7c5571639c",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795779699.0346076,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"violated\",\"behavior_verdict\":\"violated\",\"intent_verdict\":\"undetermined\",\"reason\":\"Indices 18,19,22,23 fail: torch.sub raises NotImplementedError for uint16/uint64 ('add_stub' not implemented), while source tf.subtract succeeds. The adapter's convert() maps uint arrays to torch tensors without dtype support, so target errors where source produced valid outputs. Other indices (17,20,21,24,25,26,27) match. This is a genuine behavioral divergence in the bounded adapter tests, not a test artifact. Intent (whether the original frontend modes intended uint support) is not established by these samples alone.\",\"input_indices\":[17,18,19,20,21,22,23,24,25,26,27]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8627,
+      "completion_tokens": 173,
+      "total_tokens": 8800
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "violated",
+    "behavior_verdict": "violated",
+    "intent_verdict": "undetermined",
+    "reason": "Indices 18,19,22,23 fail: torch.sub raises NotImplementedError for uint16/uint64 ('add_stub' not implemented), while source tf.subtract succeeds. The adapter's convert() maps uint arrays to torch tensors without dtype support, so target errors where source produced valid outputs. Other indices (17,20,21,24,25,26,27) match. This is a genuine behavioral divergence in the bounded adapter tests, not a test artifact. Intent (whether the original frontend modes intended uint support) is not established by these samples alone.",
+    "input_indices": [
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
+    ]
+  },
+  "seconds": 1.341
+}

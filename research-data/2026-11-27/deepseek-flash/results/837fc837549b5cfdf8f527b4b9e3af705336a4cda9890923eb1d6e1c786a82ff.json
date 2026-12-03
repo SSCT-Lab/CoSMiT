@@ -1,0 +1,55 @@
+{
+  "job_id": "837fc837549b5cfdf8f527b4b9e3af705336a4cda9890923eb1d6e1c786a82ff",
+  "candidate_id": "E027",
+  "kind": "trace-llm",
+  "input_indices": [
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37
+  ],
+  "prompt_sha256": "7ecc60aa4a54774377b8e0d5fe511a376a0ab0fa8e1050e5ab15e78c32e00cb1",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787370.7241094,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"violated\",\"behavior_verdict\":\"violated\",\"intent_verdict\":\"undetermined\",\"reason\":\"Indices 30 and 31 fail: target tf.stack raises InvalidArgumentError because mixed bfloat16/float16 tensor lists are passed without dtype promotion, while source torch.stack succeeds and produces the recorded output. The adapter does not reconcile dtypes before calling tf.stack, so the controlled target test does not preserve the source behavior for these inputs. Indices 32-34, 37 pass (uniform float16), and 35-36 pass (uniform float32/float16). The intent (dtype promotion semantics of torch.stack) is not clearly established by the recorded oracle alone, so intent is undetermined.\",\"input_indices\":[30,31,32,33,34,35,36,37]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8829,
+      "completion_tokens": 173,
+      "total_tokens": 9002
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "violated",
+    "behavior_verdict": "violated",
+    "intent_verdict": "undetermined",
+    "reason": "Indices 30 and 31 fail: target tf.stack raises InvalidArgumentError because mixed bfloat16/float16 tensor lists are passed without dtype promotion, while source torch.stack succeeds and produces the recorded output. The adapter does not reconcile dtypes before calling tf.stack, so the controlled target test does not preserve the source behavior for these inputs. Indices 32-34, 37 pass (uniform float16), and 35-36 pass (uniform float32/float16). The intent (dtype promotion semantics of torch.stack) is not clearly established by the recorded oracle alone, so intent is undetermined.",
+    "input_indices": [
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37
+    ]
+  },
+  "seconds": 2.106
+}

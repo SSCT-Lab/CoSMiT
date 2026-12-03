@@ -1,0 +1,83 @@
+{
+  "job_id": "8af35d55255b02c3d778f5a491a22435e07b150a1e7e1d01df19e1eaa5fb07ce",
+  "candidate_id": "E011",
+  "kind": "trace-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+  ],
+  "prompt_sha256": "62e6dba2f8b847b517595e9d31d5c84298ef1ff5cf851b13d88c9b9751803e9a",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795785725.1368418,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 22 assessed inputs show source and target outputs matching the recorded source_reference oracles across int8/int16/int32/float16/float32/float64 dtypes, including scalar, vector, and shared-reference cases. The target adapter's tf.cast(other, input.dtype) followed by tf.minimum reproduces torch.minimum semantics on these inputs; dtype promotion is consistent with the oracle expectations. No target errors or mismatches appear in observations. The unadapted frontend modes (out buffer, inplace, wrappers, precision_mode) are explicitly out of scope. The bounded adapter-test preservation claim holds for the listed inputs.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7380,
+      "completion_tokens": 206,
+      "total_tokens": 7586
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 22 assessed inputs show source and target outputs matching the recorded source_reference oracles across int8/int16/int32/float16/float32/float64 dtypes, including scalar, vector, and shared-reference cases. The target adapter's tf.cast(other, input.dtype) followed by tf.minimum reproduces torch.minimum semantics on these inputs; dtype promotion is consistent with the oracle expectations. No target errors or mismatches appear in observations. The unadapted frontend modes (out buffer, inplace, wrappers, precision_mode) are explicitly out of scope. The bounded adapter-test preservation claim holds for the listed inputs.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ]
+  },
+  "seconds": 1.407
+}

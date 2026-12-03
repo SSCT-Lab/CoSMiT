@@ -1,0 +1,83 @@
+{
+  "job_id": "84975125f383759de47c8632415c798283ef265921dd11260c053181fda2ac27",
+  "candidate_id": "E007",
+  "kind": "intenttester-source-tdl",
+  "input_indices": [
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40
+  ],
+  "prompt_sha256": "d6f4a1441bd1255d4dd8aef40f35644c307482f53295d2a0cf71072cdf911923",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787197.7303755,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"TDL matches the adapter: for indices 18-40 it requires value comparison against frozen source references with the listed tolerances, plus dtype and shape equality via value_test(test_dtypes=True). The adapter indeed calls value_test with test_dtypes from oracle_settings and compares actual to source_reference. Scope correctly excludes unimplemented frontend modes.\",\"input_indices\":[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7979,
+      "completion_tokens": 128,
+      "total_tokens": 8107
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "TDL matches the adapter: for indices 18-40 it requires value comparison against frozen source references with the listed tolerances, plus dtype and shape equality via value_test(test_dtypes=True). The adapter indeed calls value_test with test_dtypes from oracle_settings and compares actual to source_reference. Scope correctly excludes unimplemented frontend modes.",
+    "input_indices": [
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40
+    ]
+  },
+  "seconds": 1.362
+}

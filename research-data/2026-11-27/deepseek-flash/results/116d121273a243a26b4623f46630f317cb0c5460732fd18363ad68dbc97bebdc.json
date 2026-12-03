@@ -1,0 +1,45 @@
+{
+  "job_id": "116d121273a243a26b4623f46630f317cb0c5460732fd18363ad68dbc97bebdc",
+  "candidate_id": "D0008",
+  "kind": "trace-llm",
+  "input_indices": [
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "e28e74708987f15d7c51f10b4e97844318a44ef9777774c7809d54a5d65a3066",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795785735.8388677,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All three assessed inputs (45,46,47) replay through the controlled adapter. Input 45: torch.ceil(1.9)=2.0 matches tf.math.ceil=2.0 and source_reference 2.0. Inputs 46/47: tiny positive float32 (1.29e-38) ceil to 1.0 in both frameworks, matching source_reference 1.0. Observations show source and target outputs identical with no errors. value_test tolerances (atol 1e-6, test_dtypes true) pass since dtypes and shapes agree. No gradient or sparse mode involved. The adapter faithfully preserves the bounded native-output behavior and intent for these inputs; unadapted frontend modes are out of scope.\",\"input_indices\":[45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 3908,
+      "completion_tokens": 194,
+      "total_tokens": 4102
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All three assessed inputs (45,46,47) replay through the controlled adapter. Input 45: torch.ceil(1.9)=2.0 matches tf.math.ceil=2.0 and source_reference 2.0. Inputs 46/47: tiny positive float32 (1.29e-38) ceil to 1.0 in both frameworks, matching source_reference 1.0. Observations show source and target outputs identical with no errors. value_test tolerances (atol 1e-6, test_dtypes true) pass since dtypes and shapes agree. No gradient or sparse mode involved. The adapter faithfully preserves the bounded native-output behavior and intent for these inputs; unadapted frontend modes are out of scope.",
+    "input_indices": [
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 1.951
+}

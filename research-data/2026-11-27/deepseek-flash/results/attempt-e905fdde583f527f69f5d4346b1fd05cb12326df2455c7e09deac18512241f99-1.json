@@ -1,0 +1,49 @@
+{
+  "job_id": "e905fdde583f527f69f5d4346b1fd05cb12326df2455c7e09deac18512241f99",
+  "candidate_id": "E004",
+  "kind": "intenttester-target-tdl-extension",
+  "input_indices": [
+    27,
+    28,
+    29,
+    30,
+    31,
+    32
+  ],
+  "prompt_sha256": "e58073e457eed1b57af4619a4aa189dcc59128ac2518a0452c9a31b9bb0ca11b",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787134.9861789,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"TDL accurately captures the adapter's intent for indices 27-32: value_test with test_dtypes=True enforces dtype and shape via assert_same_type_and_shape, and value comparison uses the listed tolerances. All six inputs are covered, matching the controlled native-output scope.\",\"input_indices\":[27,28,29,30,31,32]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 9388,
+      "completion_tokens": 81,
+      "total_tokens": 9469
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "TDL accurately captures the adapter's intent for indices 27-32: value_test with test_dtypes=True enforces dtype and shape via assert_same_type_and_shape, and value comparison uses the listed tolerances. All six inputs are covered, matching the controlled native-output scope.",
+    "input_indices": [
+      27,
+      28,
+      29,
+      30,
+      31,
+      32
+    ]
+  },
+  "seconds": 1.213
+}

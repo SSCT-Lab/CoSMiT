@@ -1,0 +1,39 @@
+{
+  "job_id": "d97976af12b6d8355b8a37d0958adcbfdbf4b57524ce6240793e3bdc25570a58",
+  "candidate_id": "D0034",
+  "kind": "intenttester-source-tdl",
+  "input_indices": [
+    45
+  ],
+  "prompt_sha256": "3be666b75ead184331a9cbc3f8e93a0bb6731fd5a362e38f47556f2ad370d34b",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795785712.015316,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"TDL matches the adapter test for input 45: value_test with test_dtypes=True enforces dtype and shape equality plus value comparison using the listed tolerances, consistent with the code's oracle settings and frozen source reference.\",\"input_indices\":[45]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 12257,
+      "completion_tokens": 59,
+      "total_tokens": 12316
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "TDL matches the adapter test for input 45: value_test with test_dtypes=True enforces dtype and shape equality plus value comparison using the listed tolerances, consistent with the code's oracle settings and frozen source reference.",
+    "input_indices": [
+      45
+    ]
+  },
+  "seconds": 1.345
+}

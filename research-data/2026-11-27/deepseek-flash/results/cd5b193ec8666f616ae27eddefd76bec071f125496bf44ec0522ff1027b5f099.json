@@ -1,0 +1,79 @@
+{
+  "job_id": "cd5b193ec8666f616ae27eddefd76bec071f125496bf44ec0522ff1027b5f099",
+  "candidate_id": "E013",
+  "kind": "trace-llm",
+  "input_indices": [
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45
+  ],
+  "prompt_sha256": "a265c6cd566630b2df044af5b419f18204d8a70726eb60631e3b31245f076305",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795784910.656053,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 20 assessed inputs (26-45) show source and target outputs matching the recorded source_reference expectations across int8/int16/int64/float16/float32/float64 dtypes, including scalar, vector, and shared-ref cases. The adapter's tf.cast(exponent, input.dtype) plus tf.pow reproduces torch.pow semantics for these integer and float cases; observations confirm identical outputs with no errors. No target test fails, so the bounded preservation claim holds. Unadapted frontend modes are out of scope.\",\"input_indices\":[26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7401,
+      "completion_tokens": 180,
+      "total_tokens": 7581
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 20 assessed inputs (26-45) show source and target outputs matching the recorded source_reference expectations across int8/int16/int64/float16/float32/float64 dtypes, including scalar, vector, and shared-ref cases. The adapter's tf.cast(exponent, input.dtype) plus tf.pow reproduces torch.pow semantics for these integer and float cases; observations confirm identical outputs with no errors. No target test fails, so the bounded preservation claim holds. Unadapted frontend modes are out of scope.",
+    "input_indices": [
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45
+    ]
+  },
+  "seconds": 2.55
+}

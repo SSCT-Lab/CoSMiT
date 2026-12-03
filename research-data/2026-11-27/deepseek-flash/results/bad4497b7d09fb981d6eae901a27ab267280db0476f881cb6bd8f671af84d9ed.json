@@ -1,0 +1,85 @@
+{
+  "job_id": "bad4497b7d09fb981d6eae901a27ab267280db0476f881cb6bd8f671af84d9ed",
+  "candidate_id": "D0057",
+  "kind": "trace-llm",
+  "input_indices": [
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41
+  ],
+  "prompt_sha256": "c9c74b0b83914050fc1b68c44eb65c5c883737f02fe600531b2e30a7a011788a",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795783053.3179567,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 23 assessed inputs (19-41) show source and target outputs matching the recorded source_reference expectations, including dtype/shape, bfloat16/float16/float64 edge cases, inf handling, and shared-ref arguments. The adapter invokes tf.math.square vs torch.square with value_test tolerances; observations confirm identical outputs across repeats. No target test failures or intent loss observed within the bounded dense-mode scope. Unadapted modes are out of scope.\",\"input_indices\":[19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7504,
+      "completion_tokens": 173,
+      "total_tokens": 7677
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 23 assessed inputs (19-41) show source and target outputs matching the recorded source_reference expectations, including dtype/shape, bfloat16/float16/float64 edge cases, inf handling, and shared-ref arguments. The adapter invokes tf.math.square vs torch.square with value_test tolerances; observations confirm identical outputs across repeats. No target test failures or intent loss observed within the bounded dense-mode scope. Unadapted modes are out of scope.",
+    "input_indices": [
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41
+    ]
+  },
+  "seconds": 1.313
+}

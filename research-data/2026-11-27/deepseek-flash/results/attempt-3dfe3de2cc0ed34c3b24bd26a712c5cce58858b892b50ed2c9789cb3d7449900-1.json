@@ -1,0 +1,41 @@
+{
+  "job_id": "3dfe3de2cc0ed34c3b24bd26a712c5cce58858b892b50ed2c9789cb3d7449900",
+  "candidate_id": "D0034",
+  "kind": "trace-llm",
+  "input_indices": [
+    47
+  ],
+  "prompt_sha256": "e153a1f9d63d92ce8c0a4aeb600f3aee123d350900d5034fe1be11337babe5e5",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787189.255904,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Batch index 47 is a dense-mode complex128 cosh case. The adapter decodes the shared-reference payload, converts to torch, calls torch.cosh, and compares against the recorded source reference via value_test with atol=1e-06. The recorded target output matches the source reference structure (same shape/dtype, matching real/imag values including inf/-inf encodings), so the controlled adapter test passes and preserves the bounded native-output behavior and intent. Unadapted frontend modes are out of scope.\",\"input_indices\":[47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 14454,
+      "completion_tokens": 138,
+      "total_tokens": 14592
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Batch index 47 is a dense-mode complex128 cosh case. The adapter decodes the shared-reference payload, converts to torch, calls torch.cosh, and compares against the recorded source reference via value_test with atol=1e-06. The recorded target output matches the source reference structure (same shape/dtype, matching real/imag values including inf/-inf encodings), so the controlled adapter test passes and preserves the bounded native-output behavior and intent. Unadapted frontend modes are out of scope.",
+    "input_indices": [
+      47
+    ]
+  },
+  "seconds": 1.466
+}

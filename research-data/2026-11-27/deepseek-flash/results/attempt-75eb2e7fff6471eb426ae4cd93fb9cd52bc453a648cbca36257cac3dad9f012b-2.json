@@ -1,0 +1,53 @@
+{
+  "job_id": "75eb2e7fff6471eb426ae4cd93fb9cd52bc453a648cbca36257cac3dad9f012b",
+  "candidate_id": "E004",
+  "kind": "intenttester-target-api",
+  "input_indices": [
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34
+  ],
+  "prompt_sha256": "3947ad91e5a17280ce3fc07deaf5482d4ab4a2bda8cd852e1ac4a8f6fc1ab96c",
+  "attempt": 2,
+  "status": "completed",
+  "started_unix": 1795779999.6578164,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"The adapter test code is syntactically valid and uses APIs correctly: decode/convert/array handle ndarray, sparse, bfloat16, and complex cases; value_test is called with matching keyword arguments; torch.sub and tf.subtract calls are consistent with the recorded inputs. No syntax or API usage errors found in the assessed batch.\",\"input_indices\":[27,28,29,30,31,32,33,34]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 9413,
+      "completion_tokens": 97,
+      "total_tokens": 9510
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "The adapter test code is syntactically valid and uses APIs correctly: decode/convert/array handle ndarray, sparse, bfloat16, and complex cases; value_test is called with matching keyword arguments; torch.sub and tf.subtract calls are consistent with the recorded inputs. No syntax or API usage errors found in the assessed batch.",
+    "input_indices": [
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34
+    ]
+  },
+  "seconds": 1.008
+}

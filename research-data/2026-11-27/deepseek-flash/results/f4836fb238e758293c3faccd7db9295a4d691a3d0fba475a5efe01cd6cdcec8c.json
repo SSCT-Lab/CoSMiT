@@ -1,0 +1,87 @@
+{
+  "job_id": "f4836fb238e758293c3faccd7db9295a4d691a3d0fba475a5efe01cd6cdcec8c",
+  "candidate_id": "E022",
+  "kind": "trace-llm",
+  "input_indices": [
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "bcafe0a912f0b0a0080172920cea24b5b86e729878e31a7dbd1e29a03f10b093",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787208.2131705,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 24 assessed inputs (24-47) show matching source/target outputs across three repeats, including dtype/shape-sensitive cases (scalars, uint64, bool, int8/int16, float32/64, uint8). The adapter correctly converts arrays per framework, handles squeeze semantics (axis null vs 0), and value_test enforces dtype/shape equality. No target errors or mismatches observed. The unadapted modes (out buffer, inplace, wrappers, precision_mode) are explicitly out of scope. Recorded source outputs are replay references, not labels, but they align with target outputs, supporting preservation of the bounded adapter-test claim.\",\"input_indices\":[24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7266,
+      "completion_tokens": 214,
+      "total_tokens": 7480
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 24 assessed inputs (24-47) show matching source/target outputs across three repeats, including dtype/shape-sensitive cases (scalars, uint64, bool, int8/int16, float32/64, uint8). The adapter correctly converts arrays per framework, handles squeeze semantics (axis null vs 0), and value_test enforces dtype/shape equality. No target errors or mismatches observed. The unadapted modes (out buffer, inplace, wrappers, precision_mode) are explicitly out of scope. Recorded source outputs are replay references, not labels, but they align with target outputs, supporting preservation of the bounded adapter-test claim.",
+    "input_indices": [
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 2.131
+}

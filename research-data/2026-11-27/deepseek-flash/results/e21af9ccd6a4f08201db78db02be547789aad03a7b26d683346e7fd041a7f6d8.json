@@ -1,0 +1,67 @@
+{
+  "job_id": "e21af9ccd6a4f08201db78db02be547789aad03a7b26d683346e7fd041a7f6d8",
+  "candidate_id": "D0026",
+  "kind": "trace-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "prompt_sha256": "4f348be4131cc8c53bd48e08b6532dd60cbdf124415ce0c15c52850129911148",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795782967.0710106,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 14 assessed dense inputs replay torch.tan against tf.tan with matching recorded source/target outputs and oracle settings. The adapter converts arrays per framework, decodes shared refs, and applies value_test with the recorded tolerances; no sparse or gradient branches are exercised. Recorded outputs match expectations for each index, including extreme float32/float64 values. Unadapted frontend modes are out of scope. No target defect observed in the bounded claim.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 6021,
+      "completion_tokens": 152,
+      "total_tokens": 6173
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 14 assessed dense inputs replay torch.tan against tf.tan with matching recorded source/target outputs and oracle settings. The adapter converts arrays per framework, decodes shared refs, and applies value_test with the recorded tolerances; no sparse or gradient branches are exercised. Recorded outputs match expectations for each index, including extreme float32/float64 values. Unadapted frontend modes are out of scope. No target defect observed in the bounded claim.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ]
+  },
+  "seconds": 1.827
+}

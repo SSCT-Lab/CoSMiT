@@ -1,0 +1,45 @@
+{
+  "job_id": "ea6ba2d095dbf11ab545eff88c6fc61f5eba460707fae5ac6a2dbdee4c36fcf3",
+  "candidate_id": "D0043",
+  "kind": "direct-llm",
+  "input_indices": [
+    12,
+    13,
+    14
+  ],
+  "prompt_sha256": "c2b2bf45735e5b46cc98a50dd0014fc2214001faaded7feb8cf6ecf031d3fa92",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787349.7571084,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Batch indices 12-14 replay dense torch.cosh against recorded TensorFlow cosh references via the shared value_test oracle. Inputs are float64 arrays; expected values are cosh of inputs (including inf for overflow), consistent with the source operation. The adapter converts arrays to torch tensors, computes cosh, and compares with rtol=null/atol=1e-06 using the packaged tolerance logic. No sparse/gradient branches apply. The three inputs share the same arguments and reference, so all three exercise the same valid case. No evidence of a preservation defect within the bounded dense native-output claim.\",\"input_indices\":[12,13,14]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 9081,
+      "completion_tokens": 162,
+      "total_tokens": 9243
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Batch indices 12-14 replay dense torch.cosh against recorded TensorFlow cosh references via the shared value_test oracle. Inputs are float64 arrays; expected values are cosh of inputs (including inf for overflow), consistent with the source operation. The adapter converts arrays to torch tensors, computes cosh, and compares with rtol=null/atol=1e-06 using the packaged tolerance logic. No sparse/gradient branches apply. The three inputs share the same arguments and reference, so all three exercise the same valid case. No evidence of a preservation defect within the bounded dense native-output claim.",
+    "input_indices": [
+      12,
+      13,
+      14
+    ]
+  },
+  "seconds": 2.188
+}

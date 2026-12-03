@@ -1,0 +1,43 @@
+{
+  "job_id": "c10d8f2fb2a947316d91ba5e74f905b710d05c013b6b88c8f279230aab285001",
+  "candidate_id": "D0043",
+  "kind": "intenttester-target-tdl-extension",
+  "input_indices": [
+    42,
+    43,
+    44
+  ],
+  "prompt_sha256": "9ec76f83f1d9614a6bd5ed8b45a26b508018e45e3621a61658546997ae03b425",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780022.198937,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"TDL matches the adapter test: for inputs 42-44 it requires dtype/shape equality via value_test(test_dtypes=True) and value comparison against frozen source references with the listed tolerances. Inputs 43/44 share the same complex128 inf argument and inf source reference; input 42 uses a complex128 scalar. Scope correctly excludes unimplemented frontend modes.\",\"input_indices\":[42,43,44]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 3830,
+      "completion_tokens": 95,
+      "total_tokens": 3925
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "TDL matches the adapter test: for inputs 42-44 it requires dtype/shape equality via value_test(test_dtypes=True) and value comparison against frozen source references with the listed tolerances. Inputs 43/44 share the same complex128 inf argument and inf source reference; input 42 uses a complex128 scalar. Scope correctly excludes unimplemented frontend modes.",
+    "input_indices": [
+      42,
+      43,
+      44
+    ]
+  },
+  "seconds": 1.166
+}

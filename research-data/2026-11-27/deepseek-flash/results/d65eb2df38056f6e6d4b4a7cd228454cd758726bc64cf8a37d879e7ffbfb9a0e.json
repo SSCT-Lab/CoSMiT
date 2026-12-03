@@ -1,0 +1,67 @@
+{
+  "job_id": "d65eb2df38056f6e6d4b4a7cd228454cd758726bc64cf8a37d879e7ffbfb9a0e",
+  "candidate_id": "H008",
+  "kind": "direct-llm",
+  "input_indices": [
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26
+  ],
+  "prompt_sha256": "14bad773700047cf9c8c5f378ac421e5c58d32d138f830ffda1e528d13be239b",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795779987.488774,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Assessed indices 13-26 are dense matmul cases. The target adapter applies transpose/adjoint flags then torch.matmul, matching tf.matmul semantics for these inputs. Recorded source_reference outputs are consistent with the operations (e.g., int32 transposed products, complex64 products, zero matrices for zero inputs). Tolerances from oracle_settings (atol 1e-6, rtol null -> dtype tolerance) are applied via value_test. No sparse/gradient cases in this batch. The unadapted modes (out buffer, inplace, wrappers, precision_mode) are explicitly out of scope. No evidence of behavioral or intent loss within the bounded claim.\",\"input_indices\":[13,14,15,16,17,18,19,20,21,22,23,24,25,26]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8361,
+      "completion_tokens": 198,
+      "total_tokens": 8559
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Assessed indices 13-26 are dense matmul cases. The target adapter applies transpose/adjoint flags then torch.matmul, matching tf.matmul semantics for these inputs. Recorded source_reference outputs are consistent with the operations (e.g., int32 transposed products, complex64 products, zero matrices for zero inputs). Tolerances from oracle_settings (atol 1e-6, rtol null -> dtype tolerance) are applied via value_test. No sparse/gradient cases in this batch. The unadapted modes (out buffer, inplace, wrappers, precision_mode) are explicitly out of scope. No evidence of behavioral or intent loss within the bounded claim.",
+    "input_indices": [
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26
+    ]
+  },
+  "seconds": 2.868
+}

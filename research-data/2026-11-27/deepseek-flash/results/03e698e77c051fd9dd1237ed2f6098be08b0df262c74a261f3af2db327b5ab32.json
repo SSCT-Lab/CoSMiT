@@ -1,0 +1,45 @@
+{
+  "job_id": "03e698e77c051fd9dd1237ed2f6098be08b0df262c74a261f3af2db327b5ab32",
+  "candidate_id": "E023",
+  "kind": "trace-llm",
+  "input_indices": [
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "1c99fa47e5ad1650e6ccdf56d116181fbd5547dabc8f732ea6b45a1660f4f7a5",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795786856.2331703,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All three assessed inputs (45,46,47) show matching source and target outputs with no errors. Input 45: torch.unsqueeze on a 4-element float64 array with dim=-1 yields shape [4,1], matching tf.expand_dims axis=-1. Inputs 46/47: dim=1 on shape [1,1] yields [1,1,1], matching. The adapter correctly converts arrays per framework, decodes shared refs, and applies value_test with the recorded oracle settings. No target defect is evidenced; the bounded adapter-test preservation claim holds for these inputs.\",\"input_indices\":[45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 3978,
+      "completion_tokens": 164,
+      "total_tokens": 4142
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All three assessed inputs (45,46,47) show matching source and target outputs with no errors. Input 45: torch.unsqueeze on a 4-element float64 array with dim=-1 yields shape [4,1], matching tf.expand_dims axis=-1. Inputs 46/47: dim=1 on shape [1,1] yields [1,1,1], matching. The adapter correctly converts arrays per framework, decodes shared refs, and applies value_test with the recorded oracle settings. No target defect is evidenced; the bounded adapter-test preservation claim holds for these inputs.",
+    "input_indices": [
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 1.864
+}

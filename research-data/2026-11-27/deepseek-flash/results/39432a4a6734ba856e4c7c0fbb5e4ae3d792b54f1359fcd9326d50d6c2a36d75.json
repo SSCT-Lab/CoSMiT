@@ -1,0 +1,81 @@
+{
+  "job_id": "39432a4a6734ba856e4c7c0fbb5e4ae3d792b54f1359fcd9326d50d6c2a36d75",
+  "candidate_id": "E024",
+  "kind": "trace-llm",
+  "input_indices": [
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44
+  ],
+  "prompt_sha256": "e09ef3a2584d0797c56c5fc2f6429ca61d27abfcd4155f2eebde4a87c5489fe3",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795786899.142914,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 21 assessed inputs (24-44) show source and target outputs matching the recorded source_reference expectations, including dtype/shape. The adapter correctly maps tf.expand_dims to torch.unsqueeze for dense mode; sparse/gradient paths are not exercised by these inputs. No target failures or mismatches observed. Unadapted frontend modes are out of scope.\",\"input_indices\":[24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 6989,
+      "completion_tokens": 149,
+      "total_tokens": 7138
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 21 assessed inputs (24-44) show source and target outputs matching the recorded source_reference expectations, including dtype/shape. The adapter correctly maps tf.expand_dims to torch.unsqueeze for dense mode; sparse/gradient paths are not exercised by these inputs. No target failures or mismatches observed. Unadapted frontend modes are out of scope.",
+    "input_indices": [
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44
+    ]
+  },
+  "seconds": 1.413
+}

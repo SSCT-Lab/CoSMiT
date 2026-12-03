@@ -1,0 +1,55 @@
+{
+  "job_id": "0330e8c5f3250ff99f3398c4761348992d3492dfbd23a707c7a8d25f1f364dee",
+  "candidate_id": "D0062",
+  "kind": "trace-llm",
+  "input_indices": [
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "69671544ab9193f4a66df5450a510e9dcb7d4594a5d9a5b9f38810909dc3f2b4",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780122.7685964,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All eight assessed inputs (40-47) show source and target outputs matching within the configured tolerances (rtol/atol 0.01). Inputs 40, 43, 46, 47 match exactly; 41 differs only in a denormal imaginary component (~6e-309) well within tolerance; 42 differs by ~5.5e-6, within 0.01 tolerance; 44/45 share identical recorded outputs. The adapter correctly replays captured inputs and oracle expectations for the sigmoid operation, and the bounded native-output preservation claim holds. Unadapted frontend modes are out of scope per the stated claim.\",\"input_indices\":[40,41,42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 4926,
+      "completion_tokens": 181,
+      "total_tokens": 5107
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All eight assessed inputs (40-47) show source and target outputs matching within the configured tolerances (rtol/atol 0.01). Inputs 40, 43, 46, 47 match exactly; 41 differs only in a denormal imaginary component (~6e-309) well within tolerance; 42 differs by ~5.5e-6, within 0.01 tolerance; 44/45 share identical recorded outputs. The adapter correctly replays captured inputs and oracle expectations for the sigmoid operation, and the bounded native-output preservation claim holds. Unadapted frontend modes are out of scope per the stated claim.",
+    "input_indices": [
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 2.252
+}

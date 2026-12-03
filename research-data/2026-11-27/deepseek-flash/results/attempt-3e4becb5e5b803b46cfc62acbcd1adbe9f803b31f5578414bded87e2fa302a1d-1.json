@@ -1,0 +1,85 @@
+{
+  "job_id": "3e4becb5e5b803b46cfc62acbcd1adbe9f803b31f5578414bded87e2fa302a1d",
+  "candidate_id": "E017",
+  "kind": "direct-llm",
+  "input_indices": [
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "41a60c931412f3af4aefafee3bc3b86e5b45f2c816d4e4641a5bb9d22df9f11d",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795783036.9375436,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"The adapter replays captured inputs through torch.reshape and tf.reshape, comparing against recorded source references with the shared value_test oracle. Inputs cover dense reshape cases across complex128, int32, float64, float16, complex64, int64, and uint8 dtypes, including shape-only reshapes and shared references. The adapter correctly decodes ndarray/shared-ref encodings, converts to framework tensors, and applies tolerance checks. No sparse or gradient modes appear in this batch. The controlled tests faithfully exercise the reshape operation's native output for both frameworks. No evidence of test invalidity or intent loss within the bounded scope.\",\"input_indices\":[25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7733,
+      "completion_tokens": 209,
+      "total_tokens": 7942
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "The adapter replays captured inputs through torch.reshape and tf.reshape, comparing against recorded source references with the shared value_test oracle. Inputs cover dense reshape cases across complex128, int32, float64, float16, complex64, int64, and uint8 dtypes, including shape-only reshapes and shared references. The adapter correctly decodes ndarray/shared-ref encodings, converts to framework tensors, and applies tolerance checks. No sparse or gradient modes appear in this batch. The controlled tests faithfully exercise the reshape operation's native output for both frameworks. No evidence of test invalidity or intent loss within the bounded scope.",
+    "input_indices": [
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 2.782
+}

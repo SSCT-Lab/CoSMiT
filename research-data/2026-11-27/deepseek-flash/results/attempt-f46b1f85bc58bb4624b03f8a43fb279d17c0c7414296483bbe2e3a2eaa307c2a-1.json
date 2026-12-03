@@ -1,0 +1,47 @@
+{
+  "job_id": "f46b1f85bc58bb4624b03f8a43fb279d17c0c7414296483bbe2e3a2eaa307c2a",
+  "candidate_id": "E027",
+  "kind": "intenttester-target-tdl-extension",
+  "input_indices": [
+    25,
+    26,
+    27,
+    28,
+    29
+  ],
+  "prompt_sha256": "334ced249b011b6fd4ec1714aa3b8c2c2b0742523655f3ea0e348f61b842a67d",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787140.6746366,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"TDL matches the adapter's value_test obligations for indices 25-29: dtype and shape checks via test_dtypes=True, and value comparison with the frozen oracle settings (rtol null, atol 1e-06, tolerance_dict null). Scope correctly excludes unimplemented frontend modes.\",\"input_indices\":[25,26,27,28,29]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8974,
+      "completion_tokens": 83,
+      "total_tokens": 9057
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "TDL matches the adapter's value_test obligations for indices 25-29: dtype and shape checks via test_dtypes=True, and value comparison with the frozen oracle settings (rtol null, atol 1e-06, tolerance_dict null). Scope correctly excludes unimplemented frontend modes.",
+    "input_indices": [
+      25,
+      26,
+      27,
+      28,
+      29
+    ]
+  },
+  "seconds": 0.892
+}

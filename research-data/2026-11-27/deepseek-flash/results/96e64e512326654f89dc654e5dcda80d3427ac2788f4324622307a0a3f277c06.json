@@ -1,0 +1,41 @@
+{
+  "job_id": "96e64e512326654f89dc654e5dcda80d3427ac2788f4324622307a0a3f277c06",
+  "candidate_id": "D0053",
+  "kind": "intenttester-source-tdl",
+  "input_indices": [
+    0,
+    1
+  ],
+  "prompt_sha256": "f921482fde521ddb38db85d93e145bf10820fe3caf4896a8addedf0d0f90c6ce",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780022.6915708,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"TDL matches the adapter: value comparison with listed tolerances on both inputs, explicit shape check under official_sign, sparse structure/indices/shape check for input 1, and gradient comparison at rtol=atol=0.001 for input 0. Scope correctly excludes unimplemented frontend modes.\",\"input_indices\":[0,1]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 4860,
+      "completion_tokens": 80,
+      "total_tokens": 4940
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "TDL matches the adapter: value comparison with listed tolerances on both inputs, explicit shape check under official_sign, sparse structure/indices/shape check for input 1, and gradient comparison at rtol=atol=0.001 for input 0. Scope correctly excludes unimplemented frontend modes.",
+    "input_indices": [
+      0,
+      1
+    ]
+  },
+  "seconds": 1.314
+}

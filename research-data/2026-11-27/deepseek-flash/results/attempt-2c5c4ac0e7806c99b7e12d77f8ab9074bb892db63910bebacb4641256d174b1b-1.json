@@ -1,0 +1,55 @@
+{
+  "job_id": "2c5c4ac0e7806c99b7e12d77f8ab9074bb892db63910bebacb4641256d174b1b",
+  "candidate_id": "E014",
+  "kind": "trace-llm",
+  "input_indices": [
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+  ],
+  "prompt_sha256": "ff45a5efd17e0eb01ec59c0cb6b8f4061d7368041beb9fd53f17fe3036680a4a",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795785729.9761913,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All eight assessed inputs (22-29) show source and target outputs matching within the configured tolerances, including scalar int cases, float32 dense cases, and the large 4D float32 case. The adapter replays captured inputs through torch.pow and compares against the recorded source reference via value_test with the shared oracle settings. No target errors or mismatches appear in the observations. The unadapted frontend modes are explicitly out of scope. The bounded adapter-test preservation claim holds for these inputs.\",\"input_indices\":[22,23,24,25,26,27,28,29]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7917,
+      "completion_tokens": 147,
+      "total_tokens": 8064
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All eight assessed inputs (22-29) show source and target outputs matching within the configured tolerances, including scalar int cases, float32 dense cases, and the large 4D float32 case. The adapter replays captured inputs through torch.pow and compares against the recorded source reference via value_test with the shared oracle settings. No target errors or mismatches appear in the observations. The unadapted frontend modes are explicitly out of scope. The bounded adapter-test preservation claim holds for these inputs.",
+    "input_indices": [
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29
+    ]
+  },
+  "seconds": 1.308
+}

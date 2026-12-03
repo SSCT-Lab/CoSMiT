@@ -1,0 +1,67 @@
+{
+  "job_id": "85f5b3b8165e3ec9726253b13fa9bfbab9c1396be288e688f4a6dbc90a48bb46",
+  "candidate_id": "E013",
+  "kind": "trace-llm",
+  "input_indices": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25
+  ],
+  "prompt_sha256": "dcb8b97e3757bc160f8b41bc7a2adcaa1ab762abb1903a6baa77692bc56c021c",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795779698.9565132,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"violated\",\"behavior_verdict\":\"violated\",\"intent_verdict\":\"undetermined\",\"reason\":\"Target adapter fails on uint8 inputs (indices 18,19): tf.pow rejects uint8, producing InvalidArgumentError while source succeeds. The target_operation casts exponent to input.dtype but does not handle uint8, so the controlled target test cannot reproduce source outputs for these batch inputs. Other assessed indices (12-17,20-25) match. This is a genuine behavioral divergence in the adapter's target path, not an invalid test. Intent is undetermined because the adapter may simply not claim uint8 support; the unadapted modes are out of scope, but the failing uint8 cases are within the assessed batch and show lost behavior.\",\"input_indices\":[12,13,14,15,16,17,18,19,20,21,22,23,24,25]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7915,
+      "completion_tokens": 191,
+      "total_tokens": 8106
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "violated",
+    "behavior_verdict": "violated",
+    "intent_verdict": "undetermined",
+    "reason": "Target adapter fails on uint8 inputs (indices 18,19): tf.pow rejects uint8, producing InvalidArgumentError while source succeeds. The target_operation casts exponent to input.dtype but does not handle uint8, so the controlled target test cannot reproduce source outputs for these batch inputs. Other assessed indices (12-17,20-25) match. This is a genuine behavioral divergence in the adapter's target path, not an invalid test. Intent is undetermined because the adapter may simply not claim uint8 support; the unadapted modes are out of scope, but the failing uint8 cases are within the assessed batch and show lost behavior.",
+    "input_indices": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25
+    ]
+  },
+  "seconds": 1.532
+}

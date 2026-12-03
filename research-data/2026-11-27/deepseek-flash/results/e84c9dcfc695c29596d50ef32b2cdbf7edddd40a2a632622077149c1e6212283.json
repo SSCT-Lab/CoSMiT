@@ -1,0 +1,61 @@
+{
+  "job_id": "e84c9dcfc695c29596d50ef32b2cdbf7edddd40a2a632622077149c1e6212283",
+  "candidate_id": "D0007",
+  "kind": "trace-llm",
+  "input_indices": [
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_sha256": "afdc7e9c44c29bdc7a7a5d876c61933bbad8eb62aee079e12aeef30fb1090966",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795787144.4234595,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 11 assessed inputs (37-47) show target outputs matching source references within tolerance. Input 37: target -0.463647544 vs source -0.463647604, within rtol 1e-5. Input 41: target -0.463647544 vs source -0.463647604, within tolerance. Inputs 38-40,42-47 match exactly. The adapter correctly converts inputs, invokes tf.math.atan, and compares against recorded source outputs. No target errors observed. The bounded claim that the adapter preserves native-output behavior for these controlled tests holds.\",\"input_indices\":[37,38,39,40,41,42,43,44,45,46,47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 5835,
+      "completion_tokens": 178,
+      "total_tokens": 6013
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 11 assessed inputs (37-47) show target outputs matching source references within tolerance. Input 37: target -0.463647544 vs source -0.463647604, within rtol 1e-5. Input 41: target -0.463647544 vs source -0.463647604, within tolerance. Inputs 38-40,42-47 match exactly. The adapter correctly converts inputs, invokes tf.math.atan, and compares against recorded source outputs. No target errors observed. The bounded claim that the adapter preserves native-output behavior for these controlled tests holds.",
+    "input_indices": [
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "seconds": 1.446
+}

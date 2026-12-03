@@ -1,0 +1,61 @@
+{
+  "job_id": "7fb607738f5430498f8738ab57d44745529a7d4d690a97df80d41631c99c9636",
+  "candidate_id": "E030",
+  "kind": "trace-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "prompt_sha256": "780ea9b06b95a18cacb80c5cefbb1aa8b5ecb3e2c898e39694436f72cdba85d1",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795783053.1795926,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 11 assessed inputs (0-10) replay captured source outputs through the adapter. For each, the target operation's output matches the recorded source_reference within the oracle tolerances, including the uint64, int16, float16, and float32 cases. The target_operation's extra torch.max clamping with -inf is a no-op for these inputs and does not alter results. The adapter's value_test and shape checks pass; no target test fails. The unadapted frontend modes (out buffer identity, inplace/copy, wrappers, precision_mode) are explicitly outside this batch claim. Recorded source outputs are treated as replay expectations, not human labels, and no whole-domain correctness is inferred. Behavior and intent are preserved for the bounded controlled adapter tests.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8486,
+      "completion_tokens": 210,
+      "total_tokens": 8696
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 11 assessed inputs (0-10) replay captured source outputs through the adapter. For each, the target operation's output matches the recorded source_reference within the oracle tolerances, including the uint64, int16, float16, and float32 cases. The target_operation's extra torch.max clamping with -inf is a no-op for these inputs and does not alter results. The adapter's value_test and shape checks pass; no target test fails. The unadapted frontend modes (out buffer identity, inplace/copy, wrappers, precision_mode) are explicitly outside this batch claim. Recorded source outputs are treated as replay expectations, not human labels, and no whole-domain correctness is inferred. Behavior and intent are preserved for the bounded controlled adapter tests.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  "seconds": 2.323
+}

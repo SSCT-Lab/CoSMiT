@@ -1,0 +1,41 @@
+{
+  "job_id": "6838a7c36c19fd606c1214f7285bc4d0b0092adaa568c998e29d8f168cb5d680",
+  "candidate_id": "D0046",
+  "kind": "direct-llm",
+  "input_indices": [
+    47
+  ],
+  "prompt_sha256": "19308b112014066aed1e5d87f4c0521b8fdd9cd9278afc44a4a3b5968d64627c",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780500.8691278,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Batch index 47: input x=17.1875 float32, source_reference=17.0. tf.math.floor(17.1875)=17.0 and torch.floor(17.1875)=17.0, matching within atol=1e-06 with matching dtype/shape. The adapter correctly decodes the ndarray, converts to the target framework, invokes torch.floor, and compares against the recorded source output. No sparse/gradient/official_sign branches apply. The unadapted frontend modes are explicitly out of scope. The single assessed input passes, so the bounded adapter-test preservation claim holds.\",\"input_indices\":[47]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 3447,
+      "completion_tokens": 161,
+      "total_tokens": 3608
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Batch index 47: input x=17.1875 float32, source_reference=17.0. tf.math.floor(17.1875)=17.0 and torch.floor(17.1875)=17.0, matching within atol=1e-06 with matching dtype/shape. The adapter correctly decodes the ndarray, converts to the target framework, invokes torch.floor, and compares against the recorded source output. No sparse/gradient/official_sign branches apply. The unadapted frontend modes are explicitly out of scope. The single assessed input passes, so the bounded adapter-test preservation claim holds.",
+    "input_indices": [
+      47
+    ]
+  },
+  "seconds": 1.231
+}

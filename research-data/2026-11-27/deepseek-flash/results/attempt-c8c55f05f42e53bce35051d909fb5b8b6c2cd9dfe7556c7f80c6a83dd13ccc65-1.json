@@ -1,0 +1,41 @@
+{
+  "job_id": "c8c55f05f42e53bce35051d909fb5b8b6c2cd9dfe7556c7f80c6a83dd13ccc65",
+  "candidate_id": "D0065",
+  "kind": "direct-llm",
+  "input_indices": [
+    44
+  ],
+  "prompt_sha256": "0dfcf4d225a29a3b69c755a5baf4252895bc8983713a77b3f7fa4b7cac6f75dc",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795780034.2809508,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"Batch index 44 is a dense-mode complex128 sinh case. The adapter decodes the ndarray, converts to torch complex tensor, calls torch.sinh, and compares against the recorded TensorFlow reference via value_test with atol=1e-06. The reference contains inf/-inf entries encoded as __float__; np.allclose with nan_to_num handles these consistently for both sides. The source and target operations are both sinh, so behavior and intent align. No evidence of a defect in the controlled adapter test for this input.\",\"input_indices\":[44]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 12286,
+      "completion_tokens": 141,
+      "total_tokens": 12427
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "Batch index 44 is a dense-mode complex128 sinh case. The adapter decodes the ndarray, converts to torch complex tensor, calls torch.sinh, and compares against the recorded TensorFlow reference via value_test with atol=1e-06. The reference contains inf/-inf entries encoded as __float__; np.allclose with nan_to_num handles these consistently for both sides. The source and target operations are both sinh, so behavior and intent align. No evidence of a defect in the controlled adapter test for this input.",
+    "input_indices": [
+      44
+    ]
+  },
+  "seconds": 2.178
+}

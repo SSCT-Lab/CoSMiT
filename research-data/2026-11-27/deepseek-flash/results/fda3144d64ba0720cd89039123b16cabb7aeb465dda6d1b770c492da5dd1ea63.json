@@ -1,0 +1,75 @@
+{
+  "job_id": "fda3144d64ba0720cd89039123b16cabb7aeb465dda6d1b770c492da5dd1ea63",
+  "candidate_id": "D0056",
+  "kind": "trace-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+  ],
+  "prompt_sha256": "10e1e8534049e8b5ae1c6f8df04e8299aa2d8faffd71dade9c914b45c48fc582",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795786890.54906,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 18 assessed inputs show source and target outputs matching under the oracle (nan_to_num comparison, dtype/shape checks). Negative inputs yield NaN in both frameworks, consistent with sqrt semantics; positive inputs match recorded references. The adapter correctly decodes shared refs, handles bfloat16/float16, and applies the same value_test oracle. No target test failure or intent loss is evidenced within this bounded batch. Unadapted frontend modes are out of scope.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7724,
+      "completion_tokens": 160,
+      "total_tokens": 7884
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 18 assessed inputs show source and target outputs matching under the oracle (nan_to_num comparison, dtype/shape checks). Negative inputs yield NaN in both frameworks, consistent with sqrt semantics; positive inputs match recorded references. The adapter correctly decodes shared refs, handles bfloat16/float16, and applies the same value_test oracle. No target test failure or intent loss is evidenced within this bounded batch. Unadapted frontend modes are out of scope.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ]
+  },
+  "seconds": 1.92
+}

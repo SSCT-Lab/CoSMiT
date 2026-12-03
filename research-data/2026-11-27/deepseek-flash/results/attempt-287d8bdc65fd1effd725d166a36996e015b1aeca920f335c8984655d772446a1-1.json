@@ -1,0 +1,83 @@
+{
+  "job_id": "287d8bdc65fd1effd725d166a36996e015b1aeca920f335c8984655d772446a1",
+  "candidate_id": "D0037",
+  "kind": "trace-llm",
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+  ],
+  "prompt_sha256": "8152dd4e51409991e375c56f31d5bb9b23d51bfa6c292ef7a51edb45a9d0300d",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795779697.1827953,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"verdict\":\"preserved\",\"behavior_verdict\":\"preserved\",\"intent_verdict\":\"preserved\",\"reason\":\"All 22 assessed inputs are dense-mode abs cases. Recorded source and target outputs match for every input (including complex magnitudes, float16/32/64, and shared-ref cases). The adapter converts arrays per framework, invokes tf.math.abs vs torch.abs, and compares via value_test with the recorded oracle settings. No sparse or gradient paths are exercised in this batch, and unadapted frontend modes are out of scope. No target test failure or intent loss is evident from the supplied observations.\",\"input_indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7683,
+      "completion_tokens": 176,
+      "total_tokens": 7859
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "verdict": "preserved",
+    "behavior_verdict": "preserved",
+    "intent_verdict": "preserved",
+    "reason": "All 22 assessed inputs are dense-mode abs cases. Recorded source and target outputs match for every input (including complex magnitudes, float16/32/64, and shared-ref cases). The adapter converts arrays per framework, invokes tf.math.abs vs torch.abs, and compares via value_test with the recorded oracle settings. No sparse or gradient paths are exercised in this batch, and unadapted frontend modes are out of scope. No target test failure or intent loss is evident from the supplied observations.",
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ]
+  },
+  "seconds": 1.729
+}

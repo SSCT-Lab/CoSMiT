@@ -1,0 +1,39 @@
+{
+  "job_id": "6e1882764a287e0af566c339396579f9ddb5f2a5917be0434a2fc69f46f2037b",
+  "candidate_id": "D0050",
+  "kind": "intenttester-source-tdl",
+  "input_indices": [
+    46
+  ],
+  "prompt_sha256": "764fd542dcd27a754ed1644dec50c179a43c431462e453a4b19043e486477cb1",
+  "attempt": 1,
+  "status": "completed",
+  "started_unix": 1795783302.4457045,
+  "response": {
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "reasoning_content": "",
+          "content": "{\"valid\":true,\"reason\":\"TDL matches the adapter: input 46 is the only batch index, and value_test(test_dtypes=True) enforces dtype, shape, and value comparison with the listed rtol/atol. The scope correctly excludes unimplemented frontend modes.\",\"input_indices\":[46]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 12392,
+      "completion_tokens": 66,
+      "total_tokens": 12458
+    },
+    "transport": "openai-compatible-sse"
+  },
+  "parsed": {
+    "valid": true,
+    "reason": "TDL matches the adapter: input 46 is the only batch index, and value_test(test_dtypes=True) enforces dtype, shape, and value comparison with the listed rtol/atol. The scope correctly excludes unimplemented frontend modes.",
+    "input_indices": [
+      46
+    ]
+  },
+  "seconds": 0.897
+}
