@@ -1,0 +1,40 @@
+{
+  "candidate_id": "review-c2a70d81abff20d71679ccf6",
+  "source_case_id": "pttf-aaa5971a51851adc",
+  "source_api": "torch.nn.functional.dropout",
+  "direction": "pytorch-to-tensorflow",
+  "source_framework": "torch",
+  "target_framework": "tensorflow",
+  "generator": "dllens",
+  "program_stages": [
+    "final"
+  ],
+  "upstream_commit": "7f5c2d46a70d9ff96d1ce4cb2f49e18bd935662f",
+  "programs": {
+    "source": {
+      "path": "local-sources/review-c2a70d81abff20d71679ccf6/source.py",
+      "sha256": "b243102315d2926ad123954000f3030b86398d52cc054b368436b168ddb19ab7"
+    },
+    "target": {
+      "path": "local-sources/review-c2a70d81abff20d71679ccf6/target.py",
+      "sha256": "675d6901c8fbe8abe04f2018d4525f284915b1d31252000665baff4ed15471a9"
+    }
+  },
+  "worker": "experiments.code.shared.reverse.worker",
+  "input_count": 1,
+  "source_checks": {
+    "assert_lines": [],
+    "possible_checker_calls": []
+  },
+  "target_checks": {
+    "assert_lines": [],
+    "possible_checker_calls": []
+  },
+  "intent_obligations": [],
+  "intent_status": "source-test-obligations-not-registered",
+  "reference_labels": {
+    "behavior": null,
+    "intent": null
+  },
+  "review_note": "跨库随机掩码可能不同，应核查概率、缩放和训练模式"
+}

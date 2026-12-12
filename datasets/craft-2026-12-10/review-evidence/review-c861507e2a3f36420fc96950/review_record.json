@@ -1,0 +1,116 @@
+{
+  "stages": [
+    "final"
+  ],
+  "material_sha256": "473fb75b180a30a381a8e039d6575b75bad7966d2987a28106894ee9b5b55cc7",
+  "schema_version": 1,
+  "review_id": "c861507e2a3f36420fc96950",
+  "case_id": "pttf-d19731cdf01eeca5",
+  "method": "mirrorfuzz",
+  "executable": true,
+  "audit_required": true,
+  "label": "uncertain",
+  "review_status": "agreed",
+  "source_api": "torch.logdet",
+  "source_file": null,
+  "source_description": "",
+  "original_case": {},
+  "tags": [],
+  "source_code_path": "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-d19731cdf01eeca5/source.py",
+  "inputs_path": "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-d19731cdf01eeca5/inputs.npz",
+  "source_preflight": {
+    "status": "eligible",
+    "executable": true
+  },
+  "target_code_path": "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/mirrorfuzz/cases/pttf-d19731cdf01eeca5/attempt_2/target/target.py",
+  "trace_path": "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/mirrorfuzz/cases/pttf-d19731cdf01eeca5/attempt_2/target/trace.json",
+  "execution_path": null,
+  "method_target_api": null,
+  "actual_core_calls": [],
+  "actual_operations": [
+    "Cholesky",
+    "MatrixDiagPartV3",
+    "Log",
+    "Sum",
+    "Mul"
+  ],
+  "tensor_evidence_count": 0,
+  "automatic_notes": [
+    "No method-supplied core API call observed; inspect equivalent composition or missing core operation.",
+    "No tensor evidence captured; semantic preservation needs additional evidence."
+  ],
+  "checklist": {
+    "core_operation": "uncertain",
+    "tensor_data_and_structure": "pass",
+    "parameters": "pass",
+    "boundary_condition": "uncertain",
+    "property_assertions": "not_applicable",
+    "no_bypass": "pass"
+  },
+  "reviewers": [
+    {
+      "review_id": "c861507e2a3f36420fc96950",
+      "reviewer": "reviewer_A",
+      "reviewer_kind": "independent_agent",
+      "label": "uncertain",
+      "checklist": {
+        "core_operation": "uncertain",
+        "tensor_data_and_structure": "pass",
+        "parameters": "pass",
+        "boundary_condition": "uncertain",
+        "property_assertions": "not_applicable",
+        "no_bypass": "pass"
+      },
+      "rationale": "源9个1x1矩阵中一项为负，另8项为正；目标 TF logdet 的 Cholesky 实现只明确支持正定矩阵，正项公式正确，但负项域外行为缺少可确认的语义证据。 冻结源没有额外属性断言。",
+      "evidence_paths": [
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-d19731cdf01eeca5/source.py",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-d19731cdf01eeca5/frozen_case.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-d19731cdf01eeca5/inputs.npz",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/mirrorfuzz/cases/pttf-d19731cdf01eeca5/attempt_2/target/target.py",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/mirrorfuzz/cases/pttf-d19731cdf01eeca5/attempt_2/target/execution.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/mirrorfuzz/cases/pttf-d19731cdf01eeca5/attempt_2/target/trace.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/experiments/code/shared/reverse/worker.py",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-d19731cdf01eeca5/outputs.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/.venv-fixed700/lib/python3.10/site-packages/tensorflow/python/ops/linalg/linalg_impl.py"
+      ]
+    },
+    {
+      "review_id": "c861507e2a3f36420fc96950",
+      "reviewer": "reviewer_B",
+      "reviewer_kind": "independent_agent",
+      "label": "uncertain",
+      "checklist": {
+        "core_operation": "uncertain",
+        "tensor_data_and_structure": "pass",
+        "parameters": "pass",
+        "boundary_condition": "uncertain",
+        "property_assertions": "not_applicable",
+        "no_bypass": "pass"
+      },
+      "rationale": "冻结float64[3,3,1,1]中8个正元素和1个负元素；正1×1的2log(sqrt(x))等价源logdet，但负元素越出TF logdet正定支持域。材料未给失败Cholesky语义契约，不能用可能相同NaN推定该边界保持。",
+      "evidence_paths": [
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-d19731cdf01eeca5/source.py",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-d19731cdf01eeca5/frozen_case.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-d19731cdf01eeca5/inputs.npz",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/mirrorfuzz/cases/pttf-d19731cdf01eeca5/attempt_2/target/target.py",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/mirrorfuzz/cases/pttf-d19731cdf01eeca5/attempt_2/target/execution.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/mirrorfuzz/cases/pttf-d19731cdf01eeca5/attempt_2/target/trace.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/experiments/code/shared/reverse/worker.py",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/.venv-fixed700/lib/python3.10/site-packages/tensorflow/python/ops/linalg/linalg_impl.py"
+      ]
+    }
+  ],
+  "rationale": "源9个1x1矩阵中一项为负，另8项为正；目标 TF logdet 的 Cholesky 实现只明确支持正定矩阵，正项公式正确，但负项域外行为缺少可确认的语义证据。 冻结源没有额外属性断言。",
+  "evidence_paths": [
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/.venv-fixed700/lib/python3.10/site-packages/tensorflow/python/ops/linalg/linalg_impl.py",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-d19731cdf01eeca5/frozen_case.json",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-d19731cdf01eeca5/inputs.npz",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-d19731cdf01eeca5/outputs.json",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-d19731cdf01eeca5/source.py",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/mirrorfuzz/cases/pttf-d19731cdf01eeca5/attempt_2/target/execution.json",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/mirrorfuzz/cases/pttf-d19731cdf01eeca5/attempt_2/target/target.py",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/mirrorfuzz/cases/pttf-d19731cdf01eeca5/attempt_2/target/trace.json",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/experiments/code/shared/reverse/worker.py"
+  ],
+  "counts_as_preserved": false
+}

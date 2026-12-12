@@ -1,0 +1,14 @@
+{
+  "version": "craft-paired-unified-v1",
+  "path_base": "CRAFT dataset root",
+  "upstream_commit": "7f5c2d46a70d9ff96d1ce4cb2f49e18bd935662f",
+  "mapping_lead_sources": [
+    "component/data/pt_tf_mapping_mul.csv",
+    "tf_pt_test/data/tf_pt_mapping_validated.csv"
+  ],
+  "controlled_pairing_rule": "explicit API correspondence and same tensor arity; align registered literal controls",
+  "input_selection": "one upstream source case per directional pair; no numeric output used to choose peers",
+  "execution_contract": "paired_runtime.py dispatches original programs on the same array keys and declared input dtypes",
+  "numeric_reference_policy": "source output measured on frozen input; target output stays in execution records",
+  "evaluation": "behavior diagnostic; test intent and formal gold require independent evidence"
+}

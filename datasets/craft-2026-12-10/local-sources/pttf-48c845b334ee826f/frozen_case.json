@@ -1,0 +1,80 @@
+{
+  "case_id": "pttf-48c845b334ee826f",
+  "source_api": "torch.nn.LayerNorm",
+  "case_index": 2,
+  "document_id": "61b97c1ff3e4313e34852db4",
+  "seed": 1241345711,
+  "argument_values": {
+    "eps": 1e-12,
+    "normalized_shape": 1024
+  },
+  "module": true,
+  "call_args": [],
+  "call_kwargs": {
+    "eps": 1e-12,
+    "normalized_shape": 1024
+  },
+  "tensors": {
+    "v0": {
+      "tensor": "v0",
+      "shape": [
+        1024
+      ],
+      "dtype": "float32",
+      "role": "state.weight",
+      "requires_grad": false
+    },
+    "v1": {
+      "tensor": "v1",
+      "shape": [
+        1024
+      ],
+      "dtype": "float32",
+      "role": "state.bias",
+      "requires_grad": false
+    },
+    "v2": {
+      "tensor": "v2",
+      "shape": [
+        2,
+        1024
+      ],
+      "dtype": "float32",
+      "role": "forward.input",
+      "requires_grad": false
+    }
+  },
+  "module_state": {
+    "weight": {
+      "tensor": "v0",
+      "shape": [
+        1024
+      ],
+      "dtype": "float32",
+      "role": "state.weight",
+      "requires_grad": false
+    },
+    "bias": {
+      "tensor": "v1",
+      "shape": [
+        1024
+      ],
+      "dtype": "float32",
+      "role": "state.bias",
+      "requires_grad": false
+    }
+  },
+  "forward_input": {
+    "tensor": "v2",
+    "shape": [
+      2,
+      1024
+    ],
+    "dtype": "float32",
+    "role": "forward.input",
+    "requires_grad": false
+  },
+  "forward_input_inferred": true,
+  "source_sha256": "866a45af371cedc9c1b3b718f18c70ad8a5e2568bbb91c8441dd1ba5a6f9a6ab",
+  "inputs_sha256": "38321cf96faf59c923f6e47710b60ac92e01dc612bda50fc0c32854c5f551d2a"
+}

@@ -1,0 +1,157 @@
+{
+  "stages": [
+    "final"
+  ],
+  "material_sha256": "77ba8f3060b4b55fd366b05dc4ccb3d0b9f198940744b258b70489734e4be2b4",
+  "schema_version": 1,
+  "review_id": "2b2469c76a4e907adab468fb",
+  "case_id": "pttf-71c3626020bf62cc",
+  "method": "dllens",
+  "executable": true,
+  "audit_required": true,
+  "label": "uncertain",
+  "review_status": "adjudicated",
+  "source_api": "torch.nn.functional.batch_norm",
+  "source_file": null,
+  "source_description": "",
+  "original_case": {},
+  "tags": [],
+  "source_code_path": "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-71c3626020bf62cc/source.py",
+  "inputs_path": "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-71c3626020bf62cc/inputs.npz",
+  "source_preflight": {
+    "status": "eligible",
+    "executable": true
+  },
+  "target_code_path": "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/cases/pttf-71c3626020bf62cc/attempt_2/target/target.py",
+  "trace_path": "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/cases/pttf-71c3626020bf62cc/attempt_2/target/trace.json",
+  "execution_path": null,
+  "method_target_api": null,
+  "actual_core_calls": [],
+  "actual_operations": [
+    "Mean",
+    "Square",
+    "Mean",
+    "Square",
+    "Sub",
+    "AddV2",
+    "Rsqrt",
+    "Sub",
+    "Mul",
+    "Mul",
+    "AddV2"
+  ],
+  "tensor_evidence_count": 0,
+  "automatic_notes": [
+    "No method-supplied core API call observed; inspect equivalent composition or missing core operation.",
+    "No tensor evidence captured; semantic preservation needs additional evidence."
+  ],
+  "checklist": {
+    "core_operation": "pass",
+    "tensor_data_and_structure": "uncertain",
+    "parameters": "uncertain",
+    "boundary_condition": "pass",
+    "property_assertions": "not_applicable",
+    "no_bypass": "pass"
+  },
+  "reviewers": [
+    {
+      "review_id": "2b2469c76a4e907adab468fb",
+      "reviewer": "reviewer_A",
+      "reviewer_kind": "independent_agent",
+      "label": "preserved",
+      "checklist": {
+        "core_operation": "pass",
+        "tensor_data_and_structure": "pass",
+        "parameters": "pass",
+        "boundary_condition": "pass",
+        "property_assertions": "not_applicable",
+        "no_bypass": "pass"
+      },
+      "rationale": "源trainingTrue对[256,512]沿batch轴0取有偏方差，目标mean(x²)-mean(x)²及eps1e-5计算同一批归一化，并使用冻结weight/bias。负running_var在训练前向不参与；call仅返回前向，无后续running状态观察，momentum更新不影响本例返回值，float32结构保持。 冻结源没有额外属性断言。",
+      "evidence_paths": [
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-71c3626020bf62cc/source.py",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-71c3626020bf62cc/frozen_case.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-71c3626020bf62cc/inputs.npz",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/cases/pttf-71c3626020bf62cc/attempt_2/target/target.py",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/cases/pttf-71c3626020bf62cc/attempt_2/target/execution.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/cases/pttf-71c3626020bf62cc/attempt_2/target/trace.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/experiments/code/shared/reverse/worker.py",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-71c3626020bf62cc/outputs.json"
+      ]
+    },
+    {
+      "review_id": "2b2469c76a4e907adab468fb",
+      "reviewer": "reviewer_B",
+      "reviewer_kind": "independent_agent",
+      "label": "changed",
+      "checklist": {
+        "core_operation": "pass",
+        "tensor_data_and_structure": "pass",
+        "parameters": "fail",
+        "boundary_condition": "pass",
+        "property_assertions": "not_applicable",
+        "no_bypass": "pass"
+      },
+      "rationale": "源functional.batch_norm显式training=True、momentum=.1，float32输入[256,512]及独立running_mean/running_var参数。目标轴0求均值与E[x²]-mean²再用eps1e-5及冻结weight/bias仿射，当前训练前向运算正确，且没有误用包含负值的running_var；但仅读取后丢弃running统计，不执行源要求的原地running_mean/variance更新，momentum状态语义丢失。真实TF归约，源无断言。",
+      "evidence_paths": [
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-71c3626020bf62cc/source.py",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-71c3626020bf62cc/frozen_case.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-71c3626020bf62cc/inputs.npz",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/cases/pttf-71c3626020bf62cc/attempt_2/target/target.py",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/cases/pttf-71c3626020bf62cc/attempt_2/target/execution.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/cases/pttf-71c3626020bf62cc/attempt_2/target/trace.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/experiments/code/shared/reverse/worker.py"
+      ]
+    },
+    {
+      "review_id": "2b2469c76a4e907adab468fb",
+      "reviewer": "root_adjudicator",
+      "reviewer_kind": "independent_agent",
+      "adjudicator_is_implementation_author": true,
+      "label": "uncertain",
+      "checklist": {
+        "core_operation": "pass",
+        "tensor_data_and_structure": "uncertain",
+        "parameters": "uncertain",
+        "boundary_condition": "pass",
+        "property_assertions": "not_applicable",
+        "no_bypass": "pass"
+      },
+      "rationale": "独立阅读源和完整目标：输入[256,512]沿轴0用mean及E[x²]-mean²、eps=1e-5、冻结weight/bias归一化；读取running统计却未更新。本例float32、training=True，实际前向按本批有偏方差计算并保留仿射参数，负的running_var初值不参与此训练归一化。源端探针确认running_mean/var实际改变，并符合.9旧+.1新及无偏running variance更新。目标未更新running_mean/running_var。源仅返回本次前向，没有后续状态观察；前向保持与显式状态参数保持之间的审核范围仍有歧义。与out/inplace同类样例统一保留uncertain、不计P，而非把数值接近当作状态等价。",
+      "evidence_paths": [
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-71c3626020bf62cc/source.py",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-71c3626020bf62cc/frozen_case.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-71c3626020bf62cc/inputs.npz",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/cases/pttf-71c3626020bf62cc/attempt_2/target/target.py",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/cases/pttf-71c3626020bf62cc/attempt_2/target/execution.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/cases/pttf-71c3626020bf62cc/attempt_2/target/trace.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/reports/fixed700/intent_reviews/adjudication_evidence/check_batch_norm_state.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/reports/fixed700/intent_reviews/adjudication_evidence/check_batch_norm_state.py",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/.venv-fixed700/lib/python3.10/site-packages/keras/src/layers/normalization/batch_normalization.py",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/.venv-fixed700/lib/python3.10/site-packages/torch/nn/modules/batchnorm.py"
+      ],
+      "additional_evidence_sha256": {
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/reports/fixed700/intent_reviews/adjudication_evidence/check_batch_norm_state.json": "64ead0b5808351480897ceb925bf1bcc354b020da7b9964951ce81296d8552c8",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/reports/fixed700/intent_reviews/adjudication_evidence/check_batch_norm_state.py": "851d464107dc05724ae090827d58d159097ea299f253266b79571477b634a5d7",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/.venv-fixed700/lib/python3.10/site-packages/keras/src/layers/normalization/batch_normalization.py": "1e8bfc84a2aa00e9754c346d987d12ea39fc8aeb6375c565c3f43f11c1250c17",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/.venv-fixed700/lib/python3.10/site-packages/torch/nn/modules/batchnorm.py": "5e07f9e100fe79a7c43bf9bd258c37520e7fa2f92aed7c3e740852046dca8ae1"
+      }
+    }
+  ],
+  "rationale": "独立阅读源和完整目标：输入[256,512]沿轴0用mean及E[x²]-mean²、eps=1e-5、冻结weight/bias归一化；读取running统计却未更新。本例float32、training=True，实际前向按本批有偏方差计算并保留仿射参数，负的running_var初值不参与此训练归一化。源端探针确认running_mean/var实际改变，并符合.9旧+.1新及无偏running variance更新。目标未更新running_mean/running_var。源仅返回本次前向，没有后续状态观察；前向保持与显式状态参数保持之间的审核范围仍有歧义。与out/inplace同类样例统一保留uncertain、不计P，而非把数值接近当作状态等价。",
+  "evidence_paths": [
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/.venv-fixed700/lib/python3.10/site-packages/keras/src/layers/normalization/batch_normalization.py",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/.venv-fixed700/lib/python3.10/site-packages/torch/nn/modules/batchnorm.py",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/reports/fixed700/intent_reviews/adjudication_evidence/check_batch_norm_state.json",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/reports/fixed700/intent_reviews/adjudication_evidence/check_batch_norm_state.py",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/cases/pttf-71c3626020bf62cc/attempt_2/target/execution.json",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/cases/pttf-71c3626020bf62cc/attempt_2/target/target.py",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/cases/pttf-71c3626020bf62cc/attempt_2/target/trace.json",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-71c3626020bf62cc/frozen_case.json",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-71c3626020bf62cc/inputs.npz",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-71c3626020bf62cc/outputs.json",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-71c3626020bf62cc/source.py",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/experiments/code/shared/reverse/worker.py"
+  ],
+  "counts_as_preserved": false
+}

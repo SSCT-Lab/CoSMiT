@@ -1,0 +1,47 @@
+[
+  {
+    "input_index": 0,
+    "arguments": {
+      "frozen_arrays": {
+        "path": "local-sources/tfpt-f8fc7aabc381777a/source.npz",
+        "sha256": "04c13b3fc0d59fec00225b42579f3474fb92e9507725fcf6b8a342cdb4005928"
+      },
+      "frozen_invocation": {
+        "path": "local-sources/tfpt-f8fc7aabc381777a/frozen_case.json",
+        "sha256": "8cf22c70db22cea3fc0d9f6a8b3ad425116fa44629f833c88f7b6a86f12351e5"
+      },
+      "dtypes": [
+        "float32"
+      ],
+      "control_values": [
+        -2
+      ],
+      "slots": {
+        "source": [
+          "input_0"
+        ],
+        "target": [
+          "v0"
+        ]
+      },
+      "target_control_overrides": [
+        {
+          "name": "dim",
+          "old": 1,
+          "new": -2,
+          "position": 1,
+          "originally_keyword": true
+        }
+      ]
+    },
+    "changes": [
+      "Bind both native programs to the original source arrays and declared source dtypes.",
+      "Rebind only the recorded corresponding target parameters."
+    ],
+    "oracle_settings": {
+      "purpose": "positional numeric diagnosis",
+      "atol": 1e-05,
+      "rtol": 1e-05
+    }
+  }
+]

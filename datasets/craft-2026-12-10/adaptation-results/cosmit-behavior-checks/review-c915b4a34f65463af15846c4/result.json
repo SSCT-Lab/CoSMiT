@@ -1,0 +1,230 @@
+{
+  "property_id": "fixed-input/requested-stride",
+  "candidate_id": "review-c915b4a34f65463af15846c4",
+  "origin": "upstream review package/mirrorfuzz",
+  "candidate_code_sha256": "d5facdd31e9ffb65e2c65b5273054679e03f3a8de8ee4e56434fa2cc8b2e9f12",
+  "evidence_state": "refuted",
+  "executions": 3,
+  "budget": 3,
+  "confirmation_count": 2,
+  "witness": {
+    "input_index": 0,
+    "frozen_invocation": {
+      "path": "local-sources/review-c915b4a34f65463af15846c4/frozen_case.json",
+      "sha256": "e31a29bb79ad3abc24c2b5bdbf0610b502ffc64e8adc9b2f8b97b8599c9d8e19"
+    },
+    "fixture_arrays": [
+      {
+        "path": "local-sources/review-c915b4a34f65463af15846c4/inputs.npz",
+        "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+      }
+    ]
+  },
+  "failed_clause": "requested-stride",
+  "root_cause": "undetermined",
+  "target_binding": "registered-target-operation",
+  "scope": "recorded inputs only; no domain-wide certificate",
+  "seconds": 14.25113119930029,
+  "traces": [
+    {
+      "input": {
+        "input_index": 0,
+        "frozen_invocation": {
+          "path": "local-sources/review-c915b4a34f65463af15846c4/frozen_case.json",
+          "sha256": "e31a29bb79ad3abc24c2b5bdbf0610b502ffc64e8adc9b2f8b97b8599c9d8e19"
+        },
+        "fixture_arrays": [
+          {
+            "path": "local-sources/review-c915b4a34f65463af15846c4/inputs.npz",
+            "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+          }
+        ]
+      },
+      "clause_id": "requested-stride",
+      "source": {
+        "value": [
+          1,
+          2
+        ],
+        "dtype": null,
+        "shape": null,
+        "error": null,
+        "infrastructure_error": false
+      },
+      "target": {
+        "value": null,
+        "dtype": null,
+        "shape": null,
+        "error": null,
+        "infrastructure_error": false
+      },
+      "outcome": "violation",
+      "seconds": 4.821952799800783,
+      "phase": "search"
+    },
+    {
+      "input": {
+        "input_index": 0,
+        "frozen_invocation": {
+          "path": "local-sources/review-c915b4a34f65463af15846c4/frozen_case.json",
+          "sha256": "e31a29bb79ad3abc24c2b5bdbf0610b502ffc64e8adc9b2f8b97b8599c9d8e19"
+        },
+        "fixture_arrays": [
+          {
+            "path": "local-sources/review-c915b4a34f65463af15846c4/inputs.npz",
+            "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+          }
+        ]
+      },
+      "clause_id": "requested-stride",
+      "source": {
+        "value": [
+          1,
+          2
+        ],
+        "dtype": null,
+        "shape": null,
+        "error": null,
+        "infrastructure_error": false
+      },
+      "target": {
+        "value": null,
+        "dtype": null,
+        "shape": null,
+        "error": null,
+        "infrastructure_error": false
+      },
+      "outcome": "violation",
+      "seconds": 4.680066299624741,
+      "phase": "confirm"
+    },
+    {
+      "input": {
+        "input_index": 0,
+        "frozen_invocation": {
+          "path": "local-sources/review-c915b4a34f65463af15846c4/frozen_case.json",
+          "sha256": "e31a29bb79ad3abc24c2b5bdbf0610b502ffc64e8adc9b2f8b97b8599c9d8e19"
+        },
+        "fixture_arrays": [
+          {
+            "path": "local-sources/review-c915b4a34f65463af15846c4/inputs.npz",
+            "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+          }
+        ]
+      },
+      "clause_id": "requested-stride",
+      "source": {
+        "value": [
+          1,
+          2
+        ],
+        "dtype": null,
+        "shape": null,
+        "error": null,
+        "infrastructure_error": false
+      },
+      "target": {
+        "value": null,
+        "dtype": null,
+        "shape": null,
+        "error": null,
+        "infrastructure_error": false
+      },
+      "outcome": "violation",
+      "seconds": 4.749112099874765,
+      "phase": "confirm"
+    }
+  ],
+  "source_api": "torch.empty_strided",
+  "source_case_id": "pttf-ab85e3bb64a1ffea",
+  "generator": "mirrorfuzz",
+  "direction": "pytorch-to-tensorflow",
+  "side_runs": {
+    "source": 3,
+    "target": 3
+  },
+  "expected_source_value": [
+    1,
+    2
+  ],
+  "metadata_checks": {
+    "shape": {
+      "input": {
+        "input_index": 0,
+        "frozen_invocation": {
+          "path": "local-sources/review-c915b4a34f65463af15846c4/frozen_case.json",
+          "sha256": "e31a29bb79ad3abc24c2b5bdbf0610b502ffc64e8adc9b2f8b97b8599c9d8e19"
+        },
+        "fixture_arrays": [
+          {
+            "path": "local-sources/review-c915b4a34f65463af15846c4/inputs.npz",
+            "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+          }
+        ]
+      },
+      "clause_id": "return-shape",
+      "source": {
+        "value": null,
+        "dtype": "float32",
+        "shape": [
+          2,
+          3
+        ],
+        "error": null,
+        "infrastructure_error": false
+      },
+      "target": {
+        "value": null,
+        "dtype": "float32",
+        "shape": [
+          2,
+          3
+        ],
+        "error": null,
+        "infrastructure_error": false
+      },
+      "outcome": "pass",
+      "seconds": 8.330028504133224e-05
+    },
+    "dtype": {
+      "input": {
+        "input_index": 0,
+        "frozen_invocation": {
+          "path": "local-sources/review-c915b4a34f65463af15846c4/frozen_case.json",
+          "sha256": "e31a29bb79ad3abc24c2b5bdbf0610b502ffc64e8adc9b2f8b97b8599c9d8e19"
+        },
+        "fixture_arrays": [
+          {
+            "path": "local-sources/review-c915b4a34f65463af15846c4/inputs.npz",
+            "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+          }
+        ]
+      },
+      "clause_id": "return-dtype",
+      "source": {
+        "value": null,
+        "dtype": "float32",
+        "shape": [
+          2,
+          3
+        ],
+        "error": null,
+        "infrastructure_error": false
+      },
+      "target": {
+        "value": null,
+        "dtype": "float32",
+        "shape": [
+          2,
+          3
+        ],
+        "error": null,
+        "infrastructure_error": false
+      },
+      "outcome": "pass",
+      "seconds": 6.149988621473312e-05
+    }
+  },
+  "evidence_scope": "manually registered API behavior on the frozen input",
+  "intent_state": "undetermined"
+}

@@ -1,0 +1,96 @@
+{
+  "case_id": "pttf-e5193eb19b187fc6",
+  "source_api": "torch.nn.BatchNorm1d",
+  "case_index": 1,
+  "document_id": "61b97c20f3e4313e34852eb8",
+  "seed": 3863898029,
+  "argument_values": {
+    "affine": false,
+    "num_features": 128
+  },
+  "module": true,
+  "call_args": [],
+  "call_kwargs": {
+    "affine": false,
+    "num_features": 128
+  },
+  "tensors": {
+    "v0": {
+      "tensor": "v0",
+      "shape": [
+        128
+      ],
+      "dtype": "float32",
+      "role": "state.running_mean",
+      "requires_grad": false
+    },
+    "v1": {
+      "tensor": "v1",
+      "shape": [
+        128
+      ],
+      "dtype": "float32",
+      "role": "state.running_var",
+      "requires_grad": false
+    },
+    "v2": {
+      "tensor": "v2",
+      "shape": [],
+      "dtype": "int64",
+      "role": "state.num_batches_tracked",
+      "requires_grad": false
+    },
+    "v3": {
+      "tensor": "v3",
+      "shape": [
+        2,
+        128,
+        8
+      ],
+      "dtype": "float32",
+      "role": "forward.input",
+      "requires_grad": false
+    }
+  },
+  "module_state": {
+    "running_mean": {
+      "tensor": "v0",
+      "shape": [
+        128
+      ],
+      "dtype": "float32",
+      "role": "state.running_mean",
+      "requires_grad": false
+    },
+    "running_var": {
+      "tensor": "v1",
+      "shape": [
+        128
+      ],
+      "dtype": "float32",
+      "role": "state.running_var",
+      "requires_grad": false
+    },
+    "num_batches_tracked": {
+      "tensor": "v2",
+      "shape": [],
+      "dtype": "int64",
+      "role": "state.num_batches_tracked",
+      "requires_grad": false
+    }
+  },
+  "forward_input": {
+    "tensor": "v3",
+    "shape": [
+      2,
+      128,
+      8
+    ],
+    "dtype": "float32",
+    "role": "forward.input",
+    "requires_grad": false
+  },
+  "forward_input_inferred": true,
+  "source_sha256": "aa8734edd249284c9c80117bb61f48c6128361f94e26e53b9b7f6d46d1c82a82",
+  "inputs_sha256": "40a17a48a61eae8f0899ebc85c4575a9fa70d6e1a2ffb6f0e8276cab386193ae"
+}

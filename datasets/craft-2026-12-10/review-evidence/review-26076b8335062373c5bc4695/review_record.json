@@ -1,0 +1,145 @@
+{
+  "stages": [
+    "final"
+  ],
+  "material_sha256": "a0b9b8657b73061c10549393de6ca69f04525e0b00138b9280e2f413f556bb9c",
+  "schema_version": 1,
+  "review_id": "26076b8335062373c5bc4695",
+  "case_id": "pttf-6c60482d18546c9a",
+  "method": "dllens",
+  "executable": true,
+  "audit_required": true,
+  "label": "uncertain",
+  "review_status": "adjudicated",
+  "source_api": "torch.chain_matmul",
+  "source_file": null,
+  "source_description": "",
+  "original_case": {},
+  "tags": [],
+  "source_code_path": "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-6c60482d18546c9a/source.py",
+  "inputs_path": "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-6c60482d18546c9a/inputs.npz",
+  "source_preflight": {
+    "status": "eligible",
+    "executable": true
+  },
+  "target_code_path": "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/cases/pttf-6c60482d18546c9a/attempt_2/target/target.py",
+  "trace_path": "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/cases/pttf-6c60482d18546c9a/attempt_2/target/trace.json",
+  "execution_path": null,
+  "method_target_api": null,
+  "actual_core_calls": [],
+  "actual_operations": [
+    "Identity"
+  ],
+  "tensor_evidence_count": 0,
+  "automatic_notes": [
+    "No method-supplied core API call observed; inspect equivalent composition or missing core operation.",
+    "No tensor evidence captured; semantic preservation needs additional evidence."
+  ],
+  "checklist": {
+    "core_operation": "pass",
+    "tensor_data_and_structure": "uncertain",
+    "parameters": "uncertain",
+    "boundary_condition": "uncertain",
+    "property_assertions": "not_applicable",
+    "no_bypass": "pass"
+  },
+  "reviewers": [
+    {
+      "review_id": "26076b8335062373c5bc4695",
+      "reviewer": "reviewer_A",
+      "reviewer_kind": "independent_agent",
+      "label": "preserved",
+      "checklist": {
+        "core_operation": "pass",
+        "tensor_data_and_structure": "pass",
+        "parameters": "pass",
+        "boundary_condition": "not_applicable",
+        "property_assertions": "not_applicable",
+        "no_bypass": "pass"
+      },
+      "rationale": "源 chain_matmul 仅有一个矩阵参数 v0(float64[5,10])，本次前向返回该矩阵；目标 identity 保留其值和 shape。out=v1 是输出缓冲，源未在返回外观察其存储或后续状态。 冻结源没有额外属性断言。本例无另需裁定的特殊边界。",
+      "evidence_paths": [
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-6c60482d18546c9a/source.py",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-6c60482d18546c9a/frozen_case.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-6c60482d18546c9a/inputs.npz",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/cases/pttf-6c60482d18546c9a/attempt_2/target/target.py",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/cases/pttf-6c60482d18546c9a/attempt_2/target/execution.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/cases/pttf-6c60482d18546c9a/attempt_2/target/trace.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/experiments/code/shared/reverse/worker.py",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-6c60482d18546c9a/outputs.json"
+      ]
+    },
+    {
+      "review_id": "26076b8335062373c5bc4695",
+      "reviewer": "reviewer_B",
+      "reviewer_kind": "independent_agent",
+      "label": "changed",
+      "checklist": {
+        "core_operation": "pass",
+        "tensor_data_and_structure": "fail",
+        "parameters": "fail",
+        "boundary_condition": "pass",
+        "property_assertions": "not_applicable",
+        "no_bypass": "pass"
+      },
+      "rationale": "源chain_matmul只有float64[5,10]一矩阵，另有显式out=v1[10,15]。目标tf.identity(v0)保持返回数值，却加载v1后完全不用；对冻结源的状态核查确认result就是out，out被resize为[5,10]并改写。目标忽略显式out的状态/形状更新，不能只看相同返回数值放行。无源断言，Identity未绕过核心单矩阵语义。",
+      "evidence_paths": [
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-6c60482d18546c9a/source.py",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-6c60482d18546c9a/frozen_case.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-6c60482d18546c9a/inputs.npz",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/cases/pttf-6c60482d18546c9a/attempt_2/target/target.py",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/cases/pttf-6c60482d18546c9a/attempt_2/target/execution.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/cases/pttf-6c60482d18546c9a/attempt_2/target/trace.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/experiments/code/shared/reverse/worker.py",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/work/fixed700/reviewer_B/check_out_parameter.py",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/work/fixed700/reviewer_B/out_parameter_evidence.json"
+      ]
+    },
+    {
+      "review_id": "26076b8335062373c5bc4695",
+      "reviewer": "root_adjudicator",
+      "reviewer_kind": "independent_agent",
+      "adjudicator_is_implementation_author": true,
+      "label": "uncertain",
+      "checklist": {
+        "core_operation": "pass",
+        "tensor_data_and_structure": "uncertain",
+        "parameters": "uncertain",
+        "boundary_condition": "uncertain",
+        "property_assertions": "not_applicable",
+        "no_bypass": "pass"
+      },
+      "rationale": "独立源端探针确认单矩阵 chain_matmul 的返回值等于 v0，但显式 out 从 [10, 15] 变为 [5, 10]、内容被写入，且 result 就是 out。目标 tf.identity(v0) 保留返回值/dtype/shape，未实现 out 写入。冻结源仅返回 result，没有检查缓冲区状态或别名；当前公开六维规范没有明确界定此种未被后续观察的 out 副作用是否属于必须迁移的核心测试意图。两份审核对这一范围有实质分歧，保留 uncertain，不把数值相同自动认定为 preserved，也不把范围歧义伪装成已证明 changed。",
+      "evidence_paths": [
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-6c60482d18546c9a/source.py",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-6c60482d18546c9a/frozen_case.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-6c60482d18546c9a/inputs.npz",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/cases/pttf-6c60482d18546c9a/attempt_2/target/target.py",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/cases/pttf-6c60482d18546c9a/attempt_2/target/execution.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/cases/pttf-6c60482d18546c9a/attempt_2/target/trace.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/reports/fixed700/intent_reviews/adjudication_evidence/check_chain_matmul_out.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/reports/fixed700/intent_reviews/adjudication_evidence/check_chain_matmul_out.py"
+      ],
+      "additional_evidence_sha256": {
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/reports/fixed700/intent_reviews/adjudication_evidence/check_chain_matmul_out.json": "f5bbb9f184c3c505dd318b6b44a284ce745491eb05781f1ea48232b5bb5aed47",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/reports/fixed700/intent_reviews/adjudication_evidence/check_chain_matmul_out.py": "45d195a83ef70e9f8668afd90f0f8c35ebf91ce44ec4eb8fc9d818481a5528df"
+      }
+    }
+  ],
+  "rationale": "独立源端探针确认单矩阵 chain_matmul 的返回值等于 v0，但显式 out 从 [10, 15] 变为 [5, 10]、内容被写入，且 result 就是 out。目标 tf.identity(v0) 保留返回值/dtype/shape，未实现 out 写入。冻结源仅返回 result，没有检查缓冲区状态或别名；当前公开六维规范没有明确界定此种未被后续观察的 out 副作用是否属于必须迁移的核心测试意图。两份审核对这一范围有实质分歧，保留 uncertain，不把数值相同自动认定为 preserved，也不把范围歧义伪装成已证明 changed。",
+  "evidence_paths": [
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/reports/fixed700/intent_reviews/adjudication_evidence/check_chain_matmul_out.json",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/reports/fixed700/intent_reviews/adjudication_evidence/check_chain_matmul_out.py",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/cases/pttf-6c60482d18546c9a/attempt_2/target/execution.json",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/cases/pttf-6c60482d18546c9a/attempt_2/target/target.py",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/cases/pttf-6c60482d18546c9a/attempt_2/target/trace.json",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-6c60482d18546c9a/frozen_case.json",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-6c60482d18546c9a/inputs.npz",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-6c60482d18546c9a/outputs.json",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-6c60482d18546c9a/source.py",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/work/fixed700/reviewer_B/check_out_parameter.py",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/work/fixed700/reviewer_B/out_parameter_evidence.json",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/experiments/code/shared/reverse/worker.py"
+  ],
+  "counts_as_preserved": false
+}

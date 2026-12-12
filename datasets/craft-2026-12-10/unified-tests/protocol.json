@@ -1,0 +1,28 @@
+{
+  "version": "craft-frozen-fixture-v1",
+  "path_base": "CRAFT dataset root",
+  "input_scope": "one unchanged frozen fixture per migrated program",
+  "oracle_source": {
+    "upstream_paths": [
+      "baselines/configs/fixed700.json",
+      "baselines/configs/fixed805.json"
+    ],
+    "implementation": "runtime/upstream/experiments/code/shared/numeric_oracle.py",
+    "atol": 1e-05,
+    "rtol": 1e-05,
+    "used_for_S_or_P": false
+  },
+  "intent_review_dimensions": [
+    "core_operation",
+    "tensor_data_and_structure",
+    "parameters",
+    "boundary_condition",
+    "property_assertions",
+    "no_bypass"
+  ],
+  "review_protocol_sources": [
+    "baselines/reports/fixed700/intent_reviews/REVIEW_PROTOCOL.md",
+    "baselines/reports/fixed805/intent_reviews/REVIEW_PROTOCOL.md"
+  ],
+  "reference_policy": "source runtime observation; no target outputs or review labels in input files"
+}

@@ -1,0 +1,66 @@
+{
+  "case_id": "pttf-8f0323c93560f54b",
+  "source_api": "torch.nn.Embedding",
+  "case_index": 1,
+  "document_id": "61b97c1ff3e4313e34852db8",
+  "seed": 2419608773,
+  "argument_values": {
+    "embedding_dim": 768,
+    "num_embeddings": 2,
+    "padding_idx": 0
+  },
+  "module": true,
+  "call_args": [],
+  "call_kwargs": {
+    "embedding_dim": 768,
+    "num_embeddings": 2,
+    "padding_idx": 0
+  },
+  "tensors": {
+    "v0": {
+      "tensor": "v0",
+      "shape": [
+        2,
+        768
+      ],
+      "dtype": "float32",
+      "role": "state.weight",
+      "requires_grad": false
+    },
+    "v1": {
+      "tensor": "v1",
+      "shape": [
+        2,
+        3
+      ],
+      "dtype": "int64",
+      "role": "forward.input",
+      "requires_grad": false
+    }
+  },
+  "module_state": {
+    "weight": {
+      "tensor": "v0",
+      "shape": [
+        2,
+        768
+      ],
+      "dtype": "float32",
+      "role": "state.weight",
+      "requires_grad": false
+    }
+  },
+  "forward_input": {
+    "tensor": "v1",
+    "shape": [
+      2,
+      3
+    ],
+    "dtype": "int64",
+    "role": "forward.input",
+    "requires_grad": false
+  },
+  "forward_input_inferred": true,
+  "source_sha256": "93c8cc474462ea0b1f4704d6885fc743ac7c0e698d52652f4de6e447ea4da87b",
+  "inputs_sha256": "4dacab965daa64b56f619e1d566c50d91b9f925dafdc0311ad9b03dfed61d212"
+}

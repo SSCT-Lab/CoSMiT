@@ -1,0 +1,40 @@
+{
+  "candidate_id": "review-4818490ba99f887224519985",
+  "source_case_id": "tfpt-c162001541840acb",
+  "source_api": "tf.linalg.lstsq",
+  "direction": "tensorflow-to-pytorch",
+  "source_framework": "tensorflow",
+  "target_framework": "torch",
+  "generator": "dllens",
+  "program_stages": [
+    "first"
+  ],
+  "upstream_commit": "7f5c2d46a70d9ff96d1ce4cb2f49e18bd935662f",
+  "programs": {
+    "source": {
+      "path": "local-sources/review-4818490ba99f887224519985/source.py",
+      "sha256": "74025290be37080b2f28c85f9fb50b6751b1960ebe10d434e6b5aba78689c3ea"
+    },
+    "target": {
+      "path": "local-sources/review-4818490ba99f887224519985/target.py",
+      "sha256": "7b97eb4ed69b39c764c99f43c96f6b5025c5fe745e8c857d11fca1566ba801d1"
+    }
+  },
+  "worker": "baselines.fixed805_worker",
+  "input_count": 1,
+  "source_checks": {
+    "assert_lines": [],
+    "possible_checker_calls": []
+  },
+  "target_checks": {
+    "assert_lines": [],
+    "possible_checker_calls": []
+  },
+  "intent_obligations": [],
+  "intent_status": "source-test-obligations-not-registered",
+  "reference_labels": {
+    "behavior": null,
+    "intent": null
+  },
+  "review_note": "核查 fast、正则化、求解方法和输入条件"
+}

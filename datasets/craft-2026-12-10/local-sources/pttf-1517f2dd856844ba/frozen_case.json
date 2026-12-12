@@ -1,0 +1,102 @@
+{
+  "case_id": "pttf-1517f2dd856844ba",
+  "source_api": "torch.nn.functional.binary_cross_entropy_with_logits",
+  "case_index": 1,
+  "document_id": "61b97c21f3e4313e34852f1a",
+  "seed": 374152153,
+  "argument_values": {
+    "input": {
+      "dtype": "torch.float32",
+      "shape": [
+        10,
+        64
+      ]
+    },
+    "pos_weight": {
+      "dtype": "torch.float32",
+      "shape": [
+        64
+      ]
+    },
+    "reduction": "mean",
+    "target": {
+      "dtype": "torch.float32",
+      "shape": [
+        10,
+        64
+      ]
+    },
+    "weight": null
+  },
+  "module": false,
+  "call_args": [],
+  "call_kwargs": {
+    "input": {
+      "tensor": "v0",
+      "shape": [
+        10,
+        64
+      ],
+      "dtype": "float32",
+      "role": "input",
+      "requires_grad": false
+    },
+    "pos_weight": {
+      "tensor": "v1",
+      "shape": [
+        64
+      ],
+      "dtype": "float32",
+      "role": "pos_weight",
+      "requires_grad": false
+    },
+    "reduction": "mean",
+    "target": {
+      "tensor": "v2",
+      "shape": [
+        10,
+        64
+      ],
+      "dtype": "float32",
+      "role": "target",
+      "requires_grad": false
+    },
+    "weight": null
+  },
+  "tensors": {
+    "v0": {
+      "tensor": "v0",
+      "shape": [
+        10,
+        64
+      ],
+      "dtype": "float32",
+      "role": "input",
+      "requires_grad": false
+    },
+    "v1": {
+      "tensor": "v1",
+      "shape": [
+        64
+      ],
+      "dtype": "float32",
+      "role": "pos_weight",
+      "requires_grad": false
+    },
+    "v2": {
+      "tensor": "v2",
+      "shape": [
+        10,
+        64
+      ],
+      "dtype": "float32",
+      "role": "target",
+      "requires_grad": false
+    }
+  },
+  "module_state": {},
+  "forward_input": null,
+  "forward_input_inferred": false,
+  "source_sha256": "8e3f615644dda95f7c39d7dde269c081534814061061732feb2e56ec84c9f122",
+  "inputs_sha256": "75dbda179f53570b23ce52f13d4e5a82045a05f488194948a6cbc8e9469edf3a"
+}

@@ -1,0 +1,124 @@
+{
+  "case_id": "pttf-71a715774a175fc3",
+  "source_api": "torch.nn.functional.conv1d",
+  "case_index": 0,
+  "document_id": "61b97c1ff3e4313e34852db3",
+  "seed": 1927036531,
+  "argument_values": {
+    "bias": {
+      "dtype": "torch.float32",
+      "shape": [
+        33
+      ]
+    },
+    "dilation": [
+      1
+    ],
+    "groups": 1,
+    "input": {
+      "dtype": "torch.float32",
+      "shape": [
+        20,
+        16,
+        50
+      ]
+    },
+    "padding": [
+      0
+    ],
+    "stride": [
+      2
+    ],
+    "weight": {
+      "dtype": "torch.float32",
+      "shape": [
+        33,
+        16,
+        3
+      ]
+    }
+  },
+  "module": false,
+  "call_args": [],
+  "call_kwargs": {
+    "bias": {
+      "tensor": "v0",
+      "shape": [
+        33
+      ],
+      "dtype": "float32",
+      "role": "bias",
+      "requires_grad": false
+    },
+    "dilation": [
+      1
+    ],
+    "groups": 1,
+    "input": {
+      "tensor": "v1",
+      "shape": [
+        20,
+        16,
+        50
+      ],
+      "dtype": "float32",
+      "role": "input",
+      "requires_grad": false
+    },
+    "padding": [
+      0
+    ],
+    "stride": [
+      2
+    ],
+    "weight": {
+      "tensor": "v2",
+      "shape": [
+        33,
+        16,
+        3
+      ],
+      "dtype": "float32",
+      "role": "weight",
+      "requires_grad": false
+    }
+  },
+  "tensors": {
+    "v0": {
+      "tensor": "v0",
+      "shape": [
+        33
+      ],
+      "dtype": "float32",
+      "role": "bias",
+      "requires_grad": false
+    },
+    "v1": {
+      "tensor": "v1",
+      "shape": [
+        20,
+        16,
+        50
+      ],
+      "dtype": "float32",
+      "role": "input",
+      "requires_grad": false
+    },
+    "v2": {
+      "tensor": "v2",
+      "shape": [
+        33,
+        16,
+        3
+      ],
+      "dtype": "float32",
+      "role": "weight",
+      "requires_grad": false
+    }
+  },
+  "module_state": {},
+  "forward_input": null,
+  "forward_input_inferred": false,
+  "source_sha256": "6aed3a3f3b7754424ab27bd515b66ad3252cc902e2e53b09fd6a9bb26bbe83a4",
+  "inputs_sha256": "6bff4640bebce0d3857294fa028126f7332674d8856668d531df326a6e35f79b"
+}

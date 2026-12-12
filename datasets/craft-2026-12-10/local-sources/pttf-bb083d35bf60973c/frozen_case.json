@@ -1,0 +1,96 @@
+{
+  "case_id": "pttf-bb083d35bf60973c",
+  "source_api": "torch.nn.BatchNorm1d",
+  "case_index": 0,
+  "document_id": "61b97c20f3e4313e34852eb8",
+  "seed": 3158140465,
+  "argument_values": {
+    "affine": false,
+    "num_features": 128
+  },
+  "module": true,
+  "call_args": [],
+  "call_kwargs": {
+    "affine": false,
+    "num_features": 128
+  },
+  "tensors": {
+    "v0": {
+      "tensor": "v0",
+      "shape": [
+        128
+      ],
+      "dtype": "float32",
+      "role": "state.running_mean",
+      "requires_grad": false
+    },
+    "v1": {
+      "tensor": "v1",
+      "shape": [
+        128
+      ],
+      "dtype": "float32",
+      "role": "state.running_var",
+      "requires_grad": false
+    },
+    "v2": {
+      "tensor": "v2",
+      "shape": [],
+      "dtype": "int64",
+      "role": "state.num_batches_tracked",
+      "requires_grad": false
+    },
+    "v3": {
+      "tensor": "v3",
+      "shape": [
+        2,
+        128,
+        8
+      ],
+      "dtype": "float32",
+      "role": "forward.input",
+      "requires_grad": false
+    }
+  },
+  "module_state": {
+    "running_mean": {
+      "tensor": "v0",
+      "shape": [
+        128
+      ],
+      "dtype": "float32",
+      "role": "state.running_mean",
+      "requires_grad": false
+    },
+    "running_var": {
+      "tensor": "v1",
+      "shape": [
+        128
+      ],
+      "dtype": "float32",
+      "role": "state.running_var",
+      "requires_grad": false
+    },
+    "num_batches_tracked": {
+      "tensor": "v2",
+      "shape": [],
+      "dtype": "int64",
+      "role": "state.num_batches_tracked",
+      "requires_grad": false
+    }
+  },
+  "forward_input": {
+    "tensor": "v3",
+    "shape": [
+      2,
+      128,
+      8
+    ],
+    "dtype": "float32",
+    "role": "forward.input",
+    "requires_grad": false
+  },
+  "forward_input_inferred": true,
+  "source_sha256": "2b80b93c07b76cda43dfd5b33de0ee411ae3e5b69229f414acde6abf438d8396",
+  "inputs_sha256": "d2340204c6b8155a4487aa9eef252bcf2defe210318fa84a85fe9bfe7882c455"
+}

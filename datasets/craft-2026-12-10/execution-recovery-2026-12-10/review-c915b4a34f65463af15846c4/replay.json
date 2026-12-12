@@ -1,0 +1,38 @@
+{
+  "case_id": "review-c915b4a34f65463af15846c4",
+  "source_case_id": "pttf-ab85e3bb64a1ffea",
+  "versions": {
+    "numpy": "2.1.3",
+    "torch": "2.9.1+cpu",
+    "tensorflow": "2.20.0"
+  },
+  "semantic_verdict": "not-assigned",
+  "model_calls": 0,
+  "source": {
+    "exit_code": 0,
+    "executed": true,
+    "seconds": 1.7767034000717103,
+    "trace": {
+      "executed": true,
+      "framework": "torch",
+      "operations": [
+        "aten.empty_strided.default"
+      ],
+      "output_structure": "Tensor"
+    }
+  },
+  "target": {
+    "exit_code": 0,
+    "executed": true,
+    "seconds": 3.24738089973107,
+    "trace": {
+      "executed": true,
+      "framework": "tf",
+      "operations": [
+        "Fill",
+        "OnesLike"
+      ],
+      "output_structure": "EagerTensor"
+    }
+  }
+}
