@@ -1,0 +1,10 @@
+旧包 D0062 意图复核原文节选。原文中的路径相对于旧包。
+
+、测试意图是否保持
+
+- 意图标签：**不保持（显式删除复数类别）**。
+- D0062-I01，保留的检查：共同浮点场景的数值、shape、dtype 检查保持；目标默认范围扩大，源范围经缩放约 [-18.18,18.18]。源 rtol=atol=1e-2，目标采用默认容差，float32/64 精度加强。
+- D0062-I02，遗漏的义务：源明确选择 float_and_complex，目标改为 float，删除复数输入类别；浮点范围扩大及精度加强不替代复数检查。
+- 依据：两端测试摘录；H/function_testing.py:784、:1163，H/assertions.py:4、:106，H/hypothesis_helpers/array_helpers.py:291、general_helpers.py:53。
+- 固定入口只传入 x，可选 out 配置不作为独立输出容器复用义务。
+

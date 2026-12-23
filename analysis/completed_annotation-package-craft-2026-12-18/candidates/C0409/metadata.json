@@ -1,0 +1,23 @@
+{
+  "candidate_id": "C0409",
+  "original_id": "review-2b2469c76a4e907adab468fb",
+  "source_api": "torch.nn.functional.batch_norm",
+  "target_calls": "tf.math.rsqrt + tf.reduce_mean + tf.square",
+  "source_case": "pttf-71c3626020bf62cc",
+  "cohort": "recovered-dllens-mirrorfuzz-review",
+  "direction": "pytorch-to-tensorflow",
+  "origin": "dllens 迁移程序",
+  "upstream_commit": "7f5c2d46a70d9ff96d1ce4cb2f49e18bd935662f",
+  "counterpart": null,
+  "programs": {
+    "source": {
+      "path": "local-sources/review-2b2469c76a4e907adab468fb/source.py",
+      "sha256": "e44bfa944241ce012b744646a05ca1a1c552662017e703790f090f41abc524a2"
+    },
+    "target": {
+      "path": "local-sources/review-2b2469c76a4e907adab468fb/target.py",
+      "sha256": "25034938cd8ac908a3f8a912f0cf4d7b6c4856756416bb29c7b48c55d45dd8c4"
+    }
+  },
+  "worksheet": "candidates/C0409/review.md"
+}

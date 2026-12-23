@@ -1,0 +1,28 @@
+{
+  "candidate_id": "paired-tfpt-8c4826f4e72f7a7a",
+  "source_case_id": "tfpt-8c4826f4e72f7a7a",
+  "source_api": "tf.math.atan",
+  "target_api": "torch.atan",
+  "direction": "tensorflow-to-pytorch",
+  "source_executed": true,
+  "target_executed": true,
+  "numeric_diagnostic": {
+    "agrees": true,
+    "atol": 1e-05,
+    "rtol": 1e-05,
+    "used_for_S_or_P": false,
+    "leaves": [
+      {
+        "key": "output_0",
+        "source_shape": [],
+        "target_shape": [],
+        "source_storage_dtype": "float32",
+        "target_storage_dtype": "float32",
+        "agrees": true,
+        "comparison": "absolute_relative_positionwise_nonfinite",
+        "max_finite_absolute_difference": 0.0
+      }
+    ]
+  },
+  "output_leaf_locations_match": true
+}

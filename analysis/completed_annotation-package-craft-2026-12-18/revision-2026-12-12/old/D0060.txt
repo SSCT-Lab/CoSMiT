@@ -1,0 +1,18 @@
+旧包 D0060 意图复核原文节选。原文中的路径相对于旧包。
+
+、测试意图是否保持
+
+- 源目标：检查 negative 输出数值、shape、dtype 与原生 TensorFlow 参考一致；目标与原生 PyTorch 参考比较。
+- 意图标签：**保持**。
+
+|obligation_id|检查|结论及依据|
+|---|---|---|
+|D0060-I01|数值、shape、输出 dtype 检查|保持；两端调用 H/function_testing.py:784、:1163 及 H/assertions.py:106 的公共检查器。|
+|D0060-I02|数值精度要求|保持；两端未覆盖默认容差，见 H/assertions.py:4 和 H/function_testing.py:784。|
+|D0060-I03|共同类型的数值输入范围|保持；源选择 signed_integer 或 float，目标扩大为 numeric；共同类型均使用默认数值边界和 1.1 线性缩放。依据为两端摘录、H/hypothesis_helpers/array_helpers.py:291 和 general_helpers.py:53。|
+|D0060-I04|shape 生成配置|保持；两端默认 0～5 维、各维长度 1～10。|
+|D0060-I05|测试声明的类型覆盖|保持；源选择 signed_integer 或 float，目标扩大为 numeric，源类别保留。底层支持集合差异单列。|
+
+- 可选 out 或 out=None 不作为本组只传入 x 的独立输出容器复用义务。
+- 目标 num_arrays=2，但只传入 x[0]，没有检查两数组之间的关系，不能据此认为多出一个计算输入。
+

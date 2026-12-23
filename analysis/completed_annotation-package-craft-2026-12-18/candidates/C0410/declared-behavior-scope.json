@@ -1,0 +1,64 @@
+{
+  "scope": "forward and running statistics",
+  "input_index": 0,
+  "additional_indices": [
+    1,
+    2
+  ],
+  "binding": {
+    "call_args": [],
+    "call_kwargs": {
+      "bias": {
+        "shape": [
+          1024
+        ],
+        "dtype": "float32",
+        "requires_grad": false
+      },
+      "eps": 1e-05,
+      "input": {
+        "shape": [
+          256,
+          1024
+        ],
+        "dtype": "float32",
+        "requires_grad": false
+      },
+      "momentum": 0.1,
+      "running_mean": {
+        "shape": [
+          1024
+        ],
+        "dtype": "float32",
+        "requires_grad": false
+      },
+      "running_var": {
+        "shape": [
+          1024
+        ],
+        "dtype": "float32",
+        "requires_grad": false
+      },
+      "training": true,
+      "weight": {
+        "shape": [
+          1024
+        ],
+        "dtype": "float32",
+        "requires_grad": false
+      }
+    },
+    "module": false,
+    "forward_input": null,
+    "module_state": {}
+  },
+  "changes": [
+    "Invoke the unchanged programs through their upstream worker."
+  ],
+  "adapter": "leads106.py",
+  "settings": {
+    "purpose": "upstream numeric diagnostic",
+    "atol": 1e-05,
+    "rtol": 1e-05
+  }
+}

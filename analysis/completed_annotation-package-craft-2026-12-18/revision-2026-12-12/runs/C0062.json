@@ -1,0 +1,32 @@
+{
+  "candidate_id": "paired-pttf-cc7c6f3082ec57ae",
+  "source_case_id": "pttf-cc7c6f3082ec57ae",
+  "source_api": "torch.digamma",
+  "target_api": "tf.math.digamma",
+  "direction": "pytorch-to-tensorflow",
+  "source_executed": true,
+  "target_executed": true,
+  "numeric_diagnostic": {
+    "agrees": true,
+    "atol": 1e-05,
+    "rtol": 1e-05,
+    "used_for_S_or_P": false,
+    "leaves": [
+      {
+        "key": "output_0",
+        "source_shape": [
+          2
+        ],
+        "target_shape": [
+          2
+        ],
+        "source_storage_dtype": "float32",
+        "target_storage_dtype": "float32",
+        "agrees": true,
+        "comparison": "absolute_relative_positionwise_nonfinite",
+        "max_finite_absolute_difference": 2.384185791015625e-07
+      }
+    ]
+  },
+  "output_leaf_locations_match": true
+}

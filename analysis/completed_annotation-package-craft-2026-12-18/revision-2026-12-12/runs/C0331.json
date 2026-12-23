@@ -1,0 +1,40 @@
+{
+  "candidate_id": "paired-pttf-107e6722da399090",
+  "source_case_id": "pttf-107e6722da399090",
+  "source_api": "torch.roll",
+  "target_api": "tf.roll",
+  "direction": "pytorch-to-tensorflow",
+  "source_executed": true,
+  "target_executed": true,
+  "numeric_diagnostic": {
+    "agrees": false,
+    "atol": 1e-05,
+    "rtol": 1e-05,
+    "used_for_S_or_P": false,
+    "leaves": [
+      {
+        "key": "output_0",
+        "source_shape": [
+          5,
+          5,
+          5
+        ],
+        "target_shape": [
+          5,
+          5,
+          5
+        ],
+        "source_storage_dtype": "float64",
+        "target_storage_dtype": "float64",
+        "agrees": false,
+        "max_finite_absolute_difference": 3.701952082057049
+      }
+    ]
+  },
+  "output_leaf_locations_match": true,
+  "target_literals": {
+    "shift": 3,
+    "axis": -2
+  },
+  "target_error": null
+}

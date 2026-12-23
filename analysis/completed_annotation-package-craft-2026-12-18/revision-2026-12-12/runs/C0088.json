@@ -1,0 +1,32 @@
+{
+  "candidate_id": "paired-pttf-8077f91c287fe159",
+  "source_case_id": "pttf-8077f91c287fe159",
+  "source_api": "torch.expm1",
+  "target_api": "tf.math.expm1",
+  "direction": "pytorch-to-tensorflow",
+  "source_executed": true,
+  "target_executed": true,
+  "numeric_diagnostic": {
+    "agrees": true,
+    "atol": 1e-05,
+    "rtol": 1e-05,
+    "used_for_S_or_P": false,
+    "leaves": [
+      {
+        "key": "output_0",
+        "source_shape": [
+          2
+        ],
+        "target_shape": [
+          2
+        ],
+        "source_storage_dtype": "float32",
+        "target_storage_dtype": "float32",
+        "agrees": true,
+        "comparison": "absolute_relative_positionwise_nonfinite",
+        "max_finite_absolute_difference": 0.0
+      }
+    ]
+  },
+  "output_leaf_locations_match": true
+}

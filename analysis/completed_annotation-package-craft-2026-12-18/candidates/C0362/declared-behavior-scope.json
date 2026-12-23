@@ -1,0 +1,34 @@
+{
+  "scope": "forward values",
+  "input_index": 0,
+  "additional_indices": [
+    1,
+    2
+  ],
+  "binding": {
+    "call_args": [],
+    "call_kwargs": {
+      "input": {
+        "shape": [
+          4,
+          64
+        ],
+        "dtype": "float32",
+        "requires_grad": false
+      }
+    },
+    "module": false,
+    "forward_input": null,
+    "module_state": {}
+  },
+  "changes": [
+    "Bind both native programs to the original source arrays and declared source dtypes.",
+    "Keep each program's operation, flags and literal parameters."
+  ],
+  "adapter": "leads106.py",
+  "settings": {
+    "purpose": "positional numeric diagnosis",
+    "atol": 1e-05,
+    "rtol": 1e-05
+  }
+}

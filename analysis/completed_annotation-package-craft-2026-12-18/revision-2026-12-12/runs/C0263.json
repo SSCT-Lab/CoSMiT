@@ -1,0 +1,34 @@
+{
+  "candidate_id": "paired-pttf-3c53a1ce991a93b7",
+  "source_case_id": "pttf-3c53a1ce991a93b7",
+  "source_api": "torch.matrix_exp",
+  "target_api": "tf.linalg.expm",
+  "direction": "pytorch-to-tensorflow",
+  "source_executed": true,
+  "target_executed": true,
+  "numeric_diagnostic": {
+    "agrees": true,
+    "atol": 1e-05,
+    "rtol": 1e-05,
+    "used_for_S_or_P": false,
+    "leaves": [
+      {
+        "key": "output_0",
+        "source_shape": [
+          5,
+          5
+        ],
+        "target_shape": [
+          5,
+          5
+        ],
+        "source_storage_dtype": "complex128",
+        "target_storage_dtype": "complex128",
+        "agrees": true,
+        "comparison": "absolute_relative_positionwise_nonfinite",
+        "max_finite_absolute_difference": 3.6418022968069345e-15
+      }
+    ]
+  },
+  "output_leaf_locations_match": true
+}

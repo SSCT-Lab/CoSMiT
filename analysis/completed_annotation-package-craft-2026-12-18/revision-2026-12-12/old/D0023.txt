@@ -1,0 +1,16 @@
+旧包 D0023 意图复核原文节选。原文中的路径相对于旧包。
+
+、测试意图是否保持
+
+- 源目标：检查 sinh 输出数值、shape、dtype 与原生 PyTorch 参考一致；目标检查对应 TensorFlow 结果。
+- 意图标签：**保持**。
+
+|obligation_id|义务|结论及依据|
+|---|---|---|
+|D0023-I01|数值、shape、dtype 检查|保持；H/function_testing.py:784、:1163 调用 H/assertions.py:106 的公共 value_test。|
+|D0023-I02|精度要求|保持；两端均用默认容差，float32/float64 的 rtol=1e-5、atol=1e-6，bfloat16 的 rtol=1e-2。|
+|D0023-I03|数值与 shape 生成配置|保持；共同 dtype、同一后端下，两端均默认 dtype 边界和 1.1 线性缩放；shape 为 0～5 维，各维长度 1～10。|
+|D0023-I04|测试声明的类型覆盖|保持；源选择 float，目标选择 float_and_complex；源类型类别要求保留或扩大。底层支持配置的差异单列，不作为意图缺失。|
+
+- out 标志不纳入本组仅 input 参数的独立输出容器检查。
+

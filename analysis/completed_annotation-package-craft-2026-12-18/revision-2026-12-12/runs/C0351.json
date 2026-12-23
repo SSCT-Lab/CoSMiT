@@ -1,0 +1,39 @@
+{
+  "candidate_id": "paired-tfpt-78f2eba54f202477",
+  "source_case_id": "tfpt-78f2eba54f202477",
+  "source_api": "tf.math.reduce_max",
+  "target_api": "torch.amax",
+  "direction": "tensorflow-to-pytorch",
+  "source_executed": true,
+  "target_executed": true,
+  "numeric_diagnostic": {
+    "agrees": false,
+    "atol": 1e-05,
+    "rtol": 1e-05,
+    "used_for_S_or_P": false,
+    "leaves": [
+      {
+        "key": "output_0",
+        "source_shape": [
+          10,
+          10
+        ],
+        "target_shape": [
+          10,
+          1,
+          10
+        ],
+        "source_storage_dtype": "float32",
+        "target_storage_dtype": "float32",
+        "agrees": false,
+        "max_finite_absolute_difference": null
+      }
+    ]
+  },
+  "output_leaf_locations_match": true,
+  "target_literals": {
+    "dim": 1,
+    "keepdim": true
+  },
+  "target_error": null
+}

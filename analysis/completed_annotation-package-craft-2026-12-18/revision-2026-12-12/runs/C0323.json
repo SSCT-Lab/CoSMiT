@@ -1,0 +1,19 @@
+{
+  "candidate_id": "paired-pttf-89377b9711371ccd",
+  "source_case_id": "pttf-89377b9711371ccd",
+  "source_api": "torch.reshape",
+  "target_api": "tf.reshape",
+  "direction": "pytorch-to-tensorflow",
+  "source_executed": true,
+  "target_executed": false,
+  "numeric_diagnostic": null,
+  "output_leaf_locations_match": false,
+  "target_literals": {
+    "shape": [
+      0,
+      2,
+      3
+    ]
+  },
+  "target_error": "InvalidArgumentError: {{function_node __wrapped__Reshape_device_/job:localhost/replica:0/task:0/device:CPU:0}} Input to reshape is a tensor with 4 values, but the requested shape has 0 [Op:Reshape]"
+}

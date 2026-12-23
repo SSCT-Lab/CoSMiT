@@ -1,0 +1,48 @@
+{
+  "candidate_id": "paired-tfpt-4fa7de461d4431ff",
+  "source_case_id": "tfpt-4fa7de461d4431ff",
+  "source_api": "tf.tensordot",
+  "target_api": "torch.tensordot",
+  "direction": "tensorflow-to-pytorch",
+  "source_executed": true,
+  "target_executed": true,
+  "numeric_diagnostic": {
+    "agrees": false,
+    "atol": 1e-05,
+    "rtol": 1e-05,
+    "used_for_S_or_P": false,
+    "leaves": [
+      {
+        "key": "output_0",
+        "source_shape": [
+          3,
+          3,
+          1,
+          1,
+          3
+        ],
+        "target_shape": [
+          3
+        ],
+        "source_storage_dtype": "float32",
+        "target_storage_dtype": "float32",
+        "agrees": false,
+        "max_finite_absolute_difference": null
+      }
+    ]
+  },
+  "output_leaf_locations_match": true,
+  "target_literals": {
+    "dims": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ]
+  },
+  "target_error": null
+}

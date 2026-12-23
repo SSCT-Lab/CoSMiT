@@ -1,0 +1,805 @@
+{
+  "cases": [
+    {
+      "candidate_id": "paired-tfpt-c8d8a3ec9bcd6931",
+      "source_api": "tf.math.cosh",
+      "operation": "cosh",
+      "direction": "tensorflow-to-pytorch",
+      "case": "paired-unified/candidates/paired-tfpt-c8d8a3ec9bcd6931/case.json",
+      "base_inputs": {
+        "path": "paired-unified/candidates/paired-tfpt-c8d8a3ec9bcd6931/inputs.json"
+      },
+      "source_branch": {
+        "branch": "testDoubleBasic",
+        "input_expression": "x",
+        "oracle_expression": "np.cosh",
+        "line": 318
+      },
+      "source_check": {
+        "atol": 1e-06,
+        "rtol": 1e-06,
+        "require_dtype": false
+      },
+      "probes": [
+        {
+          "index": 1,
+          "origin": "tfpt-0e42d53f2d23275c",
+          "path": "probes/paired-tfpt-c8d8a3ec9bcd6931/1.npz",
+          "sha256": "029bff5a340a2ac78184eba51b30cf9ed4e8c5cd068d7681e0ceaf9a1340e16b"
+        },
+        {
+          "index": 2,
+          "origin": "public-test/testDoubleBasic/x",
+          "path": "probes/paired-tfpt-c8d8a3ec9bcd6931/2.npz",
+          "sha256": "c0d8fcbe0a0f5a7d9bc6625cde5b25bdd23708fa57674e08a45e18e78bdcaeb1"
+        }
+      ],
+      "rejected": []
+    },
+    {
+      "candidate_id": "paired-tfpt-0e42d53f2d23275c",
+      "source_api": "tf.math.cosh",
+      "operation": "cosh",
+      "direction": "tensorflow-to-pytorch",
+      "case": "paired-unified/candidates/paired-tfpt-0e42d53f2d23275c/case.json",
+      "base_inputs": {
+        "path": "paired-unified/candidates/paired-tfpt-0e42d53f2d23275c/inputs.json"
+      },
+      "source_branch": {
+        "branch": "testDoubleBasic",
+        "input_expression": "x",
+        "oracle_expression": "np.cosh",
+        "line": 318
+      },
+      "source_check": {
+        "atol": 1e-06,
+        "rtol": 1e-06,
+        "require_dtype": false
+      },
+      "probes": [
+        {
+          "index": 1,
+          "origin": "tfpt-c8d8a3ec9bcd6931",
+          "path": "probes/paired-tfpt-0e42d53f2d23275c/1.npz",
+          "sha256": "410fa27843e94ca43faeab82bdad408e0e833cf2ad58f9172885b966ec6a7ce9"
+        },
+        {
+          "index": 2,
+          "origin": "public-test/testDoubleBasic/x",
+          "path": "probes/paired-tfpt-0e42d53f2d23275c/2.npz",
+          "sha256": "c0d8fcbe0a0f5a7d9bc6625cde5b25bdd23708fa57674e08a45e18e78bdcaeb1"
+        }
+      ],
+      "rejected": []
+    },
+    {
+      "candidate_id": "paired-tfpt-dd3b08bab077f30e",
+      "source_api": "tf.math.erf",
+      "operation": "erf",
+      "direction": "tensorflow-to-pytorch",
+      "case": "paired-unified/candidates/paired-tfpt-dd3b08bab077f30e/case.json",
+      "base_inputs": {
+        "path": "paired-unified/candidates/paired-tfpt-dd3b08bab077f30e/inputs.json"
+      },
+      "source_branch": {
+        "branch": "testDoubleBasic",
+        "input_expression": "x",
+        "oracle_expression": "np.vectorize(math.erf)",
+        "line": 330
+      },
+      "source_check": {
+        "atol": 1e-06,
+        "rtol": 1e-06,
+        "require_dtype": false
+      },
+      "probes": [
+        {
+          "index": 1,
+          "origin": "tfpt-a3bc8de8abc2ef26",
+          "path": "probes/paired-tfpt-dd3b08bab077f30e/1.npz",
+          "sha256": "b40d5bbb24121e053eb61830bf364167fbc5aa8ade256c09ad0fc9cef3bfc912"
+        },
+        {
+          "index": 2,
+          "origin": "tfpt-6fe44c9bb11311be",
+          "path": "probes/paired-tfpt-dd3b08bab077f30e/2.npz",
+          "sha256": "f34dbb3ea20ca1a8a2f1bc538f02a860f2a36d9ce7844e21c8a7b773488508cc"
+        },
+        {
+          "index": 3,
+          "origin": "public-test/testDoubleBasic/x",
+          "path": "probes/paired-tfpt-dd3b08bab077f30e/3.npz",
+          "sha256": "c0d8fcbe0a0f5a7d9bc6625cde5b25bdd23708fa57674e08a45e18e78bdcaeb1"
+        }
+      ],
+      "rejected": []
+    },
+    {
+      "candidate_id": "paired-tfpt-a3bc8de8abc2ef26",
+      "source_api": "tf.math.erf",
+      "operation": "erf",
+      "direction": "tensorflow-to-pytorch",
+      "case": "paired-unified/candidates/paired-tfpt-a3bc8de8abc2ef26/case.json",
+      "base_inputs": {
+        "path": "paired-unified/candidates/paired-tfpt-a3bc8de8abc2ef26/inputs.json"
+      },
+      "source_branch": {
+        "branch": "testDoubleBasic",
+        "input_expression": "x",
+        "oracle_expression": "np.vectorize(math.erf)",
+        "line": 330
+      },
+      "source_check": {
+        "atol": 1e-06,
+        "rtol": 1e-06,
+        "require_dtype": false
+      },
+      "probes": [
+        {
+          "index": 1,
+          "origin": "tfpt-dd3b08bab077f30e",
+          "path": "probes/paired-tfpt-a3bc8de8abc2ef26/1.npz",
+          "sha256": "9cdf54771922d30621a969a8bd230d8c037cea0ea95ad2a2c5262d9bc6018e6c"
+        },
+        {
+          "index": 2,
+          "origin": "tfpt-6fe44c9bb11311be",
+          "path": "probes/paired-tfpt-a3bc8de8abc2ef26/2.npz",
+          "sha256": "f34dbb3ea20ca1a8a2f1bc538f02a860f2a36d9ce7844e21c8a7b773488508cc"
+        },
+        {
+          "index": 3,
+          "origin": "public-test/testDoubleBasic/x",
+          "path": "probes/paired-tfpt-a3bc8de8abc2ef26/3.npz",
+          "sha256": "c0d8fcbe0a0f5a7d9bc6625cde5b25bdd23708fa57674e08a45e18e78bdcaeb1"
+        }
+      ],
+      "rejected": []
+    },
+    {
+      "candidate_id": "paired-tfpt-6fe44c9bb11311be",
+      "source_api": "tf.math.erf",
+      "operation": "erf",
+      "direction": "tensorflow-to-pytorch",
+      "case": "paired-unified/candidates/paired-tfpt-6fe44c9bb11311be/case.json",
+      "base_inputs": {
+        "path": "paired-unified/candidates/paired-tfpt-6fe44c9bb11311be/inputs.json"
+      },
+      "source_branch": {
+        "branch": "testDoubleBasic",
+        "input_expression": "x",
+        "oracle_expression": "np.vectorize(math.erf)",
+        "line": 330
+      },
+      "source_check": {
+        "atol": 1e-06,
+        "rtol": 1e-06,
+        "require_dtype": false
+      },
+      "probes": [
+        {
+          "index": 1,
+          "origin": "tfpt-dd3b08bab077f30e",
+          "path": "probes/paired-tfpt-6fe44c9bb11311be/1.npz",
+          "sha256": "9cdf54771922d30621a969a8bd230d8c037cea0ea95ad2a2c5262d9bc6018e6c"
+        },
+        {
+          "index": 2,
+          "origin": "tfpt-a3bc8de8abc2ef26",
+          "path": "probes/paired-tfpt-6fe44c9bb11311be/2.npz",
+          "sha256": "b40d5bbb24121e053eb61830bf364167fbc5aa8ade256c09ad0fc9cef3bfc912"
+        },
+        {
+          "index": 3,
+          "origin": "public-test/testDoubleBasic/x",
+          "path": "probes/paired-tfpt-6fe44c9bb11311be/3.npz",
+          "sha256": "c0d8fcbe0a0f5a7d9bc6625cde5b25bdd23708fa57674e08a45e18e78bdcaeb1"
+        }
+      ],
+      "rejected": []
+    },
+    {
+      "candidate_id": "paired-tfpt-a82bec224d583d3f",
+      "source_api": "tf.math.erfc",
+      "operation": "erfc",
+      "direction": "tensorflow-to-pytorch",
+      "case": "paired-unified/candidates/paired-tfpt-a82bec224d583d3f/case.json",
+      "base_inputs": {
+        "path": "paired-unified/candidates/paired-tfpt-a82bec224d583d3f/inputs.json"
+      },
+      "source_branch": {
+        "branch": "testDoubleBasic",
+        "input_expression": "x",
+        "oracle_expression": "np.vectorize(math.erfc)",
+        "line": 331
+      },
+      "source_check": {
+        "atol": 1e-06,
+        "rtol": 1e-06,
+        "require_dtype": false
+      },
+      "probes": [
+        {
+          "index": 1,
+          "origin": "tfpt-24243cd82d78c620",
+          "path": "probes/paired-tfpt-a82bec224d583d3f/1.npz",
+          "sha256": "a839f581a45af15da228a25f649c40a96d300f097c07e044ad6647a1892e7221"
+        },
+        {
+          "index": 2,
+          "origin": "public-test/testDoubleBasic/x",
+          "path": "probes/paired-tfpt-a82bec224d583d3f/2.npz",
+          "sha256": "c0d8fcbe0a0f5a7d9bc6625cde5b25bdd23708fa57674e08a45e18e78bdcaeb1"
+        }
+      ],
+      "rejected": []
+    },
+    {
+      "candidate_id": "paired-tfpt-24243cd82d78c620",
+      "source_api": "tf.math.erfc",
+      "operation": "erfc",
+      "direction": "tensorflow-to-pytorch",
+      "case": "paired-unified/candidates/paired-tfpt-24243cd82d78c620/case.json",
+      "base_inputs": {
+        "path": "paired-unified/candidates/paired-tfpt-24243cd82d78c620/inputs.json"
+      },
+      "source_branch": {
+        "branch": "testDoubleBasic",
+        "input_expression": "x",
+        "oracle_expression": "np.vectorize(math.erfc)",
+        "line": 331
+      },
+      "source_check": {
+        "atol": 1e-06,
+        "rtol": 1e-06,
+        "require_dtype": false
+      },
+      "probes": [
+        {
+          "index": 1,
+          "origin": "tfpt-a82bec224d583d3f",
+          "path": "probes/paired-tfpt-24243cd82d78c620/1.npz",
+          "sha256": "348bfe3fd664c2f4046ede6fe3553d4af949e3d3a98493b8005fba80d9641a66"
+        },
+        {
+          "index": 2,
+          "origin": "public-test/testDoubleBasic/x",
+          "path": "probes/paired-tfpt-24243cd82d78c620/2.npz",
+          "sha256": "c0d8fcbe0a0f5a7d9bc6625cde5b25bdd23708fa57674e08a45e18e78bdcaeb1"
+        }
+      ],
+      "rejected": []
+    },
+    {
+      "candidate_id": "paired-tfpt-69eec44d6c53e2f2",
+      "source_api": "tf.math.lgamma",
+      "operation": "lgamma",
+      "direction": "tensorflow-to-pytorch",
+      "case": "paired-unified/candidates/paired-tfpt-69eec44d6c53e2f2/case.json",
+      "base_inputs": {
+        "path": "paired-unified/candidates/paired-tfpt-69eec44d6c53e2f2/inputs.json"
+      },
+      "source_branch": {
+        "branch": "testDoubleBasic",
+        "input_expression": "y",
+        "oracle_expression": "np.vectorize(self._replace_domain_error_with_inf(math.lgamma))",
+        "line": 327
+      },
+      "source_check": {
+        "atol": 1e-06,
+        "rtol": 1e-06,
+        "require_dtype": false
+      },
+      "probes": [
+        {
+          "index": 1,
+          "origin": "tfpt-3a41ff9ac670ce74",
+          "path": "probes/paired-tfpt-69eec44d6c53e2f2/1.npz",
+          "sha256": "5d7ca5a3fd19689acf498a80892315f5a557c09bb83e4e572fe97bf832815acd"
+        },
+        {
+          "index": 2,
+          "origin": "tfpt-b73d561c34d42667",
+          "path": "probes/paired-tfpt-69eec44d6c53e2f2/2.npz",
+          "sha256": "e48fa136e063ee5d9ec7ceb57536b4317abd1f3ba1a7bafaf2d62cc69242f051"
+        },
+        {
+          "index": 3,
+          "origin": "tfpt-921b619e00de2670",
+          "path": "probes/paired-tfpt-69eec44d6c53e2f2/3.npz",
+          "sha256": "1e1d241dc0b8a9433d2a4c2794d1d3659852a353595efcfeb0743b47367a63ca"
+        },
+        {
+          "index": 4,
+          "origin": "public-test/testDoubleBasic/y",
+          "path": "probes/paired-tfpt-69eec44d6c53e2f2/4.npz",
+          "sha256": "9217f647132fe0e49da9d4ace8c4cbd6b5ba8b214df91f25311dce54f37a5030"
+        }
+      ],
+      "rejected": []
+    },
+    {
+      "candidate_id": "paired-tfpt-3a41ff9ac670ce74",
+      "source_api": "tf.math.lgamma",
+      "operation": "lgamma",
+      "direction": "tensorflow-to-pytorch",
+      "case": "paired-unified/candidates/paired-tfpt-3a41ff9ac670ce74/case.json",
+      "base_inputs": {
+        "path": "paired-unified/candidates/paired-tfpt-3a41ff9ac670ce74/inputs.json"
+      },
+      "source_branch": {
+        "branch": "testDoubleBasic",
+        "input_expression": "y",
+        "oracle_expression": "np.vectorize(self._replace_domain_error_with_inf(math.lgamma))",
+        "line": 327
+      },
+      "source_check": {
+        "atol": 1e-06,
+        "rtol": 1e-06,
+        "require_dtype": false
+      },
+      "probes": [
+        {
+          "index": 1,
+          "origin": "tfpt-69eec44d6c53e2f2",
+          "path": "probes/paired-tfpt-3a41ff9ac670ce74/1.npz",
+          "sha256": "6f315c41dc3f643464f9844deb2f16540c1a26baf43cfb3804526051f152ced6"
+        },
+        {
+          "index": 2,
+          "origin": "tfpt-b73d561c34d42667",
+          "path": "probes/paired-tfpt-3a41ff9ac670ce74/2.npz",
+          "sha256": "e48fa136e063ee5d9ec7ceb57536b4317abd1f3ba1a7bafaf2d62cc69242f051"
+        },
+        {
+          "index": 3,
+          "origin": "tfpt-921b619e00de2670",
+          "path": "probes/paired-tfpt-3a41ff9ac670ce74/3.npz",
+          "sha256": "1e1d241dc0b8a9433d2a4c2794d1d3659852a353595efcfeb0743b47367a63ca"
+        },
+        {
+          "index": 4,
+          "origin": "public-test/testDoubleBasic/y",
+          "path": "probes/paired-tfpt-3a41ff9ac670ce74/4.npz",
+          "sha256": "9217f647132fe0e49da9d4ace8c4cbd6b5ba8b214df91f25311dce54f37a5030"
+        }
+      ],
+      "rejected": []
+    },
+    {
+      "candidate_id": "paired-tfpt-b73d561c34d42667",
+      "source_api": "tf.math.lgamma",
+      "operation": "lgamma",
+      "direction": "tensorflow-to-pytorch",
+      "case": "paired-unified/candidates/paired-tfpt-b73d561c34d42667/case.json",
+      "base_inputs": {
+        "path": "paired-unified/candidates/paired-tfpt-b73d561c34d42667/inputs.json"
+      },
+      "source_branch": {
+        "branch": "testDoubleBasic",
+        "input_expression": "y",
+        "oracle_expression": "np.vectorize(self._replace_domain_error_with_inf(math.lgamma))",
+        "line": 327
+      },
+      "source_check": {
+        "atol": 1e-06,
+        "rtol": 1e-06,
+        "require_dtype": false
+      },
+      "probes": [
+        {
+          "index": 1,
+          "origin": "tfpt-69eec44d6c53e2f2",
+          "path": "probes/paired-tfpt-b73d561c34d42667/1.npz",
+          "sha256": "6f315c41dc3f643464f9844deb2f16540c1a26baf43cfb3804526051f152ced6"
+        },
+        {
+          "index": 2,
+          "origin": "tfpt-3a41ff9ac670ce74",
+          "path": "probes/paired-tfpt-b73d561c34d42667/2.npz",
+          "sha256": "5d7ca5a3fd19689acf498a80892315f5a557c09bb83e4e572fe97bf832815acd"
+        },
+        {
+          "index": 3,
+          "origin": "tfpt-921b619e00de2670",
+          "path": "probes/paired-tfpt-b73d561c34d42667/3.npz",
+          "sha256": "1e1d241dc0b8a9433d2a4c2794d1d3659852a353595efcfeb0743b47367a63ca"
+        },
+        {
+          "index": 4,
+          "origin": "public-test/testDoubleBasic/y",
+          "path": "probes/paired-tfpt-b73d561c34d42667/4.npz",
+          "sha256": "9217f647132fe0e49da9d4ace8c4cbd6b5ba8b214df91f25311dce54f37a5030"
+        }
+      ],
+      "rejected": []
+    },
+    {
+      "candidate_id": "paired-tfpt-921b619e00de2670",
+      "source_api": "tf.math.lgamma",
+      "operation": "lgamma",
+      "direction": "tensorflow-to-pytorch",
+      "case": "paired-unified/candidates/paired-tfpt-921b619e00de2670/case.json",
+      "base_inputs": {
+        "path": "paired-unified/candidates/paired-tfpt-921b619e00de2670/inputs.json"
+      },
+      "source_branch": {
+        "branch": "testDoubleBasic",
+        "input_expression": "y",
+        "oracle_expression": "np.vectorize(self._replace_domain_error_with_inf(math.lgamma))",
+        "line": 327
+      },
+      "source_check": {
+        "atol": 1e-06,
+        "rtol": 1e-06,
+        "require_dtype": false
+      },
+      "probes": [
+        {
+          "index": 1,
+          "origin": "tfpt-69eec44d6c53e2f2",
+          "path": "probes/paired-tfpt-921b619e00de2670/1.npz",
+          "sha256": "6f315c41dc3f643464f9844deb2f16540c1a26baf43cfb3804526051f152ced6"
+        },
+        {
+          "index": 2,
+          "origin": "tfpt-3a41ff9ac670ce74",
+          "path": "probes/paired-tfpt-921b619e00de2670/2.npz",
+          "sha256": "5d7ca5a3fd19689acf498a80892315f5a557c09bb83e4e572fe97bf832815acd"
+        },
+        {
+          "index": 3,
+          "origin": "tfpt-b73d561c34d42667",
+          "path": "probes/paired-tfpt-921b619e00de2670/3.npz",
+          "sha256": "e48fa136e063ee5d9ec7ceb57536b4317abd1f3ba1a7bafaf2d62cc69242f051"
+        },
+        {
+          "index": 4,
+          "origin": "public-test/testDoubleBasic/y",
+          "path": "probes/paired-tfpt-921b619e00de2670/4.npz",
+          "sha256": "9217f647132fe0e49da9d4ace8c4cbd6b5ba8b214df91f25311dce54f37a5030"
+        }
+      ],
+      "rejected": []
+    },
+    {
+      "candidate_id": "paired-tfpt-754933ea18e29d00",
+      "source_api": "tf.math.rsqrt",
+      "operation": "rsqrt",
+      "direction": "tensorflow-to-pytorch",
+      "case": "paired-unified/candidates/paired-tfpt-754933ea18e29d00/case.json",
+      "base_inputs": {
+        "path": "paired-unified/candidates/paired-tfpt-754933ea18e29d00/inputs.json"
+      },
+      "source_branch": {
+        "branch": "testDoubleBasic",
+        "input_expression": "z",
+        "oracle_expression": "self._rsqrt",
+        "line": 312
+      },
+      "source_check": {
+        "atol": 1e-06,
+        "rtol": 1e-06,
+        "require_dtype": false
+      },
+      "probes": [
+        {
+          "index": 1,
+          "origin": "public-test/testDoubleBasic/z",
+          "path": "probes/paired-tfpt-754933ea18e29d00/1.npz",
+          "sha256": "2e6e9742c0b1665db81e49faa650489909981f29672b3734771a657728281e8f"
+        }
+      ],
+      "rejected": [
+        {
+          "origin": "tfpt-e80d2e4fe0d237d3",
+          "reason": "outside positive public branch"
+        },
+        {
+          "origin": "tfpt-73e60c953d88979b",
+          "reason": "outside positive public branch"
+        }
+      ]
+    },
+    {
+      "candidate_id": "paired-tfpt-08091490d125ad5e",
+      "source_api": "tf.math.sigmoid",
+      "operation": "sigmoid",
+      "direction": "tensorflow-to-pytorch",
+      "case": "paired-unified/candidates/paired-tfpt-08091490d125ad5e/case.json",
+      "base_inputs": {
+        "path": "paired-unified/candidates/paired-tfpt-08091490d125ad5e/inputs.json"
+      },
+      "source_branch": {
+        "branch": "testFloatBasic",
+        "input_expression": "x",
+        "oracle_expression": "self._sigmoid",
+        "line": 213
+      },
+      "source_check": {
+        "atol": 1e-06,
+        "rtol": 1e-06,
+        "require_dtype": false
+      },
+      "probes": [
+        {
+          "index": 1,
+          "origin": "tfpt-22feee4864482aa6",
+          "path": "probes/paired-tfpt-08091490d125ad5e/1.npz",
+          "sha256": "f4b84f4fe3140e4e2964c3fbca2ce3b19d751605b1bd107bdb503487b4c52829"
+        },
+        {
+          "index": 2,
+          "origin": "public-test/testFloatBasic/x",
+          "path": "probes/paired-tfpt-08091490d125ad5e/2.npz",
+          "sha256": "f1256572167ec4a5c701876383cf1087a4d2168e600291184839fdef655c2497"
+        }
+      ],
+      "rejected": []
+    },
+    {
+      "candidate_id": "paired-tfpt-22feee4864482aa6",
+      "source_api": "tf.math.sigmoid",
+      "operation": "sigmoid",
+      "direction": "tensorflow-to-pytorch",
+      "case": "paired-unified/candidates/paired-tfpt-22feee4864482aa6/case.json",
+      "base_inputs": {
+        "path": "paired-unified/candidates/paired-tfpt-22feee4864482aa6/inputs.json"
+      },
+      "source_branch": {
+        "branch": "testFloatBasic",
+        "input_expression": "x",
+        "oracle_expression": "self._sigmoid",
+        "line": 213
+      },
+      "source_check": {
+        "atol": 1e-06,
+        "rtol": 1e-06,
+        "require_dtype": false
+      },
+      "probes": [
+        {
+          "index": 1,
+          "origin": "tfpt-08091490d125ad5e",
+          "path": "probes/paired-tfpt-22feee4864482aa6/1.npz",
+          "sha256": "3b3ad9581618e0400a3db8e1bc353346f0d6e12cdb44b1f30693989c0e50bd1e"
+        },
+        {
+          "index": 2,
+          "origin": "public-test/testFloatBasic/x",
+          "path": "probes/paired-tfpt-22feee4864482aa6/2.npz",
+          "sha256": "f1256572167ec4a5c701876383cf1087a4d2168e600291184839fdef655c2497"
+        }
+      ],
+      "rejected": []
+    },
+    {
+      "candidate_id": "paired-tfpt-e6a324bd6ab06838",
+      "source_api": "tf.math.sign",
+      "operation": "sign",
+      "direction": "tensorflow-to-pytorch",
+      "case": "paired-unified/candidates/paired-tfpt-e6a324bd6ab06838/case.json",
+      "base_inputs": {
+        "path": "paired-unified/candidates/paired-tfpt-e6a324bd6ab06838/inputs.json"
+      },
+      "source_branch": {
+        "branch": "testFloatBasic",
+        "input_expression": "y",
+        "oracle_expression": "np.sign",
+        "line": 215
+      },
+      "source_check": {
+        "atol": 1e-06,
+        "rtol": 1e-06,
+        "require_dtype": false
+      },
+      "probes": [
+        {
+          "index": 1,
+          "origin": "tfpt-77fd8dadaff3e58b",
+          "path": "probes/paired-tfpt-e6a324bd6ab06838/1.npz",
+          "sha256": "78b9bf9063b8f801bd7c6d80703e416420b8efdd7a0ee55c7cd9a4947c53be81"
+        },
+        {
+          "index": 2,
+          "origin": "public-test/testFloatBasic/y",
+          "path": "probes/paired-tfpt-e6a324bd6ab06838/2.npz",
+          "sha256": "863d09a49bd10e4918632d81f34e0801174ed06831cdc57d36f65306c5a3e795"
+        }
+      ],
+      "rejected": []
+    },
+    {
+      "candidate_id": "paired-tfpt-77fd8dadaff3e58b",
+      "source_api": "tf.math.sign",
+      "operation": "sign",
+      "direction": "tensorflow-to-pytorch",
+      "case": "paired-unified/candidates/paired-tfpt-77fd8dadaff3e58b/case.json",
+      "base_inputs": {
+        "path": "paired-unified/candidates/paired-tfpt-77fd8dadaff3e58b/inputs.json"
+      },
+      "source_branch": {
+        "branch": "testFloatBasic",
+        "input_expression": "y",
+        "oracle_expression": "np.sign",
+        "line": 215
+      },
+      "source_check": {
+        "atol": 1e-06,
+        "rtol": 1e-06,
+        "require_dtype": false
+      },
+      "probes": [
+        {
+          "index": 1,
+          "origin": "tfpt-e6a324bd6ab06838",
+          "path": "probes/paired-tfpt-77fd8dadaff3e58b/1.npz",
+          "sha256": "27e17d57c7ed40bdf23270a191965a3d894513a7976032575b1bb915a2d2ed54"
+        },
+        {
+          "index": 2,
+          "origin": "public-test/testFloatBasic/y",
+          "path": "probes/paired-tfpt-77fd8dadaff3e58b/2.npz",
+          "sha256": "863d09a49bd10e4918632d81f34e0801174ed06831cdc57d36f65306c5a3e795"
+        }
+      ],
+      "rejected": []
+    },
+    {
+      "candidate_id": "paired-tfpt-abf949fd86e7ba10",
+      "source_api": "tf.math.square",
+      "operation": "square",
+      "direction": "tensorflow-to-pytorch",
+      "case": "paired-unified/candidates/paired-tfpt-abf949fd86e7ba10/case.json",
+      "base_inputs": {
+        "path": "paired-unified/candidates/paired-tfpt-abf949fd86e7ba10/inputs.json"
+      },
+      "source_branch": {
+        "branch": "testFloatBasic",
+        "input_expression": "x",
+        "oracle_expression": "np.square",
+        "line": 200
+      },
+      "source_check": {
+        "atol": 1e-06,
+        "rtol": 1e-06,
+        "require_dtype": false
+      },
+      "probes": [
+        {
+          "index": 1,
+          "origin": "tfpt-e01ec2b8a3695b08",
+          "path": "probes/paired-tfpt-abf949fd86e7ba10/1.npz",
+          "sha256": "699cc41284049b94cab8ba16199f69032032a428d4992563bd7cb0c3a46567e8"
+        },
+        {
+          "index": 2,
+          "origin": "public-test/testFloatBasic/x",
+          "path": "probes/paired-tfpt-abf949fd86e7ba10/2.npz",
+          "sha256": "f1256572167ec4a5c701876383cf1087a4d2168e600291184839fdef655c2497"
+        }
+      ],
+      "rejected": []
+    },
+    {
+      "candidate_id": "paired-tfpt-e01ec2b8a3695b08",
+      "source_api": "tf.math.square",
+      "operation": "square",
+      "direction": "tensorflow-to-pytorch",
+      "case": "paired-unified/candidates/paired-tfpt-e01ec2b8a3695b08/case.json",
+      "base_inputs": {
+        "path": "paired-unified/candidates/paired-tfpt-e01ec2b8a3695b08/inputs.json"
+      },
+      "source_branch": {
+        "branch": "testFloatBasic",
+        "input_expression": "x",
+        "oracle_expression": "np.square",
+        "line": 200
+      },
+      "source_check": {
+        "atol": 1e-06,
+        "rtol": 1e-06,
+        "require_dtype": false
+      },
+      "probes": [
+        {
+          "index": 1,
+          "origin": "tfpt-abf949fd86e7ba10",
+          "path": "probes/paired-tfpt-e01ec2b8a3695b08/1.npz",
+          "sha256": "fa4f87065fa80baae40e650438e434b78d174bc27ba63ee46b342c7df99f04a9"
+        },
+        {
+          "index": 2,
+          "origin": "public-test/testFloatBasic/x",
+          "path": "probes/paired-tfpt-e01ec2b8a3695b08/2.npz",
+          "sha256": "f1256572167ec4a5c701876383cf1087a4d2168e600291184839fdef655c2497"
+        }
+      ],
+      "rejected": []
+    }
+  ],
+  "excluded": [
+    {
+      "candidate_id": "paired-tfpt-8be308ff55dade68",
+      "api": "atanh",
+      "reason": "outside open unit interval"
+    },
+    {
+      "candidate_id": "paired-tfpt-d19f4bba6bfdb991",
+      "api": "atanh",
+      "reason": "outside open unit interval"
+    },
+    {
+      "candidate_id": "paired-tfpt-692b911837412f1b",
+      "api": "log",
+      "reason": "outside positive public branch"
+    },
+    {
+      "candidate_id": "paired-tfpt-b7d54d943bd24898",
+      "api": "log",
+      "reason": "outside positive public branch"
+    },
+    {
+      "candidate_id": "paired-tfpt-41c94a4de5c3fed7",
+      "api": "log",
+      "reason": "outside positive public branch"
+    },
+    {
+      "candidate_id": "paired-tfpt-22c9b25bc3941217",
+      "api": "log",
+      "reason": "outside positive public branch"
+    },
+    {
+      "candidate_id": "paired-tfpt-bebb5b5cdb141240",
+      "api": "log1p",
+      "reason": "outside positive public branch"
+    },
+    {
+      "candidate_id": "paired-tfpt-e09fa0cdaadbf57c",
+      "api": "log1p",
+      "reason": "outside positive public branch"
+    },
+    {
+      "candidate_id": "paired-tfpt-83813cbcb101b51f",
+      "api": "log1p",
+      "reason": "outside positive public branch"
+    },
+    {
+      "candidate_id": "paired-tfpt-51b55bc5cc9f51d3",
+      "api": "log1p",
+      "reason": "outside positive public branch"
+    },
+    {
+      "candidate_id": "paired-tfpt-e80d2e4fe0d237d3",
+      "api": "rsqrt",
+      "reason": "outside positive public branch"
+    },
+    {
+      "candidate_id": "paired-tfpt-73e60c953d88979b",
+      "api": "rsqrt",
+      "reason": "outside positive public branch"
+    },
+    {
+      "candidate_id": "paired-tfpt-4ad04a9008668313",
+      "api": "sqrt",
+      "reason": "outside positive public branch"
+    },
+    {
+      "candidate_id": "paired-tfpt-4c82504ed4265c43",
+      "api": "sqrt",
+      "reason": "outside positive public branch"
+    },
+    {
+      "candidate_id": "paired-tfpt-a6d723abd216e262",
+      "api": "sqrt",
+      "reason": "outside positive public branch"
+    },
+    {
+      "candidate_id": "paired-tfpt-1ff9a59bf7835669",
+      "api": "sqrt",
+      "reason": "outside positive public branch"
+    }
+  ],
+  "public_source_sha256": "e144f5e1db211eae9f257be20f8de5eef17e3758b67cecc478b1a37b0bb3cc6b",
+  "public_reference": "https://github.com/tensorflow/tensorflow/blob/72fbba3d20f4616d7312b5e2b7f79daf6e82f2fa/tensorflow/python/kernel_tests/math_ops/cwise_ops_unary_test.py"
+}

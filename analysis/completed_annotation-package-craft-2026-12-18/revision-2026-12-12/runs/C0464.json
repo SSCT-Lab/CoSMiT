@@ -1,0 +1,71 @@
+{
+  "case_id": "review-e4caa07d1c4636121a16c3df",
+  "source_case_id": "tfpt-c162001541840acb",
+  "versions": {
+    "numpy": "2.1.3",
+    "torch": "2.9.1+cpu",
+    "tensorflow": "2.20.0"
+  },
+  "semantic_verdict": "not-assigned",
+  "model_calls": 0,
+  "source": {
+    "exit_code": 0,
+    "executed": true,
+    "seconds": 3.384883400052786,
+    "trace": {
+      "executed": true,
+      "framework": "tf",
+      "operations": [
+        "BatchMatMulV2",
+        "Cholesky",
+        "BatchMatMulV2",
+        "MatrixTriangularSolve",
+        "MatrixTriangularSolve"
+      ],
+      "loaded_input_keys": [],
+      "output_structure": "EagerTensor"
+    }
+  },
+  "target": {
+    "exit_code": 0,
+    "executed": true,
+    "seconds": 1.681870199739933,
+    "trace": {
+      "executed": true,
+      "framework": "torch",
+      "operations": [
+        "aten.lift_fresh.default",
+        "aten._to_copy.default",
+        "aten.lift_fresh.default",
+        "aten._to_copy.default",
+        "aten.view.default",
+        "aten.view.default",
+        "aten.select.int",
+        "aten.select.int",
+        "aten.linalg_lstsq.default",
+        "aten.select.int",
+        "aten.select.int",
+        "aten.linalg_lstsq.default",
+        "aten.select.int",
+        "aten.select.int",
+        "aten.linalg_lstsq.default",
+        "aten.select.int",
+        "aten.select.int",
+        "aten.linalg_lstsq.default",
+        "aten.select.int",
+        "aten.select.int",
+        "aten.linalg_lstsq.default",
+        "aten.select.int",
+        "aten.select.int",
+        "aten.linalg_lstsq.default",
+        "aten.stack.default",
+        "aten.view.default"
+      ],
+      "loaded_input_keys": [
+        "input_0",
+        "input_1"
+      ],
+      "output_structure": "Tensor"
+    }
+  }
+}

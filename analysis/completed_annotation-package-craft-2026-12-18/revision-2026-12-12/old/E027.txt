@@ -1,0 +1,12 @@
+旧包 E027 意图复核原文节选。原文中的路径相对于旧包。
+
+、测试意图是否保持
+
+- 意图标签：**不保持（混合浮点dtype覆盖遗漏）**。
+- E027-I01，核心输出：保留新增堆叠轴、按列表顺序对应各输入切片的数值、shape、dtype检查。
+- E027-I02，类型组合：源 dtype_and_values 默认 shared_dtype=False，允许混合浮点类型；目标显式 shared_dtype=True，只生成同类型数组，遗漏源类型组合。
+- E027-I03，形状、数量及轴：两端生成配置对应；TensorFlow 的 dtype_values_axis 内部调用 dtype_and_values 和 get_axis，PyTorch 用 get_axis 后过滤整数轴，均保留负轴。
+- E027-I04，精度与设备：默认容差及 on_device 传递保持。
+- PyTorch 公开测试轮换使用 axis、dim 参数名，作为附加参数入口记录；固定包装函数已经完成参数映射，不据此改变主标签。
+- 后端实际dtype支持集合差异与代码表达的类型组合约束分别记录。
+

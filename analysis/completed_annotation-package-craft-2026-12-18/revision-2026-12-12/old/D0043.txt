@@ -1,0 +1,16 @@
+旧包 D0043 意图复核原文节选。原文中的路径相对于旧包。
+
+、测试意图是否保持
+
+- 源测试目标：检查 cosh 输出的数值、shape、dtype 与原生 TensorFlow 参考一致；目标与原生 PyTorch 参考比较。
+- 意图标签：**不保持（显式删除复数类别）**。
+
+|obligation_id|检查|结论及依据|
+|---|---|---|
+|D0043-I01|共同类型的数值、shape、dtype 检查|保持；两端使用 H/function_testing.py:784、:1163 和 H/assertions.py:106 的公共检查器。|
+|D0043-I02|共同类型的输入范围及精度|保持；两端均使用默认数值生成、安全缩放和容差，无额外容差覆盖。见测试摘录、H/assertions.py:4、H/hypothesis_helpers/general_helpers.py:53。|
+|D0043-I03|shape 生成范围|保持；两端默认 0～5 维、各维长度 1～10。|
+|D0043-I04|测试声明的类型覆盖|不保持；源明确选择 float_and_complex，目标改为 float，删除复数类别。|
+
+- 可选 out 检查不计入本组只传入 x 的固定操作入口。
+

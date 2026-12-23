@@ -1,0 +1,1210 @@
+{
+  "package_sha256": "9bbf76c052e7b0892349738087e130e1dc0b93420e8df0e2b43767ff803138bd",
+  "versions": {
+    "pytorch": "2.9.1+cpu",
+    "tensorflow": "2.20.0",
+    "numpy": "2.1.3"
+  },
+  "public_tests": {
+    "pt-reductions.py": {
+      "commit": "d38164a545b4a4e4e0cf73ce67173f70574890b6",
+      "path": "test/test_reductions.py",
+      "sha256": "3e215fe7c3d3eb8caa038af21278a12e70612eb43f2a632b26ba1ca2c2d5ea85",
+      "url": "https://github.com/pytorch/pytorch/blob/d38164a545b4a4e4e0cf73ce67173f70574890b6/test/test_reductions.py"
+    },
+    "tf-reductions.py": {
+      "commit": "72fbba3d20f4616d7312b5e2b7f79daf6e82f2fa",
+      "path": "tensorflow/python/kernel_tests/math_ops/reduction_ops_test.py",
+      "sha256": "c0b103ab27f2aff58044cb62a8ea86390117a706a7bf86784e47a2c604b7fde5",
+      "url": "https://github.com/tensorflow/tensorflow/blob/72fbba3d20f4616d7312b5e2b7f79daf6e82f2fa/tensorflow/python/kernel_tests/math_ops/reduction_ops_test.py"
+    },
+    "tf-selu.py": {
+      "commit": "72fbba3d20f4616d7312b5e2b7f79daf6e82f2fa",
+      "path": "tensorflow/python/kernel_tests/nn_ops/relu_op_test.py",
+      "sha256": "fdde883bf9e183be24137e1430301e57b57b3ad5c6ca060945cbdaa2e9d3ad1d",
+      "url": "https://github.com/tensorflow/tensorflow/blob/72fbba3d20f4616d7312b5e2b7f79daf6e82f2fa/tensorflow/python/kernel_tests/nn_ops/relu_op_test.py"
+    },
+    "pt-selu.py": {
+      "commit": "d38164a545b4a4e4e0cf73ce67173f70574890b6",
+      "path": "test/test_nn.py",
+      "sha256": "a9c1f57f0d0fa4525955713f2838a625b15165b429bcd2a3fdccbedba9de2eaa",
+      "url": "https://github.com/pytorch/pytorch/blob/d38164a545b4a4e4e0cf73ce67173f70574890b6/test/test_nn.py"
+    }
+  },
+  "generic_tolerances": {
+    "rtol": 1e-05,
+    "atol": 1e-07
+  },
+  "supplementary_budget": 16,
+  "cases": [
+    {
+      "candidate_id": "paired-tfpt-2fa3a8aaa0a548f0",
+      "direction": "tensorflow-to-pytorch",
+      "source_api": "tf.nn.selu",
+      "target_api": "torch.nn.functional.selu",
+      "case": "paired-unified/candidates/paired-tfpt-2fa3a8aaa0a548f0/case.json",
+      "base_inputs": {
+        "path": "paired-unified/candidates/paired-tfpt-2fa3a8aaa0a548f0/inputs.json",
+        "sha256": "023c708de8889343d3edef9a5bd7368c876bb311948df0de7f8921677a236c46"
+      },
+      "programs": {
+        "source": {
+          "path": "local-sources/tfpt-2fa3a8aaa0a548f0/source.py",
+          "sha256": "7f29842010d3536c41584ead71d0577a2bc0f4cedbccb8991d1a68758facb189"
+        },
+        "target": {
+          "path": "local-sources/pttf-7d6d94c9496b9c6d/source.py",
+          "sha256": "bf9a381559809ba3393b8d07ac25eac02b1f704f181ea075785185a4f8dc2c38"
+        }
+      },
+      "operation": "selu",
+      "dtype": "float16",
+      "axes": [],
+      "keepdims": false,
+      "source_check": {
+        "rtol": 0.001,
+        "atol": 0.001,
+        "require_dtype": false
+      },
+      "pytorch_test": {
+        "file": "pt-selu.py",
+        "test": "test_nonlinearity_propagate_nan",
+        "applicability": "NaN check, outside finite pilot"
+      },
+      "tensorflow_test": {
+        "file": "tf-selu.py",
+        "test": "SeluTest.testNumbers -> _testSelu -> _npSelu"
+      },
+      "base_shape": [
+        2,
+        5
+      ],
+      "probes": [
+        {
+          "index": 1,
+          "origin": "SeluTest.testNpSelu cast to pilot dtype",
+          "path": "probes/paired-tfpt-2fa3a8aaa0a548f0/1.npz",
+          "sha256": "c45b6661b3bcda78ff777913cd64b485fade3223934592b706b8c4835f6126f6",
+          "shape": [
+            2,
+            5
+          ]
+        },
+        {
+          "index": 2,
+          "origin": "SeluTest.testNumbers",
+          "path": "probes/paired-tfpt-2fa3a8aaa0a548f0/2.npz",
+          "sha256": "782da08b10bd0e25afa07c04457bd01db0d57f0926b64081fef70bff056fa17c",
+          "shape": [
+            2,
+            5
+          ]
+        }
+      ],
+      "source_fixture": "tfpt-2fa3a8aaa0a548f0",
+      "target_original_assertion": "not-present-in-craft-program",
+      "oracle_provenance": "controlled adaptation of linked public tests"
+    },
+    {
+      "candidate_id": "paired-pttf-b6fae62fe86e5cf7",
+      "direction": "pytorch-to-tensorflow",
+      "source_api": "torch.amax",
+      "target_api": "tf.math.reduce_max",
+      "case": "paired-unified/candidates/paired-pttf-b6fae62fe86e5cf7/case.json",
+      "base_inputs": {
+        "path": "paired-unified/candidates/paired-pttf-b6fae62fe86e5cf7/inputs.json",
+        "sha256": "35bd49a896e208439c8d23bc6c4b76109c18050b44f44d8fe3062111e449b29a"
+      },
+      "programs": {
+        "source": {
+          "path": "local-sources/pttf-b6fae62fe86e5cf7/source.py",
+          "sha256": "ce2251941d47e3d7289a60ec5bd92259df1eb43084da73e76125e185d02fd3f1"
+        },
+        "target": {
+          "path": "local-sources/tfpt-2090a3b9ac74b927/source.py",
+          "sha256": "f65c6bef14897b0f80aa4e8976b4055079d9bf201238bf79cd7e1e17cd3ef8c7"
+        }
+      },
+      "operation": "max",
+      "dtype": "float64",
+      "axes": [
+        1
+      ],
+      "keepdims": true,
+      "source_check": {
+        "rtol": 0,
+        "atol": 0,
+        "require_dtype": true
+      },
+      "pytorch_test": {
+        "file": "pt-reductions.py",
+        "test": "test_amax + test_dim_single_keepdim"
+      },
+      "tensorflow_test": {
+        "file": "tf-reductions.py",
+        "test": "MaxReductionTest._compare and _compareAll"
+      },
+      "base_shape": [
+        5,
+        5,
+        5
+      ],
+      "probes": [
+        {
+          "index": 1,
+          "origin": "paired-pttf-1557e77f0adaef99",
+          "path": "probes/paired-pttf-b6fae62fe86e5cf7/1.npz",
+          "sha256": "7845249fb18c7ed8c499b399c4113e0e5fcb1a5081c7cf35f975b0d9b7d994fe",
+          "shape": [
+            5,
+            5,
+            5
+          ]
+        },
+        {
+          "index": 2,
+          "origin": "paired-pttf-7f5150c0f08bb347",
+          "path": "probes/paired-pttf-b6fae62fe86e5cf7/2.npz",
+          "sha256": "95aa8001616ce7ab0316a1a866134506c16b3af7706411899a5bec86d987565f",
+          "shape": [
+            5,
+            5,
+            5
+          ]
+        },
+        {
+          "index": 3,
+          "origin": "paired-pttf-831c82d221a0e19e",
+          "path": "probes/paired-pttf-b6fae62fe86e5cf7/3.npz",
+          "sha256": "56a76ae1ac7dda343dead4b06857d2ed7974934cbf866612485f7446fc10ee2c",
+          "shape": [
+            5,
+            5,
+            5
+          ]
+        }
+      ],
+      "source_fixture": "pttf-b6fae62fe86e5cf7",
+      "target_original_assertion": "not-present-in-craft-program",
+      "oracle_provenance": "controlled adaptation of linked public tests"
+    },
+    {
+      "candidate_id": "paired-pttf-1557e77f0adaef99",
+      "direction": "pytorch-to-tensorflow",
+      "source_api": "torch.amax",
+      "target_api": "tf.math.reduce_max",
+      "case": "paired-unified/candidates/paired-pttf-1557e77f0adaef99/case.json",
+      "base_inputs": {
+        "path": "paired-unified/candidates/paired-pttf-1557e77f0adaef99/inputs.json",
+        "sha256": "50e73818e110ff85f0c2c9eaad783864889bdbfe36b9e26be50e6891f36f1bf5"
+      },
+      "programs": {
+        "source": {
+          "path": "local-sources/pttf-1557e77f0adaef99/source.py",
+          "sha256": "eb8e27201232f647e2376afc6e8d93ed92c1ba8903fca5f33d1755c29b3f673b"
+        },
+        "target": {
+          "path": "local-sources/tfpt-2090a3b9ac74b927/source.py",
+          "sha256": "f65c6bef14897b0f80aa4e8976b4055079d9bf201238bf79cd7e1e17cd3ef8c7"
+        }
+      },
+      "operation": "max",
+      "dtype": "float64",
+      "axes": [
+        1
+      ],
+      "keepdims": true,
+      "source_check": {
+        "rtol": 0,
+        "atol": 0,
+        "require_dtype": true
+      },
+      "pytorch_test": {
+        "file": "pt-reductions.py",
+        "test": "test_amax + test_dim_single_keepdim"
+      },
+      "tensorflow_test": {
+        "file": "tf-reductions.py",
+        "test": "MaxReductionTest._compare and _compareAll"
+      },
+      "base_shape": [
+        5,
+        5,
+        5
+      ],
+      "probes": [
+        {
+          "index": 1,
+          "origin": "paired-pttf-7f5150c0f08bb347",
+          "path": "probes/paired-pttf-1557e77f0adaef99/1.npz",
+          "sha256": "95aa8001616ce7ab0316a1a866134506c16b3af7706411899a5bec86d987565f",
+          "shape": [
+            5,
+            5,
+            5
+          ]
+        },
+        {
+          "index": 2,
+          "origin": "paired-pttf-831c82d221a0e19e",
+          "path": "probes/paired-pttf-1557e77f0adaef99/2.npz",
+          "sha256": "56a76ae1ac7dda343dead4b06857d2ed7974934cbf866612485f7446fc10ee2c",
+          "shape": [
+            5,
+            5,
+            5
+          ]
+        },
+        {
+          "index": 3,
+          "origin": "paired-pttf-a3fdfebeab758dae",
+          "path": "probes/paired-pttf-1557e77f0adaef99/3.npz",
+          "sha256": "65490545f7fcc76bea700b4fcf242c4a10f7d1fafc8268fb8155762207a990fd",
+          "shape": [
+            5,
+            5,
+            5
+          ]
+        }
+      ],
+      "source_fixture": "pttf-1557e77f0adaef99",
+      "target_original_assertion": "not-present-in-craft-program",
+      "oracle_provenance": "controlled adaptation of linked public tests"
+    },
+    {
+      "candidate_id": "paired-pttf-7f5150c0f08bb347",
+      "direction": "pytorch-to-tensorflow",
+      "source_api": "torch.amax",
+      "target_api": "tf.math.reduce_max",
+      "case": "paired-unified/candidates/paired-pttf-7f5150c0f08bb347/case.json",
+      "base_inputs": {
+        "path": "paired-unified/candidates/paired-pttf-7f5150c0f08bb347/inputs.json",
+        "sha256": "46f66df26b2dad06192003bf209785986a084266f223022868e67c79c6f822cf"
+      },
+      "programs": {
+        "source": {
+          "path": "local-sources/pttf-7f5150c0f08bb347/source.py",
+          "sha256": "67f8a9d85010a7c8af509e520d04c751cedc3cad06aa364fef4b3bc66709b2f0"
+        },
+        "target": {
+          "path": "local-sources/tfpt-2090a3b9ac74b927/source.py",
+          "sha256": "f65c6bef14897b0f80aa4e8976b4055079d9bf201238bf79cd7e1e17cd3ef8c7"
+        }
+      },
+      "operation": "max",
+      "dtype": "float64",
+      "axes": [
+        1,
+        2
+      ],
+      "keepdims": true,
+      "source_check": {
+        "rtol": 0,
+        "atol": 0,
+        "require_dtype": true
+      },
+      "pytorch_test": {
+        "file": "pt-reductions.py",
+        "test": "test_amax + test_dim_multi_keepdim",
+        "value_reference": "test_amin_amax_some_dims"
+      },
+      "tensorflow_test": {
+        "file": "tf-reductions.py",
+        "test": "MaxReductionTest._compare and _compareAll"
+      },
+      "base_shape": [
+        5,
+        5,
+        5
+      ],
+      "probes": [
+        {
+          "index": 1,
+          "origin": "paired-pttf-1557e77f0adaef99",
+          "path": "probes/paired-pttf-7f5150c0f08bb347/1.npz",
+          "sha256": "7845249fb18c7ed8c499b399c4113e0e5fcb1a5081c7cf35f975b0d9b7d994fe",
+          "shape": [
+            5,
+            5,
+            5
+          ]
+        },
+        {
+          "index": 2,
+          "origin": "paired-pttf-831c82d221a0e19e",
+          "path": "probes/paired-pttf-7f5150c0f08bb347/2.npz",
+          "sha256": "56a76ae1ac7dda343dead4b06857d2ed7974934cbf866612485f7446fc10ee2c",
+          "shape": [
+            5,
+            5,
+            5
+          ]
+        },
+        {
+          "index": 3,
+          "origin": "paired-pttf-a3fdfebeab758dae",
+          "path": "probes/paired-pttf-7f5150c0f08bb347/3.npz",
+          "sha256": "65490545f7fcc76bea700b4fcf242c4a10f7d1fafc8268fb8155762207a990fd",
+          "shape": [
+            5,
+            5,
+            5
+          ]
+        }
+      ],
+      "source_fixture": "pttf-7f5150c0f08bb347",
+      "target_original_assertion": "not-present-in-craft-program",
+      "oracle_provenance": "controlled adaptation of linked public tests"
+    },
+    {
+      "candidate_id": "paired-tfpt-2090a3b9ac74b927",
+      "direction": "tensorflow-to-pytorch",
+      "source_api": "tf.math.reduce_max",
+      "target_api": "torch.amax",
+      "case": "paired-unified/candidates/paired-tfpt-2090a3b9ac74b927/case.json",
+      "base_inputs": {
+        "path": "paired-unified/candidates/paired-tfpt-2090a3b9ac74b927/inputs.json",
+        "sha256": "b95ae807ffb20c46f2fd09bfcfb9805472dfafc3468d56830b77bb11f85ba821"
+      },
+      "programs": {
+        "source": {
+          "path": "local-sources/tfpt-2090a3b9ac74b927/source.py",
+          "sha256": "f65c6bef14897b0f80aa4e8976b4055079d9bf201238bf79cd7e1e17cd3ef8c7"
+        },
+        "target": {
+          "path": "local-sources/pttf-1557e77f0adaef99/source.py",
+          "sha256": "eb8e27201232f647e2376afc6e8d93ed92c1ba8903fca5f33d1755c29b3f673b"
+        }
+      },
+      "operation": "max",
+      "dtype": "float32",
+      "axes": [
+        1
+      ],
+      "keepdims": false,
+      "source_check": {
+        "rtol": 1e-06,
+        "atol": 1e-06,
+        "require_dtype": false
+      },
+      "pytorch_test": {
+        "file": "pt-reductions.py",
+        "test": "test_amax + test_dim_single"
+      },
+      "tensorflow_test": {
+        "file": "tf-reductions.py",
+        "test": "MaxReductionTest._compare and _compareAll"
+      },
+      "base_shape": [
+        2,
+        3
+      ],
+      "probes": [
+        {
+          "index": 1,
+          "origin": "paired-tfpt-a32d7d08168fa6df",
+          "path": "probes/paired-tfpt-2090a3b9ac74b927/1.npz",
+          "sha256": "251427f7b1d09fa6337f299c596feb381396204efcac6b6bf9acfb789960d35b",
+          "shape": [
+            2,
+            3
+          ]
+        },
+        {
+          "index": 2,
+          "origin": "paired-tfpt-3617a2e8b3687422",
+          "path": "probes/paired-tfpt-2090a3b9ac74b927/2.npz",
+          "sha256": "6124abdbaf8a58d715e713c6ed5629b2698465795ae7550d9efcb1f7bf2c0a60",
+          "shape": [
+            2,
+            3,
+            4,
+            2
+          ]
+        },
+        {
+          "index": 3,
+          "origin": "paired-tfpt-78f2eba54f202477",
+          "path": "probes/paired-tfpt-2090a3b9ac74b927/3.npz",
+          "sha256": "e7969870abc07426456067d132ee427e5b34256e43a7a29f9635eb171504f5cd",
+          "shape": [
+            10,
+            10,
+            10
+          ]
+        }
+      ],
+      "source_fixture": "tfpt-2090a3b9ac74b927",
+      "target_original_assertion": "not-present-in-craft-program",
+      "oracle_provenance": "controlled adaptation of linked public tests"
+    },
+    {
+      "candidate_id": "paired-tfpt-3617a2e8b3687422",
+      "direction": "tensorflow-to-pytorch",
+      "source_api": "tf.math.reduce_max",
+      "target_api": "torch.amax",
+      "case": "paired-unified/candidates/paired-tfpt-3617a2e8b3687422/case.json",
+      "base_inputs": {
+        "path": "paired-unified/candidates/paired-tfpt-3617a2e8b3687422/inputs.json",
+        "sha256": "22f0d6596ba5f88aa511f06587601846624a6106d9c867f4e89cc26122ac48ee"
+      },
+      "programs": {
+        "source": {
+          "path": "local-sources/tfpt-3617a2e8b3687422/source.py",
+          "sha256": "c01091330bfc6e5f6a2af3cc76ebd808ebfcb1c4604d0bb092dab951d63d0a4a"
+        },
+        "target": {
+          "path": "local-sources/pttf-1557e77f0adaef99/source.py",
+          "sha256": "eb8e27201232f647e2376afc6e8d93ed92c1ba8903fca5f33d1755c29b3f673b"
+        }
+      },
+      "operation": "max",
+      "dtype": "float32",
+      "axes": [
+        0,
+        2
+      ],
+      "keepdims": false,
+      "source_check": {
+        "rtol": 1e-06,
+        "atol": 1e-06,
+        "require_dtype": false
+      },
+      "pytorch_test": {
+        "file": "pt-reductions.py",
+        "test": "test_amax + test_dim_multi",
+        "value_reference": "test_amin_amax_some_dims"
+      },
+      "tensorflow_test": {
+        "file": "tf-reductions.py",
+        "test": "MaxReductionTest._compare and _compareAll"
+      },
+      "base_shape": [
+        2,
+        3,
+        4,
+        2
+      ],
+      "probes": [
+        {
+          "index": 1,
+          "origin": "paired-tfpt-b61f92566504966b",
+          "path": "probes/paired-tfpt-3617a2e8b3687422/1.npz",
+          "sha256": "b7a0f9bca4c7911a9e263718203c40ea08ed7d370bea7c0fe08a947336c9d6a2",
+          "shape": [
+            2,
+            3,
+            4,
+            2
+          ]
+        },
+        {
+          "index": 2,
+          "origin": "paired-tfpt-78f2eba54f202477",
+          "path": "probes/paired-tfpt-3617a2e8b3687422/2.npz",
+          "sha256": "e7969870abc07426456067d132ee427e5b34256e43a7a29f9635eb171504f5cd",
+          "shape": [
+            10,
+            10,
+            10
+          ]
+        }
+      ],
+      "source_fixture": "tfpt-3617a2e8b3687422",
+      "target_original_assertion": "not-present-in-craft-program",
+      "oracle_provenance": "controlled adaptation of linked public tests"
+    },
+    {
+      "candidate_id": "paired-tfpt-78f2eba54f202477",
+      "direction": "tensorflow-to-pytorch",
+      "source_api": "tf.math.reduce_max",
+      "target_api": "torch.amax",
+      "case": "paired-unified/candidates/paired-tfpt-78f2eba54f202477/case.json",
+      "base_inputs": {
+        "path": "paired-unified/candidates/paired-tfpt-78f2eba54f202477/inputs.json",
+        "sha256": "1b84ff3abd6fb1a737589999711b194727ee0c9961066d5cd0d190ef7cbdc835"
+      },
+      "programs": {
+        "source": {
+          "path": "local-sources/tfpt-78f2eba54f202477/source.py",
+          "sha256": "de743e636f88494aa1b257e1bcf85d58d7722d365f54dcc73fd47d956ba50d1b"
+        },
+        "target": {
+          "path": "local-sources/pttf-1557e77f0adaef99/source.py",
+          "sha256": "eb8e27201232f647e2376afc6e8d93ed92c1ba8903fca5f33d1755c29b3f673b"
+        }
+      },
+      "operation": "max",
+      "dtype": "float32",
+      "axes": [
+        -1
+      ],
+      "keepdims": false,
+      "source_check": {
+        "rtol": 1e-06,
+        "atol": 1e-06,
+        "require_dtype": false
+      },
+      "pytorch_test": {
+        "file": "pt-reductions.py",
+        "test": "test_amax + test_dim_single"
+      },
+      "tensorflow_test": {
+        "file": "tf-reductions.py",
+        "test": "MaxReductionTest._compare and _compareAll"
+      },
+      "base_shape": [
+        10,
+        10,
+        10
+      ],
+      "probes": [
+        {
+          "index": 1,
+          "origin": "paired-tfpt-2090a3b9ac74b927",
+          "path": "probes/paired-tfpt-78f2eba54f202477/1.npz",
+          "sha256": "e6b6387987a2b9a335c2faddd8dac32c92e7bf6a04dbd19bf977ad0eada3f2b0",
+          "shape": [
+            2,
+            3
+          ]
+        },
+        {
+          "index": 2,
+          "origin": "paired-tfpt-3617a2e8b3687422",
+          "path": "probes/paired-tfpt-78f2eba54f202477/2.npz",
+          "sha256": "6124abdbaf8a58d715e713c6ed5629b2698465795ae7550d9efcb1f7bf2c0a60",
+          "shape": [
+            2,
+            3,
+            4,
+            2
+          ]
+        },
+        {
+          "index": 3,
+          "origin": "paired-tfpt-a32d7d08168fa6df",
+          "path": "probes/paired-tfpt-78f2eba54f202477/3.npz",
+          "sha256": "251427f7b1d09fa6337f299c596feb381396204efcac6b6bf9acfb789960d35b",
+          "shape": [
+            2,
+            3
+          ]
+        }
+      ],
+      "source_fixture": "tfpt-78f2eba54f202477",
+      "target_original_assertion": "not-present-in-craft-program",
+      "oracle_provenance": "controlled adaptation of linked public tests"
+    },
+    {
+      "candidate_id": "paired-tfpt-63b5852e800f7ae1",
+      "direction": "tensorflow-to-pytorch",
+      "source_api": "tf.math.reduce_max",
+      "target_api": "torch.amax",
+      "case": "paired-unified/candidates/paired-tfpt-63b5852e800f7ae1/case.json",
+      "base_inputs": {
+        "path": "paired-unified/candidates/paired-tfpt-63b5852e800f7ae1/inputs.json",
+        "sha256": "6cacbb49b888e364d94928a4c935229d7b3df5b31c0ef3dd4e4f1f2f8a6aa7ee"
+      },
+      "programs": {
+        "source": {
+          "path": "local-sources/tfpt-63b5852e800f7ae1/source.py",
+          "sha256": "e7fe27def3dccdd8ddc6dc635855b616e8d0bac05486541e3d339fb8577374cd"
+        },
+        "target": {
+          "path": "local-sources/pttf-1557e77f0adaef99/source.py",
+          "sha256": "eb8e27201232f647e2376afc6e8d93ed92c1ba8903fca5f33d1755c29b3f673b"
+        }
+      },
+      "operation": "max",
+      "dtype": "int32",
+      "axes": [
+        0
+      ],
+      "keepdims": true,
+      "source_check": {
+        "rtol": 1e-06,
+        "atol": 1e-06,
+        "require_dtype": false
+      },
+      "pytorch_test": {
+        "file": "pt-reductions.py",
+        "test": "test_amax + test_dim_single_keepdim"
+      },
+      "tensorflow_test": {
+        "file": "tf-reductions.py",
+        "test": "MaxReductionTest._compare and _compareAll"
+      },
+      "base_shape": [
+        5,
+        3
+      ],
+      "probes": [
+        {
+          "index": 1,
+          "origin": "paired-tfpt-b2eb40c251ba7236",
+          "path": "probes/paired-tfpt-63b5852e800f7ae1/1.npz",
+          "sha256": "cb2f4b26984bfa2e366bebe0fb5574cae99a759540b469b15c138da319b415b6",
+          "shape": [
+            5,
+            3
+          ]
+        }
+      ],
+      "source_fixture": "tfpt-63b5852e800f7ae1",
+      "target_original_assertion": "not-present-in-craft-program",
+      "oracle_provenance": "controlled adaptation of linked public tests"
+    },
+    {
+      "candidate_id": "paired-pttf-831c82d221a0e19e",
+      "direction": "pytorch-to-tensorflow",
+      "source_api": "torch.amin",
+      "target_api": "tf.math.reduce_min",
+      "case": "paired-unified/candidates/paired-pttf-831c82d221a0e19e/case.json",
+      "base_inputs": {
+        "path": "paired-unified/candidates/paired-pttf-831c82d221a0e19e/inputs.json",
+        "sha256": "2cd45adadd11942332f0450249bcceab678a8224edd8863685d1d505ba3892e0"
+      },
+      "programs": {
+        "source": {
+          "path": "local-sources/pttf-831c82d221a0e19e/source.py",
+          "sha256": "9e53081061fbacb14d53344ee68c82d8a31e1e126a7ed17467caf53512982c47"
+        },
+        "target": {
+          "path": "local-sources/tfpt-a48a3135ba34c9d6/source.py",
+          "sha256": "a4274061fc88317cd373fe83870161a6f3946e3f1d6d90d074b73fd28af89dbe"
+        }
+      },
+      "operation": "min",
+      "dtype": "float64",
+      "axes": [
+        1
+      ],
+      "keepdims": true,
+      "source_check": {
+        "rtol": 0,
+        "atol": 0,
+        "require_dtype": true
+      },
+      "pytorch_test": {
+        "file": "pt-reductions.py",
+        "test": "test_amin + test_dim_single_keepdim"
+      },
+      "tensorflow_test": {
+        "file": "tf-reductions.py",
+        "test": "MinReductionTest._compare and _compareAll"
+      },
+      "base_shape": [
+        5,
+        5,
+        5
+      ],
+      "probes": [
+        {
+          "index": 1,
+          "origin": "paired-pttf-1557e77f0adaef99",
+          "path": "probes/paired-pttf-831c82d221a0e19e/1.npz",
+          "sha256": "7845249fb18c7ed8c499b399c4113e0e5fcb1a5081c7cf35f975b0d9b7d994fe",
+          "shape": [
+            5,
+            5,
+            5
+          ]
+        },
+        {
+          "index": 2,
+          "origin": "paired-pttf-7f5150c0f08bb347",
+          "path": "probes/paired-pttf-831c82d221a0e19e/2.npz",
+          "sha256": "95aa8001616ce7ab0316a1a866134506c16b3af7706411899a5bec86d987565f",
+          "shape": [
+            5,
+            5,
+            5
+          ]
+        },
+        {
+          "index": 3,
+          "origin": "paired-pttf-a3fdfebeab758dae",
+          "path": "probes/paired-pttf-831c82d221a0e19e/3.npz",
+          "sha256": "65490545f7fcc76bea700b4fcf242c4a10f7d1fafc8268fb8155762207a990fd",
+          "shape": [
+            5,
+            5,
+            5
+          ]
+        }
+      ],
+      "source_fixture": "pttf-831c82d221a0e19e",
+      "target_original_assertion": "not-present-in-craft-program",
+      "oracle_provenance": "controlled adaptation of linked public tests"
+    },
+    {
+      "candidate_id": "paired-pttf-a3fdfebeab758dae",
+      "direction": "pytorch-to-tensorflow",
+      "source_api": "torch.amin",
+      "target_api": "tf.math.reduce_min",
+      "case": "paired-unified/candidates/paired-pttf-a3fdfebeab758dae/case.json",
+      "base_inputs": {
+        "path": "paired-unified/candidates/paired-pttf-a3fdfebeab758dae/inputs.json",
+        "sha256": "c936cea1175570ea990ee413a414ff51e2f6078cd65200b5cf9a90ac43bd3c7a"
+      },
+      "programs": {
+        "source": {
+          "path": "local-sources/pttf-a3fdfebeab758dae/source.py",
+          "sha256": "360c6a7c84f558c05c5e6fbefd0650c8703ba263224b8773fb556fb1b769f715"
+        },
+        "target": {
+          "path": "local-sources/tfpt-a48a3135ba34c9d6/source.py",
+          "sha256": "a4274061fc88317cd373fe83870161a6f3946e3f1d6d90d074b73fd28af89dbe"
+        }
+      },
+      "operation": "min",
+      "dtype": "float64",
+      "axes": [
+        1
+      ],
+      "keepdims": true,
+      "source_check": {
+        "rtol": 0,
+        "atol": 0,
+        "require_dtype": true
+      },
+      "pytorch_test": {
+        "file": "pt-reductions.py",
+        "test": "test_amin + test_dim_single_keepdim"
+      },
+      "tensorflow_test": {
+        "file": "tf-reductions.py",
+        "test": "MinReductionTest._compare and _compareAll"
+      },
+      "base_shape": [
+        5,
+        5,
+        5
+      ],
+      "probes": [
+        {
+          "index": 1,
+          "origin": "paired-pttf-1557e77f0adaef99",
+          "path": "probes/paired-pttf-a3fdfebeab758dae/1.npz",
+          "sha256": "7845249fb18c7ed8c499b399c4113e0e5fcb1a5081c7cf35f975b0d9b7d994fe",
+          "shape": [
+            5,
+            5,
+            5
+          ]
+        },
+        {
+          "index": 2,
+          "origin": "paired-pttf-7f5150c0f08bb347",
+          "path": "probes/paired-pttf-a3fdfebeab758dae/2.npz",
+          "sha256": "95aa8001616ce7ab0316a1a866134506c16b3af7706411899a5bec86d987565f",
+          "shape": [
+            5,
+            5,
+            5
+          ]
+        },
+        {
+          "index": 3,
+          "origin": "paired-pttf-831c82d221a0e19e",
+          "path": "probes/paired-pttf-a3fdfebeab758dae/3.npz",
+          "sha256": "56a76ae1ac7dda343dead4b06857d2ed7974934cbf866612485f7446fc10ee2c",
+          "shape": [
+            5,
+            5,
+            5
+          ]
+        }
+      ],
+      "source_fixture": "pttf-a3fdfebeab758dae",
+      "target_original_assertion": "not-present-in-craft-program",
+      "oracle_provenance": "controlled adaptation of linked public tests"
+    },
+    {
+      "candidate_id": "paired-pttf-e04e7cc7feccdba9",
+      "direction": "pytorch-to-tensorflow",
+      "source_api": "torch.amin",
+      "target_api": "tf.math.reduce_min",
+      "case": "paired-unified/candidates/paired-pttf-e04e7cc7feccdba9/case.json",
+      "base_inputs": {
+        "path": "paired-unified/candidates/paired-pttf-e04e7cc7feccdba9/inputs.json",
+        "sha256": "7cf94852abcb0d9c07bad6c75576d680af085287be315a1c43d513e63877be54"
+      },
+      "programs": {
+        "source": {
+          "path": "local-sources/pttf-e04e7cc7feccdba9/source.py",
+          "sha256": "137bfc86f908cfef5a44fe59b81c6895873dc1b3214ea2044f7fb5081d3dbc48"
+        },
+        "target": {
+          "path": "local-sources/tfpt-a48a3135ba34c9d6/source.py",
+          "sha256": "a4274061fc88317cd373fe83870161a6f3946e3f1d6d90d074b73fd28af89dbe"
+        }
+      },
+      "operation": "min",
+      "dtype": "float64",
+      "axes": [
+        1,
+        2
+      ],
+      "keepdims": true,
+      "source_check": {
+        "rtol": 0,
+        "atol": 0,
+        "require_dtype": true
+      },
+      "pytorch_test": {
+        "file": "pt-reductions.py",
+        "test": "test_amin + test_dim_multi_keepdim",
+        "value_reference": "test_amin_amax_some_dims"
+      },
+      "tensorflow_test": {
+        "file": "tf-reductions.py",
+        "test": "MinReductionTest._compare and _compareAll"
+      },
+      "base_shape": [
+        5,
+        5,
+        5
+      ],
+      "probes": [
+        {
+          "index": 1,
+          "origin": "paired-pttf-1557e77f0adaef99",
+          "path": "probes/paired-pttf-e04e7cc7feccdba9/1.npz",
+          "sha256": "7845249fb18c7ed8c499b399c4113e0e5fcb1a5081c7cf35f975b0d9b7d994fe",
+          "shape": [
+            5,
+            5,
+            5
+          ]
+        },
+        {
+          "index": 2,
+          "origin": "paired-pttf-7f5150c0f08bb347",
+          "path": "probes/paired-pttf-e04e7cc7feccdba9/2.npz",
+          "sha256": "95aa8001616ce7ab0316a1a866134506c16b3af7706411899a5bec86d987565f",
+          "shape": [
+            5,
+            5,
+            5
+          ]
+        },
+        {
+          "index": 3,
+          "origin": "paired-pttf-831c82d221a0e19e",
+          "path": "probes/paired-pttf-e04e7cc7feccdba9/3.npz",
+          "sha256": "56a76ae1ac7dda343dead4b06857d2ed7974934cbf866612485f7446fc10ee2c",
+          "shape": [
+            5,
+            5,
+            5
+          ]
+        }
+      ],
+      "source_fixture": "pttf-e04e7cc7feccdba9",
+      "target_original_assertion": "not-present-in-craft-program",
+      "oracle_provenance": "controlled adaptation of linked public tests"
+    },
+    {
+      "candidate_id": "paired-tfpt-a32d7d08168fa6df",
+      "direction": "tensorflow-to-pytorch",
+      "source_api": "tf.math.reduce_min",
+      "target_api": "torch.amin",
+      "case": "paired-unified/candidates/paired-tfpt-a32d7d08168fa6df/case.json",
+      "base_inputs": {
+        "path": "paired-unified/candidates/paired-tfpt-a32d7d08168fa6df/inputs.json",
+        "sha256": "5488ee9e3362df2042d003dd1f9d90c348ac5469892d3ad296bccf8c7f9e9663"
+      },
+      "programs": {
+        "source": {
+          "path": "local-sources/tfpt-a32d7d08168fa6df/source.py",
+          "sha256": "e76bb2290b4e2f88515a72e8d833be39dbf1d23dbb76c94c0205d013dc507b33"
+        },
+        "target": {
+          "path": "local-sources/pttf-831c82d221a0e19e/source.py",
+          "sha256": "9e53081061fbacb14d53344ee68c82d8a31e1e126a7ed17467caf53512982c47"
+        }
+      },
+      "operation": "min",
+      "dtype": "float32",
+      "axes": [
+        1
+      ],
+      "keepdims": false,
+      "source_check": {
+        "rtol": 1e-06,
+        "atol": 1e-06,
+        "require_dtype": false
+      },
+      "pytorch_test": {
+        "file": "pt-reductions.py",
+        "test": "test_amin + test_dim_single"
+      },
+      "tensorflow_test": {
+        "file": "tf-reductions.py",
+        "test": "MinReductionTest._compare and _compareAll"
+      },
+      "base_shape": [
+        2,
+        3
+      ],
+      "probes": [
+        {
+          "index": 1,
+          "origin": "paired-tfpt-2090a3b9ac74b927",
+          "path": "probes/paired-tfpt-a32d7d08168fa6df/1.npz",
+          "sha256": "e6b6387987a2b9a335c2faddd8dac32c92e7bf6a04dbd19bf977ad0eada3f2b0",
+          "shape": [
+            2,
+            3
+          ]
+        },
+        {
+          "index": 2,
+          "origin": "paired-tfpt-3617a2e8b3687422",
+          "path": "probes/paired-tfpt-a32d7d08168fa6df/2.npz",
+          "sha256": "6124abdbaf8a58d715e713c6ed5629b2698465795ae7550d9efcb1f7bf2c0a60",
+          "shape": [
+            2,
+            3,
+            4,
+            2
+          ]
+        },
+        {
+          "index": 3,
+          "origin": "paired-tfpt-78f2eba54f202477",
+          "path": "probes/paired-tfpt-a32d7d08168fa6df/3.npz",
+          "sha256": "e7969870abc07426456067d132ee427e5b34256e43a7a29f9635eb171504f5cd",
+          "shape": [
+            10,
+            10,
+            10
+          ]
+        }
+      ],
+      "source_fixture": "tfpt-a32d7d08168fa6df",
+      "target_original_assertion": "not-present-in-craft-program",
+      "oracle_provenance": "controlled adaptation of linked public tests"
+    },
+    {
+      "candidate_id": "paired-tfpt-b61f92566504966b",
+      "direction": "tensorflow-to-pytorch",
+      "source_api": "tf.math.reduce_min",
+      "target_api": "torch.amin",
+      "case": "paired-unified/candidates/paired-tfpt-b61f92566504966b/case.json",
+      "base_inputs": {
+        "path": "paired-unified/candidates/paired-tfpt-b61f92566504966b/inputs.json",
+        "sha256": "db545d63a847344c14cdd6baf8413fad9d466d2f9ef7a21b5d72491f448b5f36"
+      },
+      "programs": {
+        "source": {
+          "path": "local-sources/tfpt-b61f92566504966b/source.py",
+          "sha256": "7afdab964763d2321f46369839373d0ac517c1506997ce943198f85bdd22f547"
+        },
+        "target": {
+          "path": "local-sources/pttf-831c82d221a0e19e/source.py",
+          "sha256": "9e53081061fbacb14d53344ee68c82d8a31e1e126a7ed17467caf53512982c47"
+        }
+      },
+      "operation": "min",
+      "dtype": "float32",
+      "axes": [
+        0,
+        2
+      ],
+      "keepdims": false,
+      "source_check": {
+        "rtol": 1e-06,
+        "atol": 1e-06,
+        "require_dtype": false
+      },
+      "pytorch_test": {
+        "file": "pt-reductions.py",
+        "test": "test_amin + test_dim_multi",
+        "value_reference": "test_amin_amax_some_dims"
+      },
+      "tensorflow_test": {
+        "file": "tf-reductions.py",
+        "test": "MinReductionTest._compare and _compareAll"
+      },
+      "base_shape": [
+        2,
+        3,
+        4,
+        2
+      ],
+      "probes": [
+        {
+          "index": 1,
+          "origin": "paired-tfpt-3617a2e8b3687422",
+          "path": "probes/paired-tfpt-b61f92566504966b/1.npz",
+          "sha256": "6124abdbaf8a58d715e713c6ed5629b2698465795ae7550d9efcb1f7bf2c0a60",
+          "shape": [
+            2,
+            3,
+            4,
+            2
+          ]
+        },
+        {
+          "index": 2,
+          "origin": "paired-tfpt-78f2eba54f202477",
+          "path": "probes/paired-tfpt-b61f92566504966b/2.npz",
+          "sha256": "e7969870abc07426456067d132ee427e5b34256e43a7a29f9635eb171504f5cd",
+          "shape": [
+            10,
+            10,
+            10
+          ]
+        }
+      ],
+      "source_fixture": "tfpt-b61f92566504966b",
+      "target_original_assertion": "not-present-in-craft-program",
+      "oracle_provenance": "controlled adaptation of linked public tests"
+    },
+    {
+      "candidate_id": "paired-tfpt-b2eb40c251ba7236",
+      "direction": "tensorflow-to-pytorch",
+      "source_api": "tf.math.reduce_min",
+      "target_api": "torch.amin",
+      "case": "paired-unified/candidates/paired-tfpt-b2eb40c251ba7236/case.json",
+      "base_inputs": {
+        "path": "paired-unified/candidates/paired-tfpt-b2eb40c251ba7236/inputs.json",
+        "sha256": "54cac130abe8536cebf0415b8f74830782b8e5cc63204d2f4a36fae1e7abd883"
+      },
+      "programs": {
+        "source": {
+          "path": "local-sources/tfpt-b2eb40c251ba7236/source.py",
+          "sha256": "d932da0a8e4aeece89a6b012aee87962a931261f1ffa5d13c567466cb2b1923f"
+        },
+        "target": {
+          "path": "local-sources/pttf-831c82d221a0e19e/source.py",
+          "sha256": "9e53081061fbacb14d53344ee68c82d8a31e1e126a7ed17467caf53512982c47"
+        }
+      },
+      "operation": "min",
+      "dtype": "int32",
+      "axes": [
+        0
+      ],
+      "keepdims": true,
+      "source_check": {
+        "rtol": 1e-06,
+        "atol": 1e-06,
+        "require_dtype": false
+      },
+      "pytorch_test": {
+        "file": "pt-reductions.py",
+        "test": "test_amin + test_dim_single_keepdim"
+      },
+      "tensorflow_test": {
+        "file": "tf-reductions.py",
+        "test": "MinReductionTest._compare and _compareAll"
+      },
+      "base_shape": [
+        5,
+        3
+      ],
+      "probes": [
+        {
+          "index": 1,
+          "origin": "paired-tfpt-63b5852e800f7ae1",
+          "path": "probes/paired-tfpt-b2eb40c251ba7236/1.npz",
+          "sha256": "be5c42ee6cd70ed4e3e4e377f1f9bfc50253fd2eb23bf66cfb122757cbc57f69",
+          "shape": [
+            5,
+            3
+          ]
+        }
+      ],
+      "source_fixture": "tfpt-b2eb40c251ba7236",
+      "target_original_assertion": "not-present-in-craft-program",
+      "oracle_provenance": "controlled adaptation of linked public tests"
+    },
+    {
+      "candidate_id": "paired-tfpt-a48a3135ba34c9d6",
+      "direction": "tensorflow-to-pytorch",
+      "source_api": "tf.math.reduce_min",
+      "target_api": "torch.amin",
+      "case": "paired-unified/candidates/paired-tfpt-a48a3135ba34c9d6/case.json",
+      "base_inputs": {
+        "path": "paired-unified/candidates/paired-tfpt-a48a3135ba34c9d6/inputs.json",
+        "sha256": "decc58b486b4f46720491c2aa73f33b738ada3dae9a8534e30070d11fc041710"
+      },
+      "programs": {
+        "source": {
+          "path": "local-sources/tfpt-a48a3135ba34c9d6/source.py",
+          "sha256": "a4274061fc88317cd373fe83870161a6f3946e3f1d6d90d074b73fd28af89dbe"
+        },
+        "target": {
+          "path": "local-sources/pttf-831c82d221a0e19e/source.py",
+          "sha256": "9e53081061fbacb14d53344ee68c82d8a31e1e126a7ed17467caf53512982c47"
+        }
+      },
+      "operation": "min",
+      "dtype": "float64",
+      "axes": [
+        -1
+      ],
+      "keepdims": false,
+      "source_check": {
+        "rtol": 1e-06,
+        "atol": 1e-06,
+        "require_dtype": false
+      },
+      "pytorch_test": {
+        "file": "pt-reductions.py",
+        "test": "test_amin + test_dim_single"
+      },
+      "tensorflow_test": {
+        "file": "tf-reductions.py",
+        "test": "MinReductionTest._compare and _compareAll"
+      },
+      "base_shape": [
+        10,
+        10,
+        10
+      ],
+      "probes": [
+        {
+          "index": 1,
+          "origin": "paired-pttf-1557e77f0adaef99",
+          "path": "probes/paired-tfpt-a48a3135ba34c9d6/1.npz",
+          "sha256": "3c451c1f3ac531957c982a392c992348ac51ee5b1a94b97bcb9ab2c2e46061bf",
+          "shape": [
+            5,
+            5,
+            5
+          ]
+        },
+        {
+          "index": 2,
+          "origin": "paired-pttf-7f5150c0f08bb347",
+          "path": "probes/paired-tfpt-a48a3135ba34c9d6/2.npz",
+          "sha256": "5e977bb1f15bbd5139852d9cff9c47decd1f309975d753d31207226d00118902",
+          "shape": [
+            5,
+            5,
+            5
+          ]
+        },
+        {
+          "index": 3,
+          "origin": "paired-pttf-831c82d221a0e19e",
+          "path": "probes/paired-tfpt-a48a3135ba34c9d6/3.npz",
+          "sha256": "dad709b60353010def189b47820e0a7c9f958cf02ccd517fb40343418d00033e",
+          "shape": [
+            5,
+            5,
+            5
+          ]
+        }
+      ],
+      "source_fixture": "tfpt-a48a3135ba34c9d6",
+      "target_original_assertion": "not-present-in-craft-program",
+      "oracle_provenance": "controlled adaptation of linked public tests"
+    }
+  ]
+}

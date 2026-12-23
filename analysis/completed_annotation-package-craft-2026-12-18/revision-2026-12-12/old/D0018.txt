@@ -1,0 +1,17 @@
+旧包 D0018 意图复核原文节选。原文中的路径相对于旧包。
+
+、测试意图是否保持
+
+- 源目标：检查 reciprocal 输出数值、shape、dtype 与原生 PyTorch 参考一致；目标使用对应 TensorFlow 参考。
+- 意图标签：**不保持（精度要求放宽）**。
+- 判断依据：源 float32/float64 的默认 rtol=1e-5、atol=1e-6；目标显式 rtol=atol=1e-3。目标分别放宽相对容差 100 倍、绝对容差 1000 倍，未保留源精度要求。
+- 输入配置：源选择 float 且 min_value=1，经默认 1.1 线性缩放后下限约 0.9091；目标选择 numeric，不指定数值边界。实际类型集合见环境覆盖记录。
+
+|obligation_id|义务|结论及依据|
+|---|---|---|
+|D0018-I01|对应场景的数值比较机制及 shape、dtype 检查|保留；两端通过 H/function_testing.py:784、:1163 调用 H/assertions.py:106 的 value_test。精度要求另列。|
+|D0018-I02|源数值精度要求|不保持；具体默认值见 H/assertions.py:4、H/function_testing.py:784，目标覆盖值见测试摘录。|
+|D0018-I03|数值输入覆盖|保持（共同类型）；目标数值范围扩大，测试声明的类型类别由 float 扩为 numeric，不构成源输入约束遗漏。见两端测试参数、H/hypothesis_helpers/array_helpers.py:291、general_helpers.py:53。|
+|D0018-I04|shape 生成配置|保持；两端默认 0～5 维、各维长度 1～10。|
+|D0018-I05|测试声明的类型覆盖|保持；源选择 float，目标选择 numeric；源类型类别要求保留或扩大。底层支持配置的差异单列，不作为意图缺失。|
+

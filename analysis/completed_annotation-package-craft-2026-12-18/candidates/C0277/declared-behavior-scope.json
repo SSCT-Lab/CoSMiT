@@ -1,0 +1,36 @@
+{
+  "source_check": {
+    "rtol": 0.001,
+    "atol": 0.001,
+    "require_dtype": false
+  },
+  "oracle_provenance": "controlled adaptation of linked public tests",
+  "axes": [],
+  "keepdims": false,
+  "dtype": "float16",
+  "input_index": 0,
+  "additional_indices": [
+    1,
+    2
+  ],
+  "binding": {
+    "x": {
+      "shape": [
+        2,
+        5
+      ],
+      "dtype": "float16",
+      "declared_dtype": "float16"
+    }
+  },
+  "changes": [
+    "Bind both native programs to the original source arrays and declared source dtypes.",
+    "Keep each program's operation, flags and literal parameters."
+  ],
+  "adapter": "ablation_pilot.py",
+  "settings": {
+    "purpose": "positional numeric diagnosis",
+    "atol": 1e-05,
+    "rtol": 1e-05
+  }
+}

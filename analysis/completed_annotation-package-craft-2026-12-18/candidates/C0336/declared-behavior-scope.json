@@ -1,0 +1,55 @@
+{
+  "source_check": {
+    "atol": null,
+    "rtol": null,
+    "require_dtype": false
+  },
+  "controls": {
+    "shift": [
+      1,
+      2
+    ],
+    "axis": [
+      1,
+      0
+    ]
+  },
+  "dtype": "float32",
+  "input_index": 0,
+  "additional_indices": [
+    1,
+    2
+  ],
+  "binding": {
+    "x": {
+      "shape": [
+        3,
+        4
+      ],
+      "dtype": "float32",
+      "declared_dtype": "float32"
+    },
+    "shift": [
+      1,
+      2
+    ],
+    "axis": [
+      1,
+      0
+    ]
+  },
+  "changes": [
+    "Same source tensors and declared dtypes on both sides.",
+    "Use original target controls."
+  ],
+  "adapter": "tf_array.py",
+  "settings": {
+    "purpose": "positional numeric diagnosis",
+    "atol": 1e-05,
+    "rtol": 1e-05
+  },
+  "target_literals": {
+    "shifts": 0,
+    "dims": 2
+  }
+}

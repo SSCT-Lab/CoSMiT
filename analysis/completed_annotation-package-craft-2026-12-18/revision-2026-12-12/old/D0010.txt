@@ -1,0 +1,18 @@
+旧包 D0010 意图复核原文节选。原文中的路径相对于旧包。
+
+、测试意图是否保持
+
+- 源测试目标：检查双曲余弦输出的数值、shape、dtype 与原生 PyTorch 参考一致。
+- 目标对应检查：与原生 TensorFlow 参考比较，采用同一公共检查器及默认精度要求。
+- 意图标签：**保持**。
+
+|obligation_id|测试义务|结论|依据|
+|---|---|---|---|
+|D0010-I01|共同浮点场景的数值、shape、dtype 检查|保持|两端调用 H/function_testing.py:784 的 test_frontend_function，经 :1163 调用 value_test；H/assertions.py:106 检查 shape、dtype 并比较数值。|
+|D0010-I02|数值精度要求|保持|两端使用默认容差；float32/float64 的 rtol=1e-5，atol=1e-6。|
+|D0010-I03|共同 dtype、同一后端下的数值和 shape 生成配置|保持|两端均从 dtype 数值边界出发，采用默认 1.1 线性 safety factor；shape 配置相同，见 H/hypothesis_helpers/array_helpers.py:291、general_helpers.py:53。|
+|D0010-I04|dtype 类别设置中的源浮点类别|保持|目标选择 float_and_complex；H/hypothesis_helpers/dtype_helpers.py:50 的类别映射将浮点与复数集合求并集，类别设置保留了 float。新增复数类别本身不构成源检查丢失。|
+|D0010-I05|测试声明的类型覆盖|保持|源选择 float，目标选择 float_and_complex；源类型类别要求保留或扩大。底层支持配置的差异单列，不作为意图缺失。|
+
+- 别名及 out 不纳入本组固定入口、仅 input 参数的主结论。
+

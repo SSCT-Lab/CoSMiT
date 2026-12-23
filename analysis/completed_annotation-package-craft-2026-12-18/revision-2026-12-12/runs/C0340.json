@@ -1,0 +1,33 @@
+{
+  "candidate_id": "paired-pttf-7341af7825b45c9e",
+  "source_case_id": "pttf-7341af7825b45c9e",
+  "source_api": "torch.cat",
+  "target_api": "tf.concat",
+  "direction": "pytorch-to-tensorflow",
+  "source_executed": true,
+  "target_executed": true,
+  "numeric_diagnostic": {
+    "agrees": true,
+    "atol": 1e-05,
+    "rtol": 1e-05,
+    "used_for_S_or_P": false,
+    "leaves": [
+      {
+        "key": "output_0",
+        "source_shape": [
+          9812,
+          2
+        ],
+        "target_shape": [
+          9812,
+          2
+        ],
+        "source_storage_dtype": "int64",
+        "target_storage_dtype": "int64",
+        "agrees": true,
+        "comparison": "exact"
+      }
+    ]
+  },
+  "output_leaf_locations_match": true
+}

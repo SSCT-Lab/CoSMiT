@@ -1,0 +1,12 @@
+旧包 D0011 意图复核原文节选。原文中的路径相对于旧包。
+
+、测试意图是否保持
+
+- 意图标签：**不保持（显式类型类别收窄）**。
+- 主要依据：源选择 valid，目标明确改为 float，删除非浮点类别。共同浮点场景的生成配置、检查与容差一致。
+- D0011-I01（输出检查）：两端调用 H/function_testing.py:784 的 test_frontend_function，经 :1163 调用 value_test，H/assertions.py:106 检查 shape、dtype 并比较数值。
+- D0011-I02（精度配置）：两端均沿用默认容差；float32/float64 的 rtol=1e-5、atol=1e-6。相同容差不单独证明检查目标相同。
+- D0011-I03（生成范围与类型）：依据两端摘录、H/hypothesis_helpers/array_helpers.py:291、general_helpers.py:53、dtype_helpers.py:106，结论见主要依据。
+- D0011-I04（shape 生成配置）：保持，两端均默认 0～5 维、各维长度 1～10。
+- out 或 out=None 不作为本组独立输出容器复用义务。
+

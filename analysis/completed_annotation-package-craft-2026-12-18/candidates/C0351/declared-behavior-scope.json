@@ -1,0 +1,45 @@
+{
+  "source_check": {
+    "rtol": 1e-06,
+    "atol": 1e-06,
+    "require_dtype": false
+  },
+  "oracle_provenance": "controlled adaptation of linked public tests",
+  "axes": [
+    -1
+  ],
+  "keepdims": false,
+  "dtype": "float32",
+  "input_index": 0,
+  "additional_indices": [
+    1,
+    2,
+    3
+  ],
+  "binding": {
+    "x": {
+      "shape": [
+        10,
+        10,
+        10
+      ],
+      "dtype": "float32",
+      "declared_dtype": "float32"
+    },
+    "axis": -1
+  },
+  "changes": [
+    "Same source tensors and declared dtypes on both sides.",
+    "Use original target controls."
+  ],
+  "adapter": "ablation_pilot.py",
+  "settings": {
+    "purpose": "positional numeric diagnosis",
+    "atol": 1e-05,
+    "rtol": 1e-05
+  },
+  "target_literals": {
+    "dim": 1,
+    "keepdim": true
+  }
+}

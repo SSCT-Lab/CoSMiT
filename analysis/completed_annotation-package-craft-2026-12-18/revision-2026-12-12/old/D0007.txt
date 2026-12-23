@@ -1,0 +1,19 @@
+旧包 D0007 意图复核原文节选。原文中的路径相对于旧包。
+
+、测试意图是否保持
+
+- 源测试目标：检查反三角函数输出的数值、shape、dtype 与原生 PyTorch 参考一致。
+- 目标对应检查：与原生 TensorFlow 参考比较，使用同一公共检查器和默认容差。
+- 意图标签：**保持**。
+
+|obligation_id|测试义务|结论|依据|
+|---|---|---|---|
+|D0007-I01|数值一致性检查|保持|两端调用 H/function_testing.py:784 的 test_frontend_function，经 :1163 调用 value_test。|
+|D0007-I02|shape、dtype 检查|保持|两端默认 test_dtypes=True；H/assertions.py:106 调用 assert_same_type_and_shape。|
+|D0007-I03|数值精度要求|保持|两端均沿用默认容差；float32/float64 的 rtol=1e-5，atol=1e-6，见 H/assertions.py:4 和 H/function_testing.py:784。|
+|D0007-I04|数值输入覆盖|保持（共同 dtype）|两端均调用 dtype_and_values(get_dtypes("float"))，不指定数值上下限；均按 dtype 边界及默认 1.1 线性 safety factor 生成输入。同一 dtype、同一后端下数值生成配置一致。见两端测试参数、H/hypothesis_helpers/array_helpers.py:291 和 general_helpers.py:53。|
+|D0007-I05|shape 生成配置|保持|两端均默认 0～5 维、各维长度 1～10。|
+|D0007-I06|测试声明的类型覆盖|保持|源选择 float，目标选择 float；源类型类别要求保留或扩大。底层支持配置的差异单列，不作为意图缺失。|
+
+- 别名和 out：固定入口、仅 input 参数的包装函数不涉及额外别名覆盖或输出容器复用，不将这些配置差异计入主结论。
+

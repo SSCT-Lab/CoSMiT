@@ -1,0 +1,36 @@
+{
+  "candidate_id": "paired-tfpt-51b55bc5cc9f51d3",
+  "source_case_id": "tfpt-51b55bc5cc9f51d3",
+  "source_api": "tf.math.log1p",
+  "target_api": "torch.log1p",
+  "direction": "tensorflow-to-pytorch",
+  "source_executed": true,
+  "target_executed": true,
+  "numeric_diagnostic": {
+    "agrees": true,
+    "atol": 1e-05,
+    "rtol": 1e-05,
+    "used_for_S_or_P": false,
+    "leaves": [
+      {
+        "key": "output_0",
+        "source_shape": [
+          1,
+          3,
+          2
+        ],
+        "target_shape": [
+          1,
+          3,
+          2
+        ],
+        "source_storage_dtype": "float64",
+        "target_storage_dtype": "float64",
+        "agrees": true,
+        "comparison": "absolute_relative_positionwise_nonfinite",
+        "max_finite_absolute_difference": 1.3877787807814457e-17
+      }
+    ]
+  },
+  "output_leaf_locations_match": true
+}
