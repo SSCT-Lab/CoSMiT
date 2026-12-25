@@ -25,7 +25,8 @@ from run_ablation_1025 import search
 torch.set_num_threads(1)
 tf.config.threading.set_intra_op_parallelism_threads(1)
 tf.config.threading.set_inter_op_parallelism_threads(1)
-dest=ROOT/'analysis/results/combined-109-468/craft-timing'
+restored='--restored' in sys.argv
+dest=ROOT/'analysis/results'/('craft-original-controls' if restored else 'combined-109-468')/'craft-timing'
 dest.mkdir(exist_ok=True)
 aligned=read(ROOT/'analysis/results/craft-frozen-v1-comparison/aligned.json')
 index={x['candidate']:x for x in read(OUT/'eligibility-screen/candidates.json')}
@@ -36,6 +37,17 @@ for name in sorted(set(x['campaign'] for x in aligned)):
         cases[c['candidate_id']]=c
     for x in read(OUT/name/'results.json')['results']:
         prior[x['candidate_id']]=x
+delta=OUT.parent/'craft-original-controls'
+updates={}
+if restored:
+    updates={x['candidate_id']:x for x in read(delta/'local.json')}
+    assert len(updates)==51
+    prior.update(updates)
+    for row in aligned:
+        result=prior[row['candidate_id']]['variants']['full']
+        probe=result['probes']
+        row.update(full=result['verdict'], search_tested=probe['tested_inputs'] if probe else 0,
+                   witness=probe['witness'] if probe else result['base']['witness'])
 unary.source=unary.DEST/'public-source.py'
 helpers={}
 for path in mat.DEST.glob('*.py'):
@@ -61,10 +73,22 @@ def finish(records,start):
 def live(fn,records,**kwargs):
     """Instrument only the input loop of the original runtime; retain its actual checks."""
     src=inspect.getsource(fn)
+    if restored and fn is pilot.execute:
+        src=src.replace('except (ValueError, TypeError','except (IndexError, ValueError, TypeError')
     loop='for ref in probe_refs:' if fn is pilot.execute else 'for i,seed in enumerate((None,7,18)):'
     assert src.count(loop)==1
     lines=[]
     for line in src.splitlines():
+        if restored and fn is not pilot.execute and ('=invoke(' in line or 'numpy_value(invoke(' in line):
+            # These two adapters originally assumed both calls returned.
+            lines.extend(['                    try:', '    '+line,
+                          '                    except (RuntimeError,IndexError,ValueError,tf.errors.OpError) as exc:',
+                          '                        if side!="target" or cid not in updates or checks[0]: raise',
+                          '                        repeats.append(dict(source=dict(state="undetermined",clauses=[]),generic=dict(state="undetermined",clauses=[]),target_error=type(exc).__name__,source_reference_failures=[]))',
+                          '                        break'])
+            continue
+        if restored and fn is not pilot.execute and line.startswith(('            generic = pilot.clauses','            if meta: generic=')):
+            lines.append('            if repeats and repeats[-1].get("target_error"): break')
         if line.strip().startswith(('expected = reference(case','expected = np.asarray(reference','repeats=[]')):
             lines.append('        start=clock()')
         if line.strip().startswith(('for _ in range(3):','for repeat in range(3):')):
@@ -76,8 +100,8 @@ def live(fn,records,**kwargs):
             continue
         lines.append(line)
     src='\n'.join(lines)
-    assert src.count('start=clock()')==src.count('if finish(')==src.count('if repeats and')==1
-    ns=dict(fn.__globals__,clock=clock,finish=finish,**kwargs)
+    assert src.count('start=clock()')==src.count('if finish(')==src.count('if repeats and repeats[0]')==1
+    ns=dict(fn.__globals__,clock=clock,finish=finish,updates=updates,**kwargs)
     exec(compile(src,'live_'+fn.__module__,'exec'),ns)
     return ns[fn.__name__]
 
@@ -141,7 +165,9 @@ def run(row):
     for j,r in enumerate(records):
         assert r['input_index']==j
         for k,y in enumerate(r['repeats']):
-            assert not (y.get('source_error') or y.get('target_error') or y['source_reference_failures']),cid
+            assert not (y.get('source_error') or y['source_reference_failures']),cid
+            error=prior_case['observations'][j]['repeats'][k].get('error','')
+            assert (y.get('target_error') or '').split(':')[0]==error.split(':')[0],(cid,j,error,y.get('target_error'))
             assert y['source']==prior_case['observations'][j]['repeats'][k]['source'],cid
     return dict(candidate=cid,campaign=name,source_api=row['source_api'],verdict=result['verdict'],witness=row['witness'],
                 pairs=sum(len(x['repeats']) for x in records),probes=len(records)-1,
@@ -153,6 +179,13 @@ with tempfile.TemporaryDirectory() as tmp:
     with zipfile.ZipFile(PACKAGE) as z: z.extractall(base)
     for rel,sha in read(base/'SHA256.json').items():
         assert digest((base/rel).read_bytes())==sha,rel
+    for cid,change in updates.items():
+        rel=index[cid]['input_manifest']
+        original,=read(base/rel)
+        revised,=read(delta/'overlay'/rel)
+        assert original['arguments'].pop('target_control_overrides')==change['removed']
+        assert original['arguments']==revised['arguments']
+        (base/rel).write_bytes((delta/'overlay'/rel).read_bytes())
     for row in aligned:
         for p in cases[row['candidate_id']]['probes']:
             assert digest((OUT/row['campaign']/p['path']).read_bytes())==p['sha256']
@@ -173,8 +206,8 @@ with tempfile.TemporaryDirectory() as tmp:
             values.append(dict(order_seed=seed,**run(row)))
             if j%100==99: print(seed,j+1,flush=True)
         wall=clock()-start_wall
-        assert len(values)==468 and sum(v['probes'] for v in values)==727
-        assert sum(v['pairs'] for v in values)==1363
+        assert len(values)==468 and sum(v['probes'] for v in values)==sum(x['search_tested'] for x in aligned)
+        assert sum(v['pairs'] for v in values)==468+sum(v['probes'] for v in values)+2*sum(v['verdict']=='refuted' for v in values)
         stats=dict(seed=seed,driver_s=wall,**{k:sum(v[k] for v in values) for k in ('pairs','probes','base_ms','additional_ms','full_ms')})
         print(stats,flush=True)
         summaries.append(stats)
@@ -184,4 +217,4 @@ with tempfile.TemporaryDirectory() as tmp:
         writer.writeheader()
         writer.writerows(rows)
     (dest/'summary.json').write_text(json.dumps(dict(torch=torch.__version__,tensorflow=tf.__version__,numpy=np.__version__,
-        package=digest(PACKAGE.read_bytes()),warmup=summaries[0],runs=summaries[1:]),indent=2),encoding='utf8')
+        package=digest(PACKAGE.read_bytes()),restored_pairs=len(updates),warmup=summaries[0],runs=summaries[1:]),indent=2),encoding='utf8')
