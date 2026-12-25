@@ -1,0 +1,21 @@
+from pathlib import Path
+import numpy as np
+import torch
+
+tensor_specs = {}
+
+def load_inputs(path=None):
+    path = path or Path(__file__).with_name('inputs.npz')
+    with np.load(path, allow_pickle=False) as arrays:
+        return {key: torch.tensor(arrays[key], dtype=getattr(torch, dtype), requires_grad=grad)
+                 for key, (dtype, grad) in tensor_specs.items()}
+
+def call(inputs):
+    tensor = inputs.__getitem__
+    args = []
+    kwargs = {'base': 2, 'end': 1.0, 'start': 0.1, 'steps': 5}
+    return torch.logspace(*args, **kwargs)
+
+if __name__ == '__main__':
+    torch.manual_seed(3319530816)
+    result = call(load_inputs(globals().get('fixture_path')))

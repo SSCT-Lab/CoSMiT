@@ -1,0 +1,31 @@
+{
+  "candidate_id": "paired-tfpt-035ca9847776a76f",
+  "source_case_id": "tfpt-035ca9847776a76f",
+  "source_api": "tf.math.greater",
+  "target_api": "torch.gt",
+  "direction": "tensorflow-to-pytorch",
+  "source_executed": true,
+  "target_executed": true,
+  "numeric_diagnostic": {
+    "agrees": true,
+    "atol": 1e-05,
+    "rtol": 1e-05,
+    "used_for_S_or_P": false,
+    "leaves": [
+      {
+        "key": "output_0",
+        "source_shape": [
+          6
+        ],
+        "target_shape": [
+          6
+        ],
+        "source_storage_dtype": "bool",
+        "target_storage_dtype": "bool",
+        "agrees": true,
+        "comparison": "exact"
+      }
+    ]
+  },
+  "output_leaf_locations_match": true
+}

@@ -1,0 +1,54 @@
+{
+  "case_id": "review-3a25916269f672e8cd2dcd7f",
+  "source_case_id": "pttf-99aee2ed755bdb5f",
+  "versions": {
+    "numpy": "2.1.3",
+    "torch": "2.9.1+cpu",
+    "tensorflow": "2.20.0"
+  },
+  "semantic_verdict": "not-assigned",
+  "model_calls": 0,
+  "source": {
+    "exit_code": 0,
+    "executed": true,
+    "seconds": 3.5927308001555502,
+    "trace": {
+      "executed": true,
+      "framework": "torch",
+      "operations": [
+        "aten.lift_fresh.default",
+        "aten._to_copy.default",
+        "aten.lift_fresh.default",
+        "aten._to_copy.default",
+        "aten.bucketize.Tensor"
+      ],
+      "output_structure": "Tensor"
+    }
+  },
+  "target": {
+    "exit_code": 0,
+    "executed": true,
+    "seconds": 6.275970000308007,
+    "trace": {
+      "executed": true,
+      "framework": "tf",
+      "operations": [
+        "Shape",
+        "Reshape",
+        "Shape",
+        "StridedSlice",
+        "Shape",
+        "StridedSlice",
+        "Pack",
+        "Reshape",
+        "Pack",
+        "Reshape",
+        "UpperBound",
+        "Shape",
+        "Reshape",
+        "Reshape"
+      ],
+      "output_structure": "EagerTensor"
+    }
+  }
+}

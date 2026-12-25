@@ -1,0 +1,986 @@
+{
+  "reviewed_program_pairs": 12,
+  "distinct_source_fixtures": 6,
+  "fresh_structural_or_state_side_executions": 16,
+  "findings": {
+    "requested-stride-missing": 5,
+    "inplace-side-effect-missing": 3,
+    "solver-sensitive-numerical-difference": 3,
+    "tie-compatible-indices": 1
+  },
+  "scope": "API-derived checks on the original frozen inputs; observed difference subset",
+  "results": [
+    {
+      "candidate_id": "review-31046b34f975db7d346d4912",
+      "source_case_id": "pttf-46252466f8b0023b",
+      "source_api": "torch.empty_strided",
+      "generator": "dllens",
+      "contract_sources": [
+        "https://docs.pytorch.org/docs/2.9/generated/torch.empty_strided.html",
+        "https://www.tensorflow.org/api_docs/python/tf/raw_ops/Empty"
+      ],
+      "programs": {
+        "source": {
+          "path": "local-sources/review-31046b34f975db7d346d4912/source.py",
+          "sha256": "f0a35c43edff68364bc81e827e853586889a4a2d452dc1b94c15fd791c8c89ca"
+        },
+        "target": {
+          "path": "local-sources/review-31046b34f975db7d346d4912/target.py",
+          "sha256": "d179d1d6a4d7b3e33a623cd7d12bb1d3a2bb267ae64b854bfa9a5ab31109c76a"
+        }
+      },
+      "intent_gold": null,
+      "behavior_gold": null,
+      "requested_stride": [
+        4,
+        2
+      ],
+      "source": {
+        "shape": [
+          2,
+          2
+        ],
+        "dtype": "torch.float32",
+        "observed_stride": [
+          4,
+          2
+        ]
+      },
+      "target": {
+        "shape": [
+          2,
+          2
+        ],
+        "dtype": "<dtype: 'float32'>",
+        "observed_stride": null
+      },
+      "source_stride_matches_request": true,
+      "target_shape_matches_request": true,
+      "target_operations": [
+        "Fill"
+      ],
+      "positional_output_comparison_sufficient": false,
+      "check": "requested-stride",
+      "finding": "requested-stride-missing"
+    },
+    {
+      "candidate_id": "review-260b4baf7cb144d301ed1976",
+      "source_case_id": "pttf-ab85e3bb64a1ffea",
+      "source_api": "torch.empty_strided",
+      "generator": "dllens",
+      "contract_sources": [
+        "https://docs.pytorch.org/docs/2.9/generated/torch.empty_strided.html",
+        "https://www.tensorflow.org/api_docs/python/tf/raw_ops/Empty"
+      ],
+      "programs": {
+        "source": {
+          "path": "local-sources/review-260b4baf7cb144d301ed1976/source.py",
+          "sha256": "e1191b2053d2249f205eaae087bb6e82cf9acf24ebdf2d216f82cdc32776a5a5"
+        },
+        "target": {
+          "path": "local-sources/review-260b4baf7cb144d301ed1976/target.py",
+          "sha256": "f20f4a0e7685b8db8638433e6c3529511189cb39d4ce1ce426c2945e38c97346"
+        }
+      },
+      "intent_gold": null,
+      "behavior_gold": null,
+      "requested_stride": [
+        1,
+        2
+      ],
+      "source": {
+        "shape": [
+          2,
+          3
+        ],
+        "dtype": "torch.float32",
+        "observed_stride": [
+          1,
+          2
+        ]
+      },
+      "target": {
+        "shape": [
+          2,
+          3
+        ],
+        "dtype": "<dtype: 'float32'>",
+        "observed_stride": null
+      },
+      "source_stride_matches_request": true,
+      "target_shape_matches_request": true,
+      "target_operations": [
+        "Const",
+        "Fill"
+      ],
+      "positional_output_comparison_sufficient": false,
+      "check": "requested-stride",
+      "finding": "requested-stride-missing"
+    },
+    {
+      "candidate_id": "review-456a818a6f3b8cad309cd7d2",
+      "source_case_id": "pttf-275ca7b0bff95558",
+      "source_api": "torch.nn.functional.dropout",
+      "generator": "dllens",
+      "contract_sources": [
+        "https://docs.pytorch.org/docs/2.9/generated/torch.nn.functional.dropout.html",
+        "https://www.tensorflow.org/api_docs/python/tf/nn/dropout"
+      ],
+      "programs": {
+        "source": {
+          "path": "local-sources/review-456a818a6f3b8cad309cd7d2/source.py",
+          "sha256": "41057fef33a0c756147230254888f4463cc0a849f767a7822ad7372627058f91"
+        },
+        "target": {
+          "path": "local-sources/review-456a818a6f3b8cad309cd7d2/target.py",
+          "sha256": "09298800f4cf6b32489252881db887a92162e555356ae104281ddda4445bba68"
+        }
+      },
+      "intent_gold": null,
+      "behavior_gold": null,
+      "p": 0.5,
+      "training": true,
+      "inplace": true,
+      "mask_disagreement_fraction": 0.4952014218009479,
+      "source": {
+        "shape": [
+          2110,
+          16
+        ],
+        "dtype": "torch.float32",
+        "observed_stride": [
+          16,
+          1
+        ],
+        "input_changed": true,
+        "result_is_input": true,
+        "every_element_zero_or_scaled_input": true,
+        "drop_fraction_among_nonzero_inputs": 0.5004443127962085
+      },
+      "target": {
+        "shape": [
+          2110,
+          16
+        ],
+        "dtype": "<dtype: 'float32'>",
+        "observed_stride": null,
+        "input_changed": false,
+        "result_is_input": false,
+        "every_element_zero_or_scaled_input": true,
+        "drop_fraction_among_nonzero_inputs": 0.5007405213270142
+      },
+      "positional_output_comparison_sufficient": false,
+      "check": "input-mutation-and-return-identity",
+      "finding": "inplace-side-effect-missing"
+    },
+    {
+      "candidate_id": "review-c2a70d81abff20d71679ccf6",
+      "source_case_id": "pttf-aaa5971a51851adc",
+      "source_api": "torch.nn.functional.dropout",
+      "generator": "dllens",
+      "contract_sources": [
+        "https://docs.pytorch.org/docs/2.9/generated/torch.nn.functional.dropout.html",
+        "https://www.tensorflow.org/api_docs/python/tf/nn/dropout"
+      ],
+      "programs": {
+        "source": {
+          "path": "local-sources/review-c2a70d81abff20d71679ccf6/source.py",
+          "sha256": "b243102315d2926ad123954000f3030b86398d52cc054b368436b168ddb19ab7"
+        },
+        "target": {
+          "path": "local-sources/review-c2a70d81abff20d71679ccf6/target.py",
+          "sha256": "675d6901c8fbe8abe04f2018d4525f284915b1d31252000665baff4ed15471a9"
+        }
+      },
+      "intent_gold": null,
+      "behavior_gold": null,
+      "p": 0.5,
+      "training": true,
+      "inplace": true,
+      "mask_disagreement_fraction": 0.4994338768115942,
+      "source": {
+        "shape": [
+          3312,
+          16
+        ],
+        "dtype": "torch.float32",
+        "observed_stride": [
+          16,
+          1
+        ],
+        "input_changed": true,
+        "result_is_input": true,
+        "every_element_zero_or_scaled_input": true,
+        "drop_fraction_among_nonzero_inputs": 0.49775437801932365
+      },
+      "target": {
+        "shape": [
+          3312,
+          16
+        ],
+        "dtype": "<dtype: 'float32'>",
+        "observed_stride": null,
+        "input_changed": false,
+        "result_is_input": false,
+        "every_element_zero_or_scaled_input": true,
+        "drop_fraction_among_nonzero_inputs": 0.5011511171497585
+      },
+      "positional_output_comparison_sufficient": false,
+      "check": "input-mutation-and-return-identity",
+      "finding": "inplace-side-effect-missing"
+    },
+    {
+      "candidate_id": "review-2b247a5c7a2f1024ab917578",
+      "source_case_id": "pttf-46252466f8b0023b",
+      "source_api": "torch.empty_strided",
+      "generator": "mirrorfuzz",
+      "contract_sources": [
+        "https://docs.pytorch.org/docs/2.9/generated/torch.empty_strided.html",
+        "https://www.tensorflow.org/api_docs/python/tf/raw_ops/Empty"
+      ],
+      "programs": {
+        "source": {
+          "path": "local-sources/review-2b247a5c7a2f1024ab917578/source.py",
+          "sha256": "f0a35c43edff68364bc81e827e853586889a4a2d452dc1b94c15fd791c8c89ca"
+        },
+        "target": {
+          "path": "local-sources/review-2b247a5c7a2f1024ab917578/target.py",
+          "sha256": "87e2a1ffb1a2ab8bf67dcff2717bddf4d079ea2672a614394a5d0f74f75de845"
+        }
+      },
+      "intent_gold": null,
+      "behavior_gold": null,
+      "requested_stride": [
+        4,
+        2
+      ],
+      "source": {
+        "shape": [
+          2,
+          2
+        ],
+        "dtype": "torch.float32",
+        "observed_stride": [
+          4,
+          2
+        ]
+      },
+      "target": {
+        "shape": [
+          2,
+          2
+        ],
+        "dtype": "<dtype: 'float32'>",
+        "observed_stride": null
+      },
+      "source_stride_matches_request": true,
+      "target_shape_matches_request": true,
+      "target_operations": [
+        "Fill",
+        "OnesLike"
+      ],
+      "positional_output_comparison_sufficient": false,
+      "check": "requested-stride",
+      "finding": "requested-stride-missing"
+    },
+    {
+      "candidate_id": "review-c915b4a34f65463af15846c4",
+      "source_case_id": "pttf-ab85e3bb64a1ffea",
+      "source_api": "torch.empty_strided",
+      "generator": "mirrorfuzz",
+      "contract_sources": [
+        "https://docs.pytorch.org/docs/2.9/generated/torch.empty_strided.html",
+        "https://www.tensorflow.org/api_docs/python/tf/raw_ops/Empty"
+      ],
+      "programs": {
+        "source": {
+          "path": "local-sources/review-c915b4a34f65463af15846c4/source.py",
+          "sha256": "e1191b2053d2249f205eaae087bb6e82cf9acf24ebdf2d216f82cdc32776a5a5"
+        },
+        "target": {
+          "path": "local-sources/review-c915b4a34f65463af15846c4/target.py",
+          "sha256": "d5facdd31e9ffb65e2c65b5273054679e03f3a8de8ee4e56434fa2cc8b2e9f12"
+        }
+      },
+      "intent_gold": null,
+      "behavior_gold": null,
+      "requested_stride": [
+        1,
+        2
+      ],
+      "source": {
+        "shape": [
+          2,
+          3
+        ],
+        "dtype": "torch.float32",
+        "observed_stride": [
+          1,
+          2
+        ]
+      },
+      "target": {
+        "shape": [
+          2,
+          3
+        ],
+        "dtype": "<dtype: 'float32'>",
+        "observed_stride": null
+      },
+      "source_stride_matches_request": true,
+      "target_shape_matches_request": true,
+      "target_operations": [
+        "Fill",
+        "OnesLike"
+      ],
+      "positional_output_comparison_sufficient": false,
+      "check": "requested-stride",
+      "finding": "requested-stride-missing"
+    },
+    {
+      "candidate_id": "review-19aff3c53374a01ba5c800b9",
+      "source_case_id": "pttf-275ca7b0bff95558",
+      "source_api": "torch.nn.functional.dropout",
+      "generator": "mirrorfuzz",
+      "contract_sources": [
+        "https://docs.pytorch.org/docs/2.9/generated/torch.nn.functional.dropout.html",
+        "https://www.tensorflow.org/api_docs/python/tf/nn/dropout"
+      ],
+      "programs": {
+        "source": {
+          "path": "local-sources/review-19aff3c53374a01ba5c800b9/source.py",
+          "sha256": "41057fef33a0c756147230254888f4463cc0a849f767a7822ad7372627058f91"
+        },
+        "target": {
+          "path": "local-sources/review-19aff3c53374a01ba5c800b9/target.py",
+          "sha256": "57b441abc89c2aaa204c5534677576f3f6f0c9bf12ae95a82817d63c9983d6a0"
+        }
+      },
+      "intent_gold": null,
+      "behavior_gold": null,
+      "p": 0.5,
+      "training": true,
+      "inplace": true,
+      "mask_disagreement_fraction": 0.4952014218009479,
+      "source": {
+        "shape": [
+          2110,
+          16
+        ],
+        "dtype": "torch.float32",
+        "observed_stride": [
+          16,
+          1
+        ],
+        "input_changed": true,
+        "result_is_input": true,
+        "every_element_zero_or_scaled_input": true,
+        "drop_fraction_among_nonzero_inputs": 0.5004443127962085
+      },
+      "target": {
+        "shape": [
+          2110,
+          16
+        ],
+        "dtype": "<dtype: 'float32'>",
+        "observed_stride": null,
+        "input_changed": false,
+        "result_is_input": false,
+        "every_element_zero_or_scaled_input": true,
+        "drop_fraction_among_nonzero_inputs": 0.5007405213270142
+      },
+      "positional_output_comparison_sufficient": false,
+      "check": "input-mutation-and-return-identity",
+      "finding": "inplace-side-effect-missing"
+    },
+    {
+      "candidate_id": "review-e4caa07d1c4636121a16c3df",
+      "source_case_id": "tfpt-c162001541840acb",
+      "source_api": "tf.linalg.lstsq",
+      "generator": "dllens",
+      "contract_sources": [
+        "https://www.tensorflow.org/api_docs/python/tf/linalg/lstsq",
+        "https://docs.pytorch.org/docs/2.9/generated/torch.linalg.lstsq.html"
+      ],
+      "programs": {
+        "source": {
+          "path": "local-sources/review-e4caa07d1c4636121a16c3df/source.py",
+          "sha256": "74025290be37080b2f28c85f9fb50b6751b1960ebe10d434e6b5aba78689c3ea"
+        },
+        "target": {
+          "path": "local-sources/review-e4caa07d1c4636121a16c3df/target.py",
+          "sha256": "f2d5662957c2b75bef57028fff41f496b5706a38c58afee104862da2f091e18b"
+        }
+      },
+      "intent_gold": null,
+      "behavior_gold": null,
+      "fast": true,
+      "l2_regularizer": 0.0,
+      "condition_numbers": [
+        [
+          3190.5732186528176,
+          566.812997650138,
+          124.01036725673721
+        ],
+        [
+          482.61006729137046,
+          570.7541845829077,
+          210.7508604357007
+        ]
+      ],
+      "float32_stability_scale": 2896.309326171875,
+      "ranks": [
+        [
+          127,
+          127,
+          127
+        ],
+        [
+          127,
+          127,
+          127
+        ]
+      ],
+      "max_abs_source_target_difference": 1.102264404296875,
+      "source": {
+        "relative_residual": [
+          [
+            0.003252347798546011,
+            8.954543538075925e-05,
+            2.3332905284758404e-05
+          ],
+          [
+            0.0001157964006329312,
+            0.00015641606281124634,
+            0.00010631433858077567
+          ]
+        ],
+        "relative_solution_error_vs_float64": [
+          [
+            0.035679470070675685,
+            0.0019337322070673696,
+            0.00016535788085943065
+          ],
+          [
+            0.0012516100002519165,
+            0.0003193683901999862,
+            0.0009098613304459679
+          ]
+        ]
+      },
+      "target": {
+        "relative_residual": [
+          [
+            4.709761851713988e-05,
+            3.890814047221181e-06,
+            1.9432186438981716e-06
+          ],
+          [
+            7.0173217434690686e-06,
+            1.8656266366816227e-05,
+            4.0130991390753666e-06
+          ]
+        ],
+        "relative_solution_error_vs_float64": [
+          [
+            1.9395831745186054e-05,
+            1.5537970802944466e-05,
+            1.7579674764833817e-06
+          ],
+          [
+            4.037305293136312e-06,
+            6.322048212270022e-06,
+            2.6243640908310467e-06
+          ]
+        ]
+      },
+      "target_operations": [
+        "aten.lift_fresh.default",
+        "aten._to_copy.default",
+        "aten.lift_fresh.default",
+        "aten._to_copy.default",
+        "aten.view.default",
+        "aten.view.default",
+        "aten.select.int",
+        "aten.select.int",
+        "aten.linalg_lstsq.default",
+        "aten.select.int",
+        "aten.select.int",
+        "aten.linalg_lstsq.default",
+        "aten.select.int",
+        "aten.select.int",
+        "aten.linalg_lstsq.default",
+        "aten.select.int",
+        "aten.select.int",
+        "aten.linalg_lstsq.default",
+        "aten.select.int",
+        "aten.select.int",
+        "aten.linalg_lstsq.default",
+        "aten.select.int",
+        "aten.select.int",
+        "aten.linalg_lstsq.default",
+        "aten.stack.default",
+        "aten.view.default"
+      ],
+      "positional_output_comparison_sufficient": false,
+      "check": "least-squares-residual-and-float64-reference",
+      "finding": "solver-sensitive-numerical-difference"
+    },
+    {
+      "candidate_id": "review-84ed2c5f2faf4643d41d784b",
+      "source_case_id": "tfpt-a6e96a1a5f655aef",
+      "source_api": "tf.math.approx_max_k",
+      "generator": "dllens",
+      "contract_sources": [
+        "https://www.tensorflow.org/api_docs/python/tf/math/approx_max_k"
+      ],
+      "programs": {
+        "source": {
+          "path": "local-sources/review-84ed2c5f2faf4643d41d784b/source.py",
+          "sha256": "20b480e5aa096b33c4eb54f33f5fe9d4385c98dd6452eb2affa83c40cc9e1849"
+        },
+        "target": {
+          "path": "local-sources/review-84ed2c5f2faf4643d41d784b/target.py",
+          "sha256": "9184bd760870b4ab2201933c2c2f4de28d40871d33fd4d3c55c7ed1d8e06b6c3"
+        }
+      },
+      "intent_gold": null,
+      "behavior_gold": null,
+      "k": 10,
+      "aggregate_to_topk": false,
+      "source": {
+        "shapes": [
+          [
+            10,
+            10
+          ],
+          [
+            10,
+            10
+          ]
+        ],
+        "indices_in_range": true,
+        "indices_unique_per_row": true,
+        "values_match_input_at_indices": true,
+        "values_match_exact_topk": true
+      },
+      "target": {
+        "shapes": [
+          [
+            10,
+            10
+          ],
+          [
+            10,
+            10
+          ]
+        ],
+        "indices_in_range": true,
+        "indices_unique_per_row": true,
+        "values_match_input_at_indices": true,
+        "values_match_exact_topk": true
+      },
+      "value_arrays_identical": true,
+      "indices_that_differ": 5,
+      "rows_with_different_index_sets": 1,
+      "declared_source_outputs": [
+        {
+          "key": "output_0",
+          "location": [
+            "0"
+          ],
+          "declared_dtype": "<dtype: 'bfloat16'>",
+          "shape": [
+            10,
+            10
+          ],
+          "storage_dtype": "float32"
+        },
+        {
+          "key": "output_1",
+          "location": [
+            "1"
+          ],
+          "declared_dtype": "<dtype: 'int32'>",
+          "shape": [
+            10,
+            10
+          ],
+          "storage_dtype": "int32"
+        }
+      ],
+      "declared_target_outputs": [
+        {
+          "key": "output_0",
+          "location": [
+            "0"
+          ],
+          "declared_dtype": "torch.bfloat16",
+          "shape": [
+            10,
+            10
+          ],
+          "storage_dtype": "float32"
+        },
+        {
+          "key": "output_1",
+          "location": [
+            "1"
+          ],
+          "declared_dtype": "torch.int32",
+          "shape": [
+            10,
+            10
+          ],
+          "storage_dtype": "int32"
+        }
+      ],
+      "positional_output_comparison_sufficient": false,
+      "check": "topk-value-index-consistency-with-ties",
+      "finding": "tie-compatible-indices"
+    },
+    {
+      "candidate_id": "review-34c41a352677af9dbde88f7a",
+      "source_case_id": "tfpt-c162001541840acb",
+      "source_api": "tf.linalg.lstsq",
+      "generator": "mirrorfuzz",
+      "contract_sources": [
+        "https://www.tensorflow.org/api_docs/python/tf/linalg/lstsq",
+        "https://docs.pytorch.org/docs/2.9/generated/torch.linalg.lstsq.html"
+      ],
+      "programs": {
+        "source": {
+          "path": "local-sources/review-34c41a352677af9dbde88f7a/source.py",
+          "sha256": "74025290be37080b2f28c85f9fb50b6751b1960ebe10d434e6b5aba78689c3ea"
+        },
+        "target": {
+          "path": "local-sources/review-34c41a352677af9dbde88f7a/target.py",
+          "sha256": "3ffe8123166e19f12aa3f1f89ed821c684134d99649cb082f1cb1615ebbd53fb"
+        }
+      },
+      "intent_gold": null,
+      "behavior_gold": null,
+      "fast": true,
+      "l2_regularizer": 0.0,
+      "condition_numbers": [
+        [
+          3190.5732186528176,
+          566.812997650138,
+          124.01036725673721
+        ],
+        [
+          482.61006729137046,
+          570.7541845829077,
+          210.7508604357007
+        ]
+      ],
+      "float32_stability_scale": 2896.309326171875,
+      "ranks": [
+        [
+          127,
+          127,
+          127
+        ],
+        [
+          127,
+          127,
+          127
+        ]
+      ],
+      "max_abs_source_target_difference": 1.102264404296875,
+      "source": {
+        "relative_residual": [
+          [
+            0.003252347798546011,
+            8.954543538075925e-05,
+            2.3332905284758404e-05
+          ],
+          [
+            0.0001157964006329312,
+            0.00015641606281124634,
+            0.00010631433858077567
+          ]
+        ],
+        "relative_solution_error_vs_float64": [
+          [
+            0.035679470070675685,
+            0.0019337322070673696,
+            0.00016535788085943065
+          ],
+          [
+            0.0012516100002519165,
+            0.0003193683901999862,
+            0.0009098613304459679
+          ]
+        ]
+      },
+      "target": {
+        "relative_residual": [
+          [
+            4.709761851713988e-05,
+            3.89718129914241e-06,
+            2.2671178532951746e-06
+          ],
+          [
+            7.0310703494059255e-06,
+            1.8656266366816227e-05,
+            4.477291767529374e-06
+          ]
+        ],
+        "relative_solution_error_vs_float64": [
+          [
+            1.9395831745186054e-05,
+            5.532898525194508e-06,
+            2.3932558801729265e-06
+          ],
+          [
+            8.394783057470121e-06,
+            6.322048212270022e-06,
+            5.055553637607479e-06
+          ]
+        ]
+      },
+      "target_operations": [
+        "aten.lift_fresh.default",
+        "aten._to_copy.default",
+        "aten.lift_fresh.default",
+        "aten._to_copy.default",
+        "aten.linalg_lstsq.default"
+      ],
+      "positional_output_comparison_sufficient": false,
+      "check": "least-squares-residual-and-float64-reference",
+      "finding": "solver-sensitive-numerical-difference"
+    },
+    {
+      "candidate_id": "review-6d6f30a9f449a0cbbd7d736a",
+      "source_case_id": "pttf-ab85e3bb64a1ffea",
+      "source_api": "torch.empty_strided",
+      "generator": "dllens",
+      "contract_sources": [
+        "https://docs.pytorch.org/docs/2.9/generated/torch.empty_strided.html",
+        "https://www.tensorflow.org/api_docs/python/tf/raw_ops/Empty"
+      ],
+      "programs": {
+        "source": {
+          "path": "local-sources/review-6d6f30a9f449a0cbbd7d736a/source.py",
+          "sha256": "e1191b2053d2249f205eaae087bb6e82cf9acf24ebdf2d216f82cdc32776a5a5"
+        },
+        "target": {
+          "path": "local-sources/review-6d6f30a9f449a0cbbd7d736a/target.py",
+          "sha256": "9a488984973963349f38a358f2fe700240b03abb0fd02d57230efc58a8252ee2"
+        }
+      },
+      "intent_gold": null,
+      "behavior_gold": null,
+      "requested_stride": [
+        1,
+        2
+      ],
+      "source": {
+        "shape": [
+          2,
+          3
+        ],
+        "dtype": "torch.float32",
+        "observed_stride": [
+          1,
+          2
+        ]
+      },
+      "target": {
+        "shape": [
+          2,
+          3
+        ],
+        "dtype": "<dtype: 'float32'>",
+        "observed_stride": null
+      },
+      "source_stride_matches_request": true,
+      "target_shape_matches_request": true,
+      "target_operations": [
+        "Empty"
+      ],
+      "positional_output_comparison_sufficient": false,
+      "check": "requested-stride",
+      "finding": "requested-stride-missing"
+    },
+    {
+      "candidate_id": "review-4818490ba99f887224519985",
+      "source_case_id": "tfpt-c162001541840acb",
+      "source_api": "tf.linalg.lstsq",
+      "generator": "dllens",
+      "contract_sources": [
+        "https://www.tensorflow.org/api_docs/python/tf/linalg/lstsq",
+        "https://docs.pytorch.org/docs/2.9/generated/torch.linalg.lstsq.html"
+      ],
+      "programs": {
+        "source": {
+          "path": "local-sources/review-4818490ba99f887224519985/source.py",
+          "sha256": "74025290be37080b2f28c85f9fb50b6751b1960ebe10d434e6b5aba78689c3ea"
+        },
+        "target": {
+          "path": "local-sources/review-4818490ba99f887224519985/target.py",
+          "sha256": "7b97eb4ed69b39c764c99f43c96f6b5025c5fe745e8c857d11fca1566ba801d1"
+        }
+      },
+      "intent_gold": null,
+      "behavior_gold": null,
+      "fast": true,
+      "l2_regularizer": 0.0,
+      "condition_numbers": [
+        [
+          3190.5732186528176,
+          566.812997650138,
+          124.01036725673721
+        ],
+        [
+          482.61006729137046,
+          570.7541845829077,
+          210.7508604357007
+        ]
+      ],
+      "float32_stability_scale": 2896.309326171875,
+      "ranks": [
+        [
+          127,
+          127,
+          127
+        ],
+        [
+          127,
+          127,
+          127
+        ]
+      ],
+      "max_abs_source_target_difference": 0.7863349914550781,
+      "source": {
+        "relative_residual": [
+          [
+            0.003252347798546011,
+            8.954543538075925e-05,
+            2.3332905284758404e-05
+          ],
+          [
+            0.0001157964006329312,
+            0.00015641606281124634,
+            0.00010631433858077567
+          ]
+        ],
+        "relative_solution_error_vs_float64": [
+          [
+            0.035679470070675685,
+            0.0019337322070673696,
+            0.00016535788085943065
+          ],
+          [
+            0.0012516100002519165,
+            0.0003193683901999862,
+            0.0009098613304459679
+          ]
+        ]
+      },
+      "target": {
+        "relative_residual": [
+          [
+            0.005565894039088524,
+            5.5707441744319205e-05,
+            1.535148638220976e-05
+          ],
+          [
+            0.0002056465765889111,
+            0.0001855692029392764,
+            7.184060395620856e-05
+          ]
+        ],
+        "relative_solution_error_vs_float64": [
+          [
+            0.061119273579198004,
+            0.0009172760716430611,
+            0.00010337443463937004
+          ],
+          [
+            0.0023463493944516447,
+            0.0005954074218932027,
+            0.0006067537589095992
+          ]
+        ]
+      },
+      "target_operations": [
+        "aten.lift_fresh.default",
+        "aten._to_copy.default",
+        "aten.lift_fresh.default",
+        "aten._to_copy.default",
+        "aten.lift_fresh.default",
+        "aten.prod.default",
+        "aten._local_scalar_dense.default",
+        "aten.view.default",
+        "aten.view.default",
+        "aten.empty.memory_format",
+        "aten.select.int",
+        "aten.select.int",
+        "aten.t.default",
+        "aten.mm.default",
+        "aten.t.default",
+        "aten.mm.default",
+        "aten._linalg_solve_ex.default",
+        "aten._linalg_check_errors.default",
+        "aten.select.int",
+        "aten.copy_.default",
+        "aten.select.int",
+        "aten.select.int",
+        "aten.t.default",
+        "aten.mm.default",
+        "aten.t.default",
+        "aten.mm.default",
+        "aten._linalg_solve_ex.default",
+        "aten._linalg_check_errors.default",
+        "aten.select.int",
+        "aten.copy_.default",
+        "aten.select.int",
+        "aten.select.int",
+        "aten.t.default",
+        "aten.mm.default",
+        "aten.t.default",
+        "aten.mm.default",
+        "aten._linalg_solve_ex.default",
+        "aten._linalg_check_errors.default",
+        "aten.select.int",
+        "aten.copy_.default",
+        "aten.select.int",
+        "aten.select.int",
+        "aten.t.default",
+        "aten.mm.default",
+        "aten.t.default",
+        "aten.mm.default",
+        "aten._linalg_solve_ex.default",
+        "aten._linalg_check_errors.default",
+        "aten.select.int",
+        "aten.copy_.default",
+        "aten.select.int",
+        "aten.select.int",
+        "aten.t.default",
+        "aten.mm.default",
+        "aten.t.default",
+        "aten.mm.default",
+        "aten._linalg_solve_ex.default",
+        "aten._linalg_check_errors.default",
+        "aten.select.int",
+        "aten.copy_.default",
+        "aten.select.int",
+        "aten.select.int",
+        "aten.t.default",
+        "aten.mm.default",
+        "aten.t.default",
+        "aten.mm.default",
+        "aten._linalg_solve_ex.default",
+        "aten._linalg_check_errors.default",
+        "aten.select.int",
+        "aten.copy_.default",
+        "aten.view.default"
+      ],
+      "positional_output_comparison_sufficient": false,
+      "check": "least-squares-residual-and-float64-reference",
+      "finding": "solver-sensitive-numerical-difference"
+    }
+  ]
+}

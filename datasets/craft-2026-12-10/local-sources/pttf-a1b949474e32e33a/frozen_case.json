@@ -1,0 +1,96 @@
+{
+  "case_id": "pttf-a1b949474e32e33a",
+  "source_api": "torch.nn.BatchNorm1d",
+  "case_index": 2,
+  "document_id": "61b97c20f3e4313e34852eb8",
+  "seed": 2733535811,
+  "argument_values": {
+    "affine": false,
+    "num_features": 1024
+  },
+  "module": true,
+  "call_args": [],
+  "call_kwargs": {
+    "affine": false,
+    "num_features": 1024
+  },
+  "tensors": {
+    "v0": {
+      "tensor": "v0",
+      "shape": [
+        1024
+      ],
+      "dtype": "float32",
+      "role": "state.running_mean",
+      "requires_grad": false
+    },
+    "v1": {
+      "tensor": "v1",
+      "shape": [
+        1024
+      ],
+      "dtype": "float32",
+      "role": "state.running_var",
+      "requires_grad": false
+    },
+    "v2": {
+      "tensor": "v2",
+      "shape": [],
+      "dtype": "int64",
+      "role": "state.num_batches_tracked",
+      "requires_grad": false
+    },
+    "v3": {
+      "tensor": "v3",
+      "shape": [
+        2,
+        1024,
+        8
+      ],
+      "dtype": "float32",
+      "role": "forward.input",
+      "requires_grad": false
+    }
+  },
+  "module_state": {
+    "running_mean": {
+      "tensor": "v0",
+      "shape": [
+        1024
+      ],
+      "dtype": "float32",
+      "role": "state.running_mean",
+      "requires_grad": false
+    },
+    "running_var": {
+      "tensor": "v1",
+      "shape": [
+        1024
+      ],
+      "dtype": "float32",
+      "role": "state.running_var",
+      "requires_grad": false
+    },
+    "num_batches_tracked": {
+      "tensor": "v2",
+      "shape": [],
+      "dtype": "int64",
+      "role": "state.num_batches_tracked",
+      "requires_grad": false
+    }
+  },
+  "forward_input": {
+    "tensor": "v3",
+    "shape": [
+      2,
+      1024,
+      8
+    ],
+    "dtype": "float32",
+    "role": "forward.input",
+    "requires_grad": false
+  },
+  "forward_input_inferred": true,
+  "source_sha256": "dbd9fa42a3835e8d0bd85b8607aa750f9ae8b6ae856228f63a3d6706654ca5a9",
+  "inputs_sha256": "3ce5831b0f50553fb67eb726156b83690a7bce96d2ebe4bc94844535b2c71eed"
+}

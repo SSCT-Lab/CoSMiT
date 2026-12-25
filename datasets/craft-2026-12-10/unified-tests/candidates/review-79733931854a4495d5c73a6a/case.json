@@ -1,0 +1,41 @@
+{
+  "candidate_id": "review-79733931854a4495d5c73a6a",
+  "source_case_id": "pttf-df41ee1307357634",
+  "source_api": "torch.nn.LeakyReLU",
+  "direction": "pytorch-to-tensorflow",
+  "source_framework": "torch",
+  "target_framework": "tensorflow",
+  "generator": "dllens",
+  "program_stages": [
+    "final",
+    "first"
+  ],
+  "upstream_commit": "7f5c2d46a70d9ff96d1ce4cb2f49e18bd935662f",
+  "programs": {
+    "source": {
+      "path": "local-sources/review-79733931854a4495d5c73a6a/source.py",
+      "sha256": "5f37c3c33939d662186356d36486c6f3167a8bfd069145b7c6e41b873801387b"
+    },
+    "target": {
+      "path": "local-sources/review-79733931854a4495d5c73a6a/target.py",
+      "sha256": "d568c7bbb292e8d6a9b9bcebe0a05c0098985696a1a79fd16543f0892216f713"
+    }
+  },
+  "worker": "experiments.code.shared.reverse.worker",
+  "input_count": 1,
+  "source_checks": {
+    "assert_lines": [],
+    "possible_checker_calls": []
+  },
+  "target_checks": {
+    "assert_lines": [],
+    "possible_checker_calls": []
+  },
+  "intent_obligations": [],
+  "intent_status": "source-test-obligations-not-registered",
+  "reference_labels": {
+    "behavior": null,
+    "intent": null
+  },
+  "review_note": "核查参数、结构、边界条件及原生计算绑定"
+}

@@ -1,0 +1,41 @@
+{
+  "candidate_id": "review-b90da0a4fae9a2a7eef53de6",
+  "source_case_id": "pttf-cff2a66b204cce42",
+  "source_api": "torch.logical_or",
+  "direction": "pytorch-to-tensorflow",
+  "source_framework": "torch",
+  "target_framework": "tensorflow",
+  "generator": "mirrorfuzz",
+  "program_stages": [
+    "final",
+    "first"
+  ],
+  "upstream_commit": "7f5c2d46a70d9ff96d1ce4cb2f49e18bd935662f",
+  "programs": {
+    "source": {
+      "path": "local-sources/review-b90da0a4fae9a2a7eef53de6/source.py",
+      "sha256": "190bb0089de84bf4ec8f7a2b3b9fb5e0346dfb28f1381ad929626d6766545984"
+    },
+    "target": {
+      "path": "local-sources/review-b90da0a4fae9a2a7eef53de6/target.py",
+      "sha256": "aca62c6a4f7c2b94fe5bb0edd5ad5a5966fefe9687cbe14646cf4dabf0b7a4e1"
+    }
+  },
+  "worker": "experiments.code.shared.reverse.worker",
+  "input_count": 1,
+  "source_checks": {
+    "assert_lines": [],
+    "possible_checker_calls": []
+  },
+  "target_checks": {
+    "assert_lines": [],
+    "possible_checker_calls": []
+  },
+  "intent_obligations": [],
+  "intent_status": "source-test-obligations-not-registered",
+  "reference_labels": {
+    "behavior": null,
+    "intent": null
+  },
+  "review_note": "核查参数、结构、边界条件及原生计算绑定"
+}

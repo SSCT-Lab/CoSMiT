@@ -1,0 +1,176 @@
+{
+  "scope": "Checks derived from the source invocation and API contract",
+  "selection": "12 cases selected for review after the output diagnostics",
+  "cases": [
+    {
+      "candidate_id": "review-31046b34f975db7d346d4912",
+      "source_api": "torch.empty_strided",
+      "input_index": 0,
+      "contract_sources": [
+        "https://docs.pytorch.org/docs/2.9/generated/torch.empty_strided.html",
+        "https://www.tensorflow.org/api_docs/python/tf/raw_ops/Empty"
+      ],
+      "checks": [
+        "shape-and-dtype",
+        "requested-stride"
+      ],
+      "scope": "The frozen invocation supplies size and stride explicitly. Element values are unspecified."
+    },
+    {
+      "candidate_id": "review-260b4baf7cb144d301ed1976",
+      "source_api": "torch.empty_strided",
+      "input_index": 0,
+      "contract_sources": [
+        "https://docs.pytorch.org/docs/2.9/generated/torch.empty_strided.html",
+        "https://www.tensorflow.org/api_docs/python/tf/raw_ops/Empty"
+      ],
+      "checks": [
+        "shape-and-dtype",
+        "requested-stride"
+      ],
+      "scope": "The frozen invocation supplies size and stride explicitly. Element values are unspecified."
+    },
+    {
+      "candidate_id": "review-456a818a6f3b8cad309cd7d2",
+      "source_api": "torch.nn.functional.dropout",
+      "input_index": 0,
+      "contract_sources": [
+        "https://docs.pytorch.org/docs/2.9/generated/torch.nn.functional.dropout.html",
+        "https://www.tensorflow.org/api_docs/python/tf/nn/dropout"
+      ],
+      "checks": [
+        "shape-and-dtype",
+        "zero-or-scale",
+        "input-mutation-and-return-identity"
+      ],
+      "scope": "The frozen invocation requests p=0.5, training=True and inplace=True. Compare mutation and aliasing separately from sampled values. Drop rate is descriptive for one draw."
+    },
+    {
+      "candidate_id": "review-c2a70d81abff20d71679ccf6",
+      "source_api": "torch.nn.functional.dropout",
+      "input_index": 0,
+      "contract_sources": [
+        "https://docs.pytorch.org/docs/2.9/generated/torch.nn.functional.dropout.html",
+        "https://www.tensorflow.org/api_docs/python/tf/nn/dropout"
+      ],
+      "checks": [
+        "shape-and-dtype",
+        "zero-or-scale",
+        "input-mutation-and-return-identity"
+      ],
+      "scope": "The frozen invocation requests p=0.5, training=True and inplace=True. Compare mutation and aliasing separately from sampled values. Drop rate is descriptive for one draw."
+    },
+    {
+      "candidate_id": "review-2b247a5c7a2f1024ab917578",
+      "source_api": "torch.empty_strided",
+      "input_index": 0,
+      "contract_sources": [
+        "https://docs.pytorch.org/docs/2.9/generated/torch.empty_strided.html",
+        "https://www.tensorflow.org/api_docs/python/tf/raw_ops/Empty"
+      ],
+      "checks": [
+        "shape-and-dtype",
+        "requested-stride"
+      ],
+      "scope": "The frozen invocation supplies size and stride explicitly. Element values are unspecified."
+    },
+    {
+      "candidate_id": "review-c915b4a34f65463af15846c4",
+      "source_api": "torch.empty_strided",
+      "input_index": 0,
+      "contract_sources": [
+        "https://docs.pytorch.org/docs/2.9/generated/torch.empty_strided.html",
+        "https://www.tensorflow.org/api_docs/python/tf/raw_ops/Empty"
+      ],
+      "checks": [
+        "shape-and-dtype",
+        "requested-stride"
+      ],
+      "scope": "The frozen invocation supplies size and stride explicitly. Element values are unspecified."
+    },
+    {
+      "candidate_id": "review-19aff3c53374a01ba5c800b9",
+      "source_api": "torch.nn.functional.dropout",
+      "input_index": 0,
+      "contract_sources": [
+        "https://docs.pytorch.org/docs/2.9/generated/torch.nn.functional.dropout.html",
+        "https://www.tensorflow.org/api_docs/python/tf/nn/dropout"
+      ],
+      "checks": [
+        "shape-and-dtype",
+        "zero-or-scale",
+        "input-mutation-and-return-identity"
+      ],
+      "scope": "The frozen invocation requests p=0.5, training=True and inplace=True. Compare mutation and aliasing separately from sampled values. Drop rate is descriptive for one draw."
+    },
+    {
+      "candidate_id": "review-e4caa07d1c4636121a16c3df",
+      "source_api": "tf.linalg.lstsq",
+      "input_index": 0,
+      "contract_sources": [
+        "https://www.tensorflow.org/api_docs/python/tf/linalg/lstsq",
+        "https://docs.pytorch.org/docs/2.9/generated/torch.linalg.lstsq.html"
+      ],
+      "checks": [
+        "shape-and-dtype",
+        "least-squares-residual-and-float64-reference"
+      ],
+      "scope": "Check the fixed fast=True, l2_regularizer=0 problem. Numerical residual and reference error are diagnostics pending a conditioning-aware acceptance criterion."
+    },
+    {
+      "candidate_id": "review-84ed2c5f2faf4643d41d784b",
+      "source_api": "tf.math.approx_max_k",
+      "input_index": 0,
+      "contract_sources": [
+        "https://www.tensorflow.org/api_docs/python/tf/math/approx_max_k"
+      ],
+      "checks": [
+        "value-index-consistency",
+        "cardinality-and-return-dtypes"
+      ],
+      "scope": "With aggregate_to_topk=False the result may include at least k entries. Exact tied-index ordering is outside the fixed input check."
+    },
+    {
+      "candidate_id": "review-34c41a352677af9dbde88f7a",
+      "source_api": "tf.linalg.lstsq",
+      "input_index": 0,
+      "contract_sources": [
+        "https://www.tensorflow.org/api_docs/python/tf/linalg/lstsq",
+        "https://docs.pytorch.org/docs/2.9/generated/torch.linalg.lstsq.html"
+      ],
+      "checks": [
+        "shape-and-dtype",
+        "least-squares-residual-and-float64-reference"
+      ],
+      "scope": "Check the fixed fast=True, l2_regularizer=0 problem. Numerical residual and reference error are diagnostics pending a conditioning-aware acceptance criterion."
+    },
+    {
+      "candidate_id": "review-6d6f30a9f449a0cbbd7d736a",
+      "source_api": "torch.empty_strided",
+      "input_index": 0,
+      "contract_sources": [
+        "https://docs.pytorch.org/docs/2.9/generated/torch.empty_strided.html",
+        "https://www.tensorflow.org/api_docs/python/tf/raw_ops/Empty"
+      ],
+      "checks": [
+        "shape-and-dtype",
+        "requested-stride"
+      ],
+      "scope": "The frozen invocation supplies size and stride explicitly. Element values are unspecified."
+    },
+    {
+      "candidate_id": "review-4818490ba99f887224519985",
+      "source_api": "tf.linalg.lstsq",
+      "input_index": 0,
+      "contract_sources": [
+        "https://www.tensorflow.org/api_docs/python/tf/linalg/lstsq",
+        "https://docs.pytorch.org/docs/2.9/generated/torch.linalg.lstsq.html"
+      ],
+      "checks": [
+        "shape-and-dtype",
+        "least-squares-residual-and-float64-reference"
+      ],
+      "scope": "Check the fixed fast=True, l2_regularizer=0 problem. Numerical residual and reference error are diagnostics pending a conditioning-aware acceptance criterion."
+    }
+  ]
+}

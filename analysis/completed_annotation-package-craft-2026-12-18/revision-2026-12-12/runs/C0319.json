@@ -1,0 +1,36 @@
+{
+  "candidate_id": "paired-pttf-cbbaaf29e23d1d8c",
+  "source_case_id": "pttf-cbbaaf29e23d1d8c",
+  "source_api": "torch.logcumsumexp",
+  "target_api": "tf.math.cumulative_logsumexp",
+  "direction": "pytorch-to-tensorflow",
+  "source_executed": true,
+  "target_executed": true,
+  "numeric_diagnostic": {
+    "agrees": true,
+    "atol": 1e-05,
+    "rtol": 1e-05,
+    "used_for_S_or_P": false,
+    "leaves": [
+      {
+        "key": "output_0",
+        "source_shape": [
+          5,
+          5,
+          5
+        ],
+        "target_shape": [
+          5,
+          5,
+          5
+        ],
+        "source_storage_dtype": "float64",
+        "target_storage_dtype": "float64",
+        "agrees": true,
+        "comparison": "absolute_relative_positionwise_nonfinite",
+        "max_finite_absolute_difference": 0.0
+      }
+    ]
+  },
+  "output_leaf_locations_match": true
+}

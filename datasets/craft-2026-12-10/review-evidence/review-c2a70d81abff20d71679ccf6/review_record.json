@@ -1,0 +1,145 @@
+{
+  "stages": [
+    "final"
+  ],
+  "material_sha256": "5e185e6e334adff87b07602a3c4de83b0c498e0d6076d6bac1268797e0f5af0a",
+  "schema_version": 1,
+  "review_id": "c2a70d81abff20d71679ccf6",
+  "case_id": "pttf-aaa5971a51851adc",
+  "method": "dllens",
+  "executable": true,
+  "audit_required": true,
+  "label": "uncertain",
+  "review_status": "adjudicated",
+  "source_api": "torch.nn.functional.dropout",
+  "source_file": null,
+  "source_description": "",
+  "original_case": {},
+  "tags": [],
+  "source_code_path": "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-aaa5971a51851adc/source.py",
+  "inputs_path": "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-aaa5971a51851adc/inputs.npz",
+  "source_preflight": {
+    "status": "eligible",
+    "executable": true
+  },
+  "target_code_path": "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/cases/pttf-aaa5971a51851adc/attempt_2/target/target.py",
+  "trace_path": "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/cases/pttf-aaa5971a51851adc/attempt_2/target/trace.json",
+  "execution_path": null,
+  "method_target_api": null,
+  "actual_core_calls": [],
+  "actual_operations": [
+    "Mul",
+    "Shape",
+    "RandomUniform",
+    "GreaterEqual",
+    "SelectV2"
+  ],
+  "tensor_evidence_count": 0,
+  "automatic_notes": [
+    "No method-supplied core API call observed; inspect equivalent composition or missing core operation.",
+    "No tensor evidence captured; semantic preservation needs additional evidence."
+  ],
+  "checklist": {
+    "core_operation": "pass",
+    "tensor_data_and_structure": "uncertain",
+    "parameters": "uncertain",
+    "boundary_condition": "pass",
+    "property_assertions": "not_applicable",
+    "no_bypass": "pass"
+  },
+  "reviewers": [
+    {
+      "review_id": "c2a70d81abff20d71679ccf6",
+      "reviewer": "reviewer_A",
+      "reviewer_kind": "independent_agent",
+      "label": "preserved",
+      "checklist": {
+        "core_operation": "pass",
+        "tensor_data_and_structure": "pass",
+        "parameters": "pass",
+        "boundary_condition": "not_applicable",
+        "property_assertions": "not_applicable",
+        "no_bypass": "pass"
+      },
+      "rationale": "冻结[3312,16]float32实际传给tf.nn.dropout(rate0.5)，逐元素掩码和保留缩放与源训练态相同；源只返回前向，无inplace后续别名状态或具体掩码要求，输出dtype/shape保持。 冻结源没有额外属性断言。本例无另需裁定的特殊边界。",
+      "evidence_paths": [
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-aaa5971a51851adc/source.py",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-aaa5971a51851adc/frozen_case.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-aaa5971a51851adc/inputs.npz",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/cases/pttf-aaa5971a51851adc/attempt_2/target/target.py",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/cases/pttf-aaa5971a51851adc/attempt_2/target/execution.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/cases/pttf-aaa5971a51851adc/attempt_2/target/trace.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/experiments/code/shared/reverse/worker.py",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-aaa5971a51851adc/outputs.json"
+      ]
+    },
+    {
+      "review_id": "c2a70d81abff20d71679ccf6",
+      "reviewer": "reviewer_B",
+      "reviewer_kind": "independent_agent",
+      "label": "changed",
+      "checklist": {
+        "core_operation": "pass",
+        "tensor_data_and_structure": "pass",
+        "parameters": "fail",
+        "boundary_condition": "pass",
+        "property_assertions": "not_applicable",
+        "no_bypass": "pass"
+      },
+      "rationale": "float32[3312,16]源p=.5、training=True、inplace=True。目标读取正确v0并用rate=.5生成逐元素掩码，随机分布/缩放及输出结构正确；没有任何输入写回，显式原地参数不保持。源无断言，也不要求跨框架同mask。",
+      "evidence_paths": [
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-aaa5971a51851adc/source.py",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-aaa5971a51851adc/frozen_case.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-aaa5971a51851adc/inputs.npz",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/cases/pttf-aaa5971a51851adc/attempt_2/target/target.py",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/cases/pttf-aaa5971a51851adc/attempt_2/target/execution.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/cases/pttf-aaa5971a51851adc/attempt_2/target/trace.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/experiments/code/shared/reverse/worker.py"
+      ]
+    },
+    {
+      "review_id": "c2a70d81abff20d71679ccf6",
+      "reviewer": "root_adjudicator",
+      "reviewer_kind": "independent_agent",
+      "adjudicator_is_implementation_author": true,
+      "label": "uncertain",
+      "checklist": {
+        "core_operation": "pass",
+        "tensor_data_and_structure": "uncertain",
+        "parameters": "uncertain",
+        "boundary_condition": "pass",
+        "property_assertions": "not_applicable",
+        "no_bypass": "pass"
+      },
+      "rationale": "独立核对源和完整目标：tf.nn.dropout(input_tensor,rate=.5)在真实[3312,16]输入执行同一训练随机分布与缩放。输入与返回保持torch.float32[3312, 16]，没有额外属性断言或绕过。源端探针确认result就是v0，输入值实际更新；目标均返回新计算结果而未写回输入。源只返回当前结果，没有后续输入/别名观察；与其余out/inplace样例一致，规范未唯一界定未观察原位副作用的测试意图范围，裁定uncertain、不计P。随机dropout只要求相同分布及缩放，不要求两框架同一具体mask；本裁决不以随机数值不同判错。",
+      "evidence_paths": [
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-aaa5971a51851adc/source.py",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-aaa5971a51851adc/frozen_case.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-aaa5971a51851adc/inputs.npz",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/cases/pttf-aaa5971a51851adc/attempt_2/target/target.py",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/cases/pttf-aaa5971a51851adc/attempt_2/target/execution.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/cases/pttf-aaa5971a51851adc/attempt_2/target/trace.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/reports/fixed700/intent_reviews/adjudication_evidence/input_mutation_compact_pttf-aaa5971a51851adc.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/reports/fixed700/intent_reviews/adjudication_evidence/check_input_mutation_compact.py"
+      ],
+      "additional_evidence_sha256": {
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/reports/fixed700/intent_reviews/adjudication_evidence/input_mutation_compact_pttf-aaa5971a51851adc.json": "d4726f8a8660afd7d739e52ad17b66f10a5b96829cdd2b35edb0b4b9807a12e5",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/reports/fixed700/intent_reviews/adjudication_evidence/check_input_mutation_compact.py": "bfbb5c5ec17b4fff9b036c447a63b97f2f29e7de4cf0c773c1afb7f6c149b1b1"
+      }
+    }
+  ],
+  "rationale": "独立核对源和完整目标：tf.nn.dropout(input_tensor,rate=.5)在真实[3312,16]输入执行同一训练随机分布与缩放。输入与返回保持torch.float32[3312, 16]，没有额外属性断言或绕过。源端探针确认result就是v0，输入值实际更新；目标均返回新计算结果而未写回输入。源只返回当前结果，没有后续输入/别名观察；与其余out/inplace样例一致，规范未唯一界定未观察原位副作用的测试意图范围，裁定uncertain、不计P。随机dropout只要求相同分布及缩放，不要求两框架同一具体mask；本裁决不以随机数值不同判错。",
+  "evidence_paths": [
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/reports/fixed700/intent_reviews/adjudication_evidence/check_input_mutation_compact.py",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/reports/fixed700/intent_reviews/adjudication_evidence/input_mutation_compact_pttf-aaa5971a51851adc.json",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/cases/pttf-aaa5971a51851adc/attempt_2/target/execution.json",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/cases/pttf-aaa5971a51851adc/attempt_2/target/target.py",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/cases/pttf-aaa5971a51851adc/attempt_2/target/trace.json",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-aaa5971a51851adc/frozen_case.json",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-aaa5971a51851adc/inputs.npz",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-aaa5971a51851adc/outputs.json",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-aaa5971a51851adc/source.py",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/experiments/code/shared/reverse/worker.py"
+  ],
+  "counts_as_preserved": false
+}

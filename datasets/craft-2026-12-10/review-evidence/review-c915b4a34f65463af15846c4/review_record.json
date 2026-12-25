@@ -1,0 +1,113 @@
+{
+  "stages": [
+    "final",
+    "first"
+  ],
+  "material_sha256": "4a751c930001a9ba738c7150e4797d78b05fd0cf80944fe4db3ad0adbdee7ca7",
+  "schema_version": 1,
+  "review_id": "c915b4a34f65463af15846c4",
+  "case_id": "pttf-ab85e3bb64a1ffea",
+  "method": "mirrorfuzz",
+  "executable": true,
+  "audit_required": true,
+  "label": "uncertain",
+  "review_status": "agreed",
+  "source_api": "torch.empty_strided",
+  "source_file": null,
+  "source_description": "",
+  "original_case": {},
+  "tags": [],
+  "source_code_path": "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-ab85e3bb64a1ffea/source.py",
+  "inputs_path": "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-ab85e3bb64a1ffea/inputs.npz",
+  "source_preflight": {
+    "status": "eligible",
+    "executable": true
+  },
+  "target_code_path": "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/mirrorfuzz/cases/pttf-ab85e3bb64a1ffea/attempt_1/target/target.py",
+  "trace_path": "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/mirrorfuzz/cases/pttf-ab85e3bb64a1ffea/attempt_1/target/trace.json",
+  "execution_path": null,
+  "method_target_api": null,
+  "actual_core_calls": [],
+  "actual_operations": [
+    "Fill",
+    "OnesLike"
+  ],
+  "tensor_evidence_count": 0,
+  "automatic_notes": [
+    "No method-supplied core API call observed; inspect equivalent composition or missing core operation.",
+    "No tensor evidence captured; semantic preservation needs additional evidence."
+  ],
+  "checklist": {
+    "core_operation": "uncertain",
+    "tensor_data_and_structure": "pass",
+    "parameters": "uncertain",
+    "boundary_condition": "uncertain",
+    "property_assertions": "not_applicable",
+    "no_bypass": "pass"
+  },
+  "reviewers": [
+    {
+      "review_id": "c915b4a34f65463af15846c4",
+      "reviewer": "reviewer_A",
+      "reviewer_kind": "independent_agent",
+      "label": "uncertain",
+      "checklist": {
+        "core_operation": "uncertain",
+        "tensor_data_and_structure": "pass",
+        "parameters": "uncertain",
+        "boundary_condition": "uncertain",
+        "property_assertions": "not_applicable",
+        "no_bypass": "pass"
+      },
+      "rationale": "源 size=[2,3]、stride=[1,2] 的未初始化张量被目标 zeros/ones_like 初始化为全 1；相同 dtype/shape 不足以确认步幅及未初始化分配意图，证据不足。 冻结源没有额外属性断言。",
+      "evidence_paths": [
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-ab85e3bb64a1ffea/source.py",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-ab85e3bb64a1ffea/frozen_case.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-ab85e3bb64a1ffea/inputs.npz",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/mirrorfuzz/cases/pttf-ab85e3bb64a1ffea/attempt_1/target/target.py",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/mirrorfuzz/cases/pttf-ab85e3bb64a1ffea/attempt_1/target/execution.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/mirrorfuzz/cases/pttf-ab85e3bb64a1ffea/attempt_1/target/trace.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/experiments/code/shared/reverse/worker.py",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-ab85e3bb64a1ffea/outputs.json"
+      ]
+    },
+    {
+      "review_id": "c915b4a34f65463af15846c4",
+      "reviewer": "reviewer_B",
+      "reviewer_kind": "independent_agent",
+      "label": "uncertain",
+      "checklist": {
+        "core_operation": "uncertain",
+        "tensor_data_and_structure": "pass",
+        "parameters": "uncertain",
+        "boundary_condition": "uncertain",
+        "property_assertions": "not_applicable",
+        "no_bypass": "pass"
+      },
+      "rationale": "源CPU float32 empty_strided([2,3],[1,2])未定义内容，目标ones_like(zeros([2,3]))固定全1且省略stride。Fill/OnesLike证据支持形状dtype及原生构造，但未给出可核验的布局等价与源初始化状态，不能以任意未初始化内容或执行成功放行。源无属性断言。",
+      "evidence_paths": [
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-ab85e3bb64a1ffea/source.py",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-ab85e3bb64a1ffea/frozen_case.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-ab85e3bb64a1ffea/inputs.npz",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/mirrorfuzz/cases/pttf-ab85e3bb64a1ffea/attempt_1/target/target.py",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/mirrorfuzz/cases/pttf-ab85e3bb64a1ffea/attempt_1/target/execution.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/mirrorfuzz/cases/pttf-ab85e3bb64a1ffea/attempt_1/target/trace.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/experiments/code/shared/reverse/worker.py",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/.venv-fixed700/lib/python3.10/site-packages/torch/_torch_docs.py"
+      ]
+    }
+  ],
+  "rationale": "源 size=[2,3]、stride=[1,2] 的未初始化张量被目标 zeros/ones_like 初始化为全 1；相同 dtype/shape 不足以确认步幅及未初始化分配意图，证据不足。 冻结源没有额外属性断言。",
+  "evidence_paths": [
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/.venv-fixed700/lib/python3.10/site-packages/torch/_torch_docs.py",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-ab85e3bb64a1ffea/frozen_case.json",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-ab85e3bb64a1ffea/inputs.npz",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-ab85e3bb64a1ffea/outputs.json",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-ab85e3bb64a1ffea/source.py",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/mirrorfuzz/cases/pttf-ab85e3bb64a1ffea/attempt_1/target/execution.json",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/mirrorfuzz/cases/pttf-ab85e3bb64a1ffea/attempt_1/target/target.py",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/mirrorfuzz/cases/pttf-ab85e3bb64a1ffea/attempt_1/target/trace.json",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/experiments/code/shared/reverse/worker.py"
+  ],
+  "counts_as_preserved": false
+}

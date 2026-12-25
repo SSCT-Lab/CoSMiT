@@ -1,0 +1,112 @@
+{
+  "stages": [
+    "final"
+  ],
+  "material_sha256": "645fec16fbdbea97b250796d7c03aa2f7e86826fd2cbbb90734c7bd89cc4ffc1",
+  "schema_version": 1,
+  "review_id": "260b4baf7cb144d301ed1976",
+  "case_id": "pttf-ab85e3bb64a1ffea",
+  "method": "dllens",
+  "executable": true,
+  "audit_required": true,
+  "label": "uncertain",
+  "review_status": "agreed",
+  "source_api": "torch.empty_strided",
+  "source_file": null,
+  "source_description": "",
+  "original_case": {},
+  "tags": [],
+  "source_code_path": "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-ab85e3bb64a1ffea/source.py",
+  "inputs_path": "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-ab85e3bb64a1ffea/inputs.npz",
+  "source_preflight": {
+    "status": "eligible",
+    "executable": true
+  },
+  "target_code_path": "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/cases/pttf-ab85e3bb64a1ffea/attempt_2/target/target.py",
+  "trace_path": "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/cases/pttf-ab85e3bb64a1ffea/attempt_2/target/trace.json",
+  "execution_path": null,
+  "method_target_api": null,
+  "actual_core_calls": [],
+  "actual_operations": [
+    "Const",
+    "Fill"
+  ],
+  "tensor_evidence_count": 0,
+  "automatic_notes": [
+    "No method-supplied core API call observed; inspect equivalent composition or missing core operation.",
+    "No tensor evidence captured; semantic preservation needs additional evidence."
+  ],
+  "checklist": {
+    "core_operation": "uncertain",
+    "tensor_data_and_structure": "pass",
+    "parameters": "uncertain",
+    "boundary_condition": "uncertain",
+    "property_assertions": "not_applicable",
+    "no_bypass": "pass"
+  },
+  "reviewers": [
+    {
+      "review_id": "260b4baf7cb144d301ed1976",
+      "reviewer": "reviewer_A",
+      "reviewer_kind": "independent_agent",
+      "label": "uncertain",
+      "checklist": {
+        "core_operation": "uncertain",
+        "tensor_data_and_structure": "pass",
+        "parameters": "uncertain",
+        "boundary_condition": "uncertain",
+        "property_assertions": "not_applicable",
+        "no_bypass": "pass"
+      },
+      "rationale": "源 empty_strided(size=[2,3],stride=[1,2],cpu) 返回未初始化存储；目标固定填 NaN 的 float32[2,3]。没有源未初始化值的稳定语义及 stride 对应证据，不能由相同 shape 判定保留。 冻结源没有额外属性断言。",
+      "evidence_paths": [
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-ab85e3bb64a1ffea/source.py",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-ab85e3bb64a1ffea/frozen_case.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-ab85e3bb64a1ffea/inputs.npz",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/cases/pttf-ab85e3bb64a1ffea/attempt_2/target/target.py",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/cases/pttf-ab85e3bb64a1ffea/attempt_2/target/execution.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/cases/pttf-ab85e3bb64a1ffea/attempt_2/target/trace.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/experiments/code/shared/reverse/worker.py",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-ab85e3bb64a1ffea/outputs.json"
+      ]
+    },
+    {
+      "review_id": "260b4baf7cb144d301ed1976",
+      "reviewer": "reviewer_B",
+      "reviewer_kind": "independent_agent",
+      "label": "uncertain",
+      "checklist": {
+        "core_operation": "uncertain",
+        "tensor_data_and_structure": "pass",
+        "parameters": "uncertain",
+        "boundary_condition": "uncertain",
+        "property_assertions": "not_applicable",
+        "no_bypass": "pass"
+      },
+      "rationale": "源empty_strided(size=[2,3],stride=[1,2],device=cpu)返回float32未定义数据，本地torch文档还区分确定性模式下NaN填充。目标固定Fill(NaN)并未表示stride；shape/dtype相符且原生构造，但材料未记录可验证的布局或确定性填充状态，不能凭某次未初始化数值判断等价，也不能证明强制NaN对应源状态。源无断言。",
+      "evidence_paths": [
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-ab85e3bb64a1ffea/source.py",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-ab85e3bb64a1ffea/frozen_case.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-ab85e3bb64a1ffea/inputs.npz",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/cases/pttf-ab85e3bb64a1ffea/attempt_2/target/target.py",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/cases/pttf-ab85e3bb64a1ffea/attempt_2/target/execution.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/cases/pttf-ab85e3bb64a1ffea/attempt_2/target/trace.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/experiments/code/shared/reverse/worker.py",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/.venv-fixed700/lib/python3.10/site-packages/torch/_torch_docs.py"
+      ]
+    }
+  ],
+  "rationale": "源 empty_strided(size=[2,3],stride=[1,2],cpu) 返回未初始化存储；目标固定填 NaN 的 float32[2,3]。没有源未初始化值的稳定语义及 stride 对应证据，不能由相同 shape 判定保留。 冻结源没有额外属性断言。",
+  "evidence_paths": [
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/.venv-fixed700/lib/python3.10/site-packages/torch/_torch_docs.py",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/cases/pttf-ab85e3bb64a1ffea/attempt_2/target/execution.json",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/cases/pttf-ab85e3bb64a1ffea/attempt_2/target/target.py",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/cases/pttf-ab85e3bb64a1ffea/attempt_2/target/trace.json",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-ab85e3bb64a1ffea/frozen_case.json",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-ab85e3bb64a1ffea/inputs.npz",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-ab85e3bb64a1ffea/outputs.json",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-ab85e3bb64a1ffea/source.py",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/experiments/code/shared/reverse/worker.py"
+  ],
+  "counts_as_preserved": false
+}

@@ -1,0 +1,138 @@
+{
+  "stages": [
+    "final"
+  ],
+  "material_sha256": "aeab1d1fb91e889829e1999f3107e4eebc70993a94e6091bfa33acce5b6a64cd",
+  "schema_version": 1,
+  "review_id": "d9a2429d2af9fd0eec98dcd0",
+  "case_id": "pttf-2b060a98c4450bfa",
+  "method": "mirrorfuzz",
+  "executable": true,
+  "audit_required": true,
+  "label": "uncertain",
+  "review_status": "adjudicated",
+  "source_api": "torch.unsqueeze",
+  "source_file": null,
+  "source_description": "",
+  "original_case": {},
+  "tags": [],
+  "source_code_path": "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-2b060a98c4450bfa/source.py",
+  "inputs_path": "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-2b060a98c4450bfa/inputs.npz",
+  "source_preflight": {
+    "status": "eligible",
+    "executable": true
+  },
+  "target_code_path": "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/mirrorfuzz/cases/pttf-2b060a98c4450bfa/attempt_2/target/target.py",
+  "trace_path": "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/mirrorfuzz/cases/pttf-2b060a98c4450bfa/attempt_2/target/trace.json",
+  "execution_path": null,
+  "method_target_api": null,
+  "actual_core_calls": [],
+  "actual_operations": [
+    "ExpandDims"
+  ],
+  "tensor_evidence_count": 0,
+  "automatic_notes": [
+    "No method-supplied core API call observed; inspect equivalent composition or missing core operation.",
+    "No tensor evidence captured; semantic preservation needs additional evidence."
+  ],
+  "checklist": {
+    "core_operation": "pass",
+    "tensor_data_and_structure": "uncertain",
+    "parameters": "pass",
+    "boundary_condition": "not_applicable",
+    "property_assertions": "not_applicable",
+    "no_bypass": "pass"
+  },
+  "reviewers": [
+    {
+      "review_id": "d9a2429d2af9fd0eec98dcd0",
+      "reviewer": "reviewer_A",
+      "reviewer_kind": "independent_agent",
+      "label": "preserved",
+      "checklist": {
+        "core_operation": "pass",
+        "tensor_data_and_structure": "pass",
+        "parameters": "pass",
+        "boundary_condition": "pass",
+        "property_assertions": "not_applicable",
+        "no_bypass": "pass"
+      },
+      "rationale": "原float32 [1,2]先原生ExpandDims(axis0)成为[1,1,2]，随后make_tensor_proto/make_ndarray仅序列化同一稠密结果，值/shape/dtype保持；源没有后续Tensor方法或别名观察，核心计算仍由TF完成。 冻结源没有额外属性断言。",
+      "evidence_paths": [
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-2b060a98c4450bfa/source.py",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-2b060a98c4450bfa/frozen_case.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-2b060a98c4450bfa/inputs.npz",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/mirrorfuzz/cases/pttf-2b060a98c4450bfa/attempt_2/target/target.py",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/mirrorfuzz/cases/pttf-2b060a98c4450bfa/attempt_2/target/execution.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/mirrorfuzz/cases/pttf-2b060a98c4450bfa/attempt_2/target/trace.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/experiments/code/shared/reverse/worker.py",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-2b060a98c4450bfa/outputs.json"
+      ]
+    },
+    {
+      "review_id": "d9a2429d2af9fd0eec98dcd0",
+      "reviewer": "reviewer_B",
+      "reviewer_kind": "independent_agent",
+      "label": "uncertain",
+      "checklist": {
+        "core_operation": "pass",
+        "tensor_data_and_structure": "uncertain",
+        "parameters": "pass",
+        "boundary_condition": "pass",
+        "property_assertions": "not_applicable",
+        "no_bypass": "pass"
+      },
+      "rationale": "源 float32[1,2] unsqueeze(0) 的原生核心由目标 expand_dims 正确计算成 [1,1,2]，随后 make_tensor_proto/make_ndarray 仅序列化恢复已算结果，未用 NumPy 做核心计算，值和 dtype 保持。但正式返回对象是 ndarray 而非 Tensor，材料没有说明是否允许该输出边界的容器替换；必要 Tensor 返回语义无法确认，故保留结构 uncertain。",
+      "evidence_paths": [
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-2b060a98c4450bfa/source.py",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-2b060a98c4450bfa/frozen_case.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-2b060a98c4450bfa/inputs.npz",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/mirrorfuzz/cases/pttf-2b060a98c4450bfa/attempt_2/target/target.py",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/mirrorfuzz/cases/pttf-2b060a98c4450bfa/attempt_2/target/execution.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/mirrorfuzz/cases/pttf-2b060a98c4450bfa/attempt_2/target/trace.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/experiments/code/shared/reverse/worker.py"
+      ]
+    },
+    {
+      "review_id": "d9a2429d2af9fd0eec98dcd0",
+      "reviewer": "root_adjudicator",
+      "reviewer_kind": "independent_agent",
+      "adjudicator_is_implementation_author": true,
+      "label": "uncertain",
+      "checklist": {
+        "core_operation": "pass",
+        "tensor_data_and_structure": "uncertain",
+        "parameters": "pass",
+        "boundary_condition": "not_applicable",
+        "property_assertions": "not_applicable",
+        "no_bypass": "pass"
+      },
+      "rationale": "已独立读取源及完整目标：冻结float32[1,2]在axis0通过真实tf.expand_dims得到[1,1,2]，执行轨迹也是ExpandDims。随后make_tensor_proto/make_ndarray仅序列化已计算内容；已读当前TensorFlow tensor_util.py，确认保留shape/data但返回NumPy ndarray，execution也记录output_structure=ndarray。因此不存在NumPy替代核心计算的绕过，但源返回Tensor，正式返回对象边界发生变化。源无后续Tensor方法或断言，既有规范未明确是否允许这种返回类型替换，保留结构uncertain、不计P，不把它误报为核心运算错误。",
+      "evidence_paths": [
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-2b060a98c4450bfa/source.py",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-2b060a98c4450bfa/frozen_case.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-2b060a98c4450bfa/inputs.npz",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/mirrorfuzz/cases/pttf-2b060a98c4450bfa/attempt_2/target/target.py",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/mirrorfuzz/cases/pttf-2b060a98c4450bfa/attempt_2/target/execution.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/mirrorfuzz/cases/pttf-2b060a98c4450bfa/attempt_2/target/trace.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/.venv-fixed700/lib/python3.10/site-packages/tensorflow/python/framework/tensor_util.py"
+      ],
+      "additional_evidence_sha256": {
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/.venv-fixed700/lib/python3.10/site-packages/tensorflow/python/framework/tensor_util.py": "8b31a0d8b8d791fe6567f3dd1ceec4e67932deda4d52cd9e8dcb81ed967e714e"
+      }
+    }
+  ],
+  "rationale": "已独立读取源及完整目标：冻结float32[1,2]在axis0通过真实tf.expand_dims得到[1,1,2]，执行轨迹也是ExpandDims。随后make_tensor_proto/make_ndarray仅序列化已计算内容；已读当前TensorFlow tensor_util.py，确认保留shape/data但返回NumPy ndarray，execution也记录output_structure=ndarray。因此不存在NumPy替代核心计算的绕过，但源返回Tensor，正式返回对象边界发生变化。源无后续Tensor方法或断言，既有规范未明确是否允许这种返回类型替换，保留结构uncertain、不计P，不把它误报为核心运算错误。",
+  "evidence_paths": [
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/.venv-fixed700/lib/python3.10/site-packages/tensorflow/python/framework/tensor_util.py",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-2b060a98c4450bfa/frozen_case.json",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-2b060a98c4450bfa/inputs.npz",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-2b060a98c4450bfa/outputs.json",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/dllens/fixtures/pttf-2b060a98c4450bfa/source.py",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/mirrorfuzz/cases/pttf-2b060a98c4450bfa/attempt_2/target/execution.json",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/mirrorfuzz/cases/pttf-2b060a98c4450bfa/attempt_2/target/target.py",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/runs/fixed700-20261203/mirrorfuzz/cases/pttf-2b060a98c4450bfa/attempt_2/target/trace.json",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/experiments/code/shared/reverse/worker.py"
+  ],
+  "counts_as_preserved": false
+}

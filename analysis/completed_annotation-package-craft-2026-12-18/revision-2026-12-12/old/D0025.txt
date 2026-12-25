@@ -1,0 +1,17 @@
+旧包 D0025 意图复核原文节选。原文中的路径相对于旧包。
+
+、测试意图是否保持
+
+- 源目标：检查 square 输出数值、shape、dtype 与原生 PyTorch 一致；目标检查对应 TensorFlow 结果。
+- 意图标签：**保持**。
+
+|obligation_id|义务|结论及依据|
+|---|---|---|
+|D0025-I01|数值比较机制及 shape、dtype 检查|保留；H/function_testing.py:784、:1163 调用 H/assertions.py:106 的 value_test，精度要求另列。|
+|D0025-I02|浮点精度要求|保持；两端沿用相同默认值，float32/float64 的 rtol=1e-5，float16/bfloat16 的 rtol=1e-2，atol 均为 1e-6。|
+|D0025-I04|数值及 shape 输入生成配置|保持；两端均选择 float，采用相同默认 dtype 边界、1.1 线性缩放；shape 为 0～5 维、各维长度 1～10。|
+|D0025-I05|测试声明的类型覆盖|保持；源选择 float，目标选择 float；源类型类别要求保留或扩大。底层支持配置的差异单列，不作为意图缺失。|
+
+- 容差依据：源与目标测试摘录、H/assertions.py:4 的 TOLERANCE_DICT、H/function_testing.py:784 的默认 atol。
+- out 标志不纳入本组仅 input 参数的独立输出容器义务。
+

@@ -1,0 +1,34 @@
+{
+  "candidate_id": "paired-pttf-abbf5bf9f166db07",
+  "source_case_id": "pttf-abbf5bf9f166db07",
+  "source_api": "torch.nn.functional.leaky_relu",
+  "target_api": "tf.nn.leaky_relu",
+  "direction": "pytorch-to-tensorflow",
+  "source_executed": true,
+  "target_executed": true,
+  "numeric_diagnostic": {
+    "agrees": true,
+    "atol": 1e-05,
+    "rtol": 1e-05,
+    "used_for_S_or_P": false,
+    "leaves": [
+      {
+        "key": "output_0",
+        "source_shape": [
+          64,
+          1024
+        ],
+        "target_shape": [
+          64,
+          1024
+        ],
+        "source_storage_dtype": "float32",
+        "target_storage_dtype": "float32",
+        "agrees": true,
+        "comparison": "absolute_relative_positionwise_nonfinite",
+        "max_finite_absolute_difference": 0.0
+      }
+    ]
+  },
+  "output_leaf_locations_match": true
+}

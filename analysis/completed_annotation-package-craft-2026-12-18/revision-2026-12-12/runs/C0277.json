@@ -1,0 +1,34 @@
+{
+  "candidate_id": "paired-tfpt-2fa3a8aaa0a548f0",
+  "source_case_id": "tfpt-2fa3a8aaa0a548f0",
+  "source_api": "tf.nn.selu",
+  "target_api": "torch.nn.functional.selu",
+  "direction": "tensorflow-to-pytorch",
+  "source_executed": true,
+  "target_executed": true,
+  "numeric_diagnostic": {
+    "agrees": false,
+    "atol": 1e-05,
+    "rtol": 1e-05,
+    "used_for_S_or_P": false,
+    "leaves": [
+      {
+        "key": "output_0",
+        "source_shape": [
+          2,
+          5
+        ],
+        "target_shape": [
+          2,
+          5
+        ],
+        "source_storage_dtype": "float16",
+        "target_storage_dtype": "float16",
+        "agrees": false,
+        "comparison": "absolute_relative_positionwise_nonfinite",
+        "max_finite_absolute_difference": 0.0009765625
+      }
+    ]
+  },
+  "output_leaf_locations_match": true
+}

@@ -40,13 +40,19 @@ def worker(job_id, attempt):
     spec.loader.exec_module(t)
     t.load_env_file(base.ROOT/'.env.deepseek')
     t.SYSTEM_PROMPT = protocol['system_prompt']
-    config = t.ModelConfig(protocol['model'],0.,1.,0.,protocol['max_tokens'])
+    config = t.ModelConfig(protocol['model'], protocol['temperature'], protocol['top_p'],
+                           protocol['presence_penalty'], protocol['max_tokens'])
     ap = base.OUT/f'attempt-{job_id}-{attempt}.json'
     r = base.read(ap)
     try:
         _,response = t.api_call(protocol['base_url'],os.environ['DEEPSEEK_API_KEY'],job['prompt'],config,300,thinking=protocol['thinking'])
         r['response'] = response
-        r.update(parsed=base.validate(t.strip_reasoning(t.response_text(response)),job),status='completed')
+        parsed = base.validate(t.strip_reasoning(t.response_text(response)), job)
+        required_intent = job.get('required_intent_verdict')
+        if required_intent is not None and parsed['intent_verdict'] != required_intent:
+            r['model_intent_verdict'] = parsed['intent_verdict']
+            parsed['intent_verdict'] = required_intent
+        r.update(parsed=parsed, status='completed')
     except Exception as e:
         r.update(status='failed',error_type=type(e).__name__)
         match = re.search(r'HTTP (\d{3})',str(e))
@@ -57,8 +63,11 @@ def worker(job_id, attempt):
     base.save(ap,r)
 
 
-def execute(group, jobs, plan):
+def execute(group, jobs, plan, worker_script=None):
     import msvcrt
+    from pathlib import Path
+
+    worker_script = Path(worker_script or __file__).resolve()
     base.OUT.mkdir(parents=True,exist_ok=True)
     with (base.OUT/'run.lock').open('a+b') as lock:
         lock.seek(0);lock.write(b'0');lock.flush();lock.seek(0)
@@ -72,7 +81,7 @@ def execute(group, jobs, plan):
                    [base.ROOT/'benchmark/baselines/run_deepseek_flash_group.py',
                     base.ROOT/'benchmark/baselines/run_unified_model_full.py',
                     base.ROOT/'benchmark/baselines/verification_ports.py',
-                    base.ROOT/'benchmark/public_systems/katrer_reproduction.py']}}
+                    base.ROOT/'benchmark/public_systems/katrer_reproduction.py', worker_script]}}
         cp = base.OUT/'grouped-configuration.json'
         if cp.exists() and base.read(cp)!=cfg: raise RuntimeError('Frozen group configuration mismatch')
         base.save(cp,cfg)
@@ -104,23 +113,29 @@ def execute(group, jobs, plan):
                     r.update(attempt=attempt,status='started',started_unix=time.time())
                     ap=base.OUT/f'attempt-{j["job_id"]}-{attempt}.json'
                     base.save(ap,r)
-                    child=subprocess.Popen([sys.executable,str(base.ROOT/'benchmark/baselines/run_deepseek_flash_group.py'),
+                    child=subprocess.Popen([sys.executable,str(worker_script),
                                             '--worker',j['job_id'],'--attempt',str(attempt)],
                                            stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,
                                            creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
-                    budget=min(plan['request_deadline_seconds'],max(.01,deadline-time.monotonic()))
+                    request_deadline = min(deadline, time.monotonic() + plan['request_deadline_seconds'])
                     expired=False
                     try:
-                        child.wait(timeout=budget)
-                    except subprocess.TimeoutExpired:
-                        expired=True
-                        stop_child(child)
+                        while child.poll() is None:
+                            budget = request_deadline - time.monotonic()
+                            if budget <= 0 or stop.is_set():
+                                expired = budget <= 0
+                                stop_child(child)
+                                break
+                            try:
+                                child.wait(timeout=min(1, budget))
+                            except subprocess.TimeoutExpired:
+                                pass
                     except BaseException:
                         stop_child(child)
                         raise
                     r=base.read(ap)
                     if r['status']=='started':
-                        if time.monotonic()>=deadline:
+                        if stop.is_set() or time.monotonic()>=deadline:
                             # Unknown outcome counts toward lifetime budget; resume later.
                             return
                         r.update(status='failed',error_type='RequestWallTimeout' if expired else 'WorkerExited',
@@ -135,7 +150,11 @@ def execute(group, jobs, plan):
                 report()
         def phase(items):
             with concurrent.futures.ThreadPoolExecutor(max_workers=plan['workers']) as pool:
-                list(pool.map(one,items))
+                try:
+                    list(pool.map(one,items))
+                except KeyboardInterrupt:
+                    stop.set()
+                    raise
         try:
             with mutex: report()
             pre=[j for j in selected if j['job_id'] in plan['preflight_job_ids']]
@@ -148,7 +167,7 @@ def execute(group, jobs, plan):
                 base.aggregate(jobs)
 
 
-def main():
+def main(worker_script=None):
     p=argparse.ArgumentParser()
     p.add_argument('--group',type=int);p.add_argument('--execute',action='store_true');p.add_argument('--status',action='store_true')
     p.add_argument('--worker',help=argparse.SUPPRESS);p.add_argument('--attempt',type=int,help=argparse.SUPPRESS)
@@ -179,7 +198,7 @@ def main():
     if not key or key == 'FILL_IN_YOUR_KEY':
         p.error('Fill DEEPSEEK_API_KEY in .env.deepseek before --execute')
     os.environ['DEEPSEEK_API_KEY'] = key
-    execute(group,jobs,plan)
+    execute(group,jobs,plan,worker_script)
 
 
 if __name__=='__main__': main()

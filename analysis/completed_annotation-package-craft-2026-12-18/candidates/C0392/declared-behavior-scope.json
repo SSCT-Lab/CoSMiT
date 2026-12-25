@@ -1,0 +1,50 @@
+{
+  "source_branch": "test_logical_xor",
+  "roles": {
+    "input": "v0",
+    "other": "v1",
+    "out": "v2"
+  },
+  "input_index": 0,
+  "additional_indices": [
+    1
+  ],
+  "binding": {
+    "call_args": [],
+    "call_kwargs": {
+      "input": {
+        "shape": [
+          4
+        ],
+        "dtype": "float64",
+        "requires_grad": false
+      },
+      "other": {
+        "shape": [
+          4
+        ],
+        "dtype": "float64",
+        "requires_grad": false
+      },
+      "out": {
+        "shape": [
+          4
+        ],
+        "dtype": "bool",
+        "requires_grad": false
+      }
+    },
+    "module": false,
+    "forward_input": null,
+    "module_state": {}
+  },
+  "changes": [
+    "Invoke the unchanged programs through their upstream worker."
+  ],
+  "adapter": "logical_out.py",
+  "settings": {
+    "purpose": "upstream numeric diagnostic",
+    "atol": 1e-05,
+    "rtol": 1e-05
+  }
+}

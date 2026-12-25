@@ -1,0 +1,158 @@
+{
+  "stages": [
+    "final",
+    "first"
+  ],
+  "material_sha256": "d7d0b800f24883d3e58298dbe4894155e5bf66ba2331397210713fec98273d13",
+  "schema_version": 1,
+  "review_id": "34c41a352677af9dbde88f7a",
+  "case_id": "tfpt-c162001541840acb",
+  "method": "mirrorfuzz",
+  "executable": true,
+  "audit_required": true,
+  "label": "uncertain",
+  "review_status": "agreed",
+  "source_api": "tf.linalg.lstsq",
+  "source_file": null,
+  "source_description": "带批处理的方阵求解 - 批大小(2,3)，127x127矩阵，127x1右侧向量",
+  "original_case": {
+    "description": "带批处理的方阵求解 - 批大小(2,3)，127x127矩阵，127x1右侧向量",
+    "inputs": {
+      "x": {
+        "shape": [
+          2,
+          3,
+          127,
+          127
+        ],
+        "dtype": "float32"
+      },
+      "y": {
+        "shape": [
+          2,
+          3,
+          127,
+          1
+        ],
+        "dtype": "float32"
+      },
+      "l2_regularizer": 0.0,
+      "fast": true
+    }
+  },
+  "tags": [],
+  "source_code_path": "/Users/linzheyuan/Documents/ChatGPT/craft-tf2pt-baselines/baselines/runs/fixed805-20261208/dllens/fixtures/tfpt-c162001541840acb/source.py",
+  "inputs_path": "/Users/linzheyuan/Documents/ChatGPT/craft-tf2pt-baselines/baselines/runs/fixed805-20261208/dllens/fixtures/tfpt-c162001541840acb/frozen_inputs.npz",
+  "source_preflight": {
+    "status": "eligible",
+    "executable": true
+  },
+  "target_code_path": "/Users/linzheyuan/Documents/ChatGPT/craft-tf2pt-baselines/baselines/runs/fixed805-20261208-v3/mirrorfuzz/cases/tfpt-c162001541840acb/attempt_1/target/target.py",
+  "trace_path": "/Users/linzheyuan/Documents/ChatGPT/craft-tf2pt-baselines/baselines/runs/fixed805-20261208-v3/mirrorfuzz/cases/tfpt-c162001541840acb/attempt_1/target/trace.json",
+  "execution_path": "/Users/linzheyuan/Documents/ChatGPT/craft-tf2pt-baselines/baselines/runs/fixed805-20261208-v3/mirrorfuzz/cases/tfpt-c162001541840acb/attempt_1/target/execution.json",
+  "method_target_api": null,
+  "actual_core_calls": [],
+  "actual_operations": [
+    "aten.lift_fresh.default",
+    "aten._to_copy.default",
+    "aten.lift_fresh.default",
+    "aten._to_copy.default",
+    "aten.linalg_lstsq.default"
+  ],
+  "tensor_evidence_count": 0,
+  "automatic_notes": [
+    "No method-supplied core API call observed; inspect equivalent composition or missing core operation.",
+    "No tensor evidence captured; semantic preservation needs additional evidence."
+  ],
+  "checklist": {
+    "core_operation": "uncertain",
+    "tensor_data_and_structure": "pass",
+    "parameters": "uncertain",
+    "boundary_condition": "uncertain",
+    "property_assertions": "not_applicable",
+    "no_bypass": "pass"
+  },
+  "reviewers": [
+    {
+      "review_id": "34c41a352677af9dbde88f7a",
+      "reviewer": "reviewer_A",
+      "reviewer_kind": "independent_agent",
+      "label": "uncertain",
+      "checklist": {
+        "core_operation": "uncertain",
+        "tensor_data_and_structure": "pass",
+        "parameters": "uncertain",
+        "boundary_condition": "uncertain",
+        "property_assertions": "not_applicable",
+        "no_bypass": "pass"
+      },
+      "rationale": "源F32的六个127x127方阵、rhs[2,3,127,1]，显式fast=True采用Cholesky正规方程且lambda=0；目标gels QR最小二乘虽解同数学问题并保留shape/dtype，但本例最大cond(A)约3190.57，超过TF源码所述F32 fast稳定界约2896。此实际边界下换求解路径是否仅属普通舍入缺少充分保证，保留uncertain而不凭执行成功判保留。 冻结源无属性断言；依据完整实际目标和执行轨迹审核，不以数值接近作结论。",
+      "evidence_paths": [
+        "/Users/linzheyuan/Documents/ChatGPT/craft-tf2pt-baselines/baselines/runs/fixed805-20261208/dllens/fixtures/tfpt-c162001541840acb/source.py",
+        "/Users/linzheyuan/Documents/ChatGPT/craft-tf2pt-baselines/baselines/runs/fixed805-20261208/dllens/fixtures/tfpt-c162001541840acb/frozen_case.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft-tf2pt-baselines/baselines/runs/fixed805-20261208/dllens/fixtures/tfpt-c162001541840acb/frozen_inputs.npz",
+        "/Users/linzheyuan/Documents/ChatGPT/craft-tf2pt-baselines/baselines/runs/fixed805-20261208/dllens/fixtures/tfpt-c162001541840acb/source.npz",
+        "/Users/linzheyuan/Documents/ChatGPT/craft-tf2pt-baselines/baselines/runs/fixed805-20261208-v3/mirrorfuzz/cases/tfpt-c162001541840acb/attempt_1/target/target.py",
+        "/Users/linzheyuan/Documents/ChatGPT/craft-tf2pt-baselines/baselines/fixed805_inputs.py",
+        "/Users/linzheyuan/Documents/ChatGPT/craft-tf2pt-baselines/baselines/fixed805_worker.py",
+        "/Users/linzheyuan/Documents/ChatGPT/craft-tf2pt-baselines/baselines/runs/fixed805-20261208-v3/mirrorfuzz/cases/tfpt-c162001541840acb/attempt_1/target/execution.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft-tf2pt-baselines/baselines/runs/fixed805-20261208-v3/source_replay/tfpt-c162001541840acb/trace.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft-tf2pt-baselines/baselines/runs/fixed805-20261208-v3/mirrorfuzz/cases/tfpt-c162001541840acb/attempt_1/target/trace.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft-tf2pt-baselines/baselines/runs/fixed805-20261208-v3/source_replay/tfpt-c162001541840acb/outputs.json"
+      ]
+    },
+    {
+      "review_id": "34c41a352677af9dbde88f7a",
+      "reviewer": "reviewer_B",
+      "reviewer_kind": "independent_agent",
+      "label": "uncertain",
+      "checklist": {
+        "core_operation": "uncertain",
+        "tensor_data_and_structure": "pass",
+        "parameters": "uncertain",
+        "boundary_condition": "uncertain",
+        "property_assertions": "not_applicable",
+        "no_bypass": "pass"
+      },
+      "rationale": "源float32 A[2,3,127,127]与B[2,3,127,1]，l2=0且fast=True用Cholesky正规方程；目标gels QR取solution，保留输入/批次/dtype与同一最小二乘目标，但改变显式fast路径。私有输入探针显示首矩阵cond≈3190，高于float32正规方程稳定性条件1/sqrt(eps)≈2896；实际输出相对Frobenius差约6.08%，不能视作普通舍入。对此病态本例是否保持源前向数值边界证据不足，保留uncertain；原生计算无绕过，源无断言。",
+      "evidence_paths": [
+        "/Users/linzheyuan/Documents/ChatGPT/craft-tf2pt-baselines/baselines/runs/fixed805-20261208/dllens/fixtures/tfpt-c162001541840acb/source.py",
+        "/Users/linzheyuan/Documents/ChatGPT/craft-tf2pt-baselines/baselines/runs/fixed805-20261208/dllens/fixtures/tfpt-c162001541840acb/frozen_case.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft-tf2pt-baselines/baselines/runs/fixed805-20261208/dllens/fixtures/tfpt-c162001541840acb/frozen_inputs.npz",
+        "/Users/linzheyuan/Documents/ChatGPT/craft-tf2pt-baselines/baselines/runs/fixed805-20261208/dllens/fixtures/tfpt-c162001541840acb/source.npz",
+        "/Users/linzheyuan/Documents/ChatGPT/craft-tf2pt-baselines/baselines/runs/fixed805-20261208-v3/mirrorfuzz/cases/tfpt-c162001541840acb/attempt_1/target/target.py",
+        "/Users/linzheyuan/Documents/ChatGPT/craft-tf2pt-baselines/baselines/fixed805_inputs.py",
+        "/Users/linzheyuan/Documents/ChatGPT/craft-tf2pt-baselines/baselines/fixed805_worker.py",
+        "/Users/linzheyuan/Documents/ChatGPT/craft-tf2pt-baselines/baselines/runs/fixed805-20261208-v3/mirrorfuzz/cases/tfpt-c162001541840acb/attempt_1/target/execution.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft-tf2pt-baselines/baselines/runs/fixed805-20261208-v3/source_replay/tfpt-c162001541840acb/trace.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft-tf2pt-baselines/baselines/runs/fixed805-20261208-v3/mirrorfuzz/cases/tfpt-c162001541840acb/attempt_1/target/trace.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft-tf2pt-baselines/baselines/runs/fixed805-20261208-v3/source_replay/tfpt-c162001541840acb/outputs.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft-tf2pt-baselines/baselines/runs/fixed805-20261208-v3/mirrorfuzz/cases/tfpt-c162001541840acb/attempt_1/target/outputs.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft-tf2pt-baselines/baselines/work/fixed805/reviewer_B/lstsq_input_probe.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft-tf2pt-baselines/baselines/work/fixed805/reviewer_B/lstsq_numeric_probe.json",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/.venv-fixed700/lib/python3.10/site-packages/tensorflow/python/ops/linalg_ops.py",
+        "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/.venv-fixed700/lib/python3.10/site-packages/torch/linalg/__init__.py"
+      ]
+    }
+  ],
+  "rationale": "源F32的六个127x127方阵、rhs[2,3,127,1]，显式fast=True采用Cholesky正规方程且lambda=0；目标gels QR最小二乘虽解同数学问题并保留shape/dtype，但本例最大cond(A)约3190.57，超过TF源码所述F32 fast稳定界约2896。此实际边界下换求解路径是否仅属普通舍入缺少充分保证，保留uncertain而不凭执行成功判保留。 冻结源无属性断言；依据完整实际目标和执行轨迹审核，不以数值接近作结论。",
+  "evidence_paths": [
+    "/Users/linzheyuan/Documents/ChatGPT/craft-tf2pt-baselines/baselines/fixed805_inputs.py",
+    "/Users/linzheyuan/Documents/ChatGPT/craft-tf2pt-baselines/baselines/fixed805_worker.py",
+    "/Users/linzheyuan/Documents/ChatGPT/craft-tf2pt-baselines/baselines/runs/fixed805-20261208-v3/mirrorfuzz/cases/tfpt-c162001541840acb/attempt_1/target/execution.json",
+    "/Users/linzheyuan/Documents/ChatGPT/craft-tf2pt-baselines/baselines/runs/fixed805-20261208-v3/mirrorfuzz/cases/tfpt-c162001541840acb/attempt_1/target/outputs.json",
+    "/Users/linzheyuan/Documents/ChatGPT/craft-tf2pt-baselines/baselines/runs/fixed805-20261208-v3/mirrorfuzz/cases/tfpt-c162001541840acb/attempt_1/target/target.py",
+    "/Users/linzheyuan/Documents/ChatGPT/craft-tf2pt-baselines/baselines/runs/fixed805-20261208-v3/mirrorfuzz/cases/tfpt-c162001541840acb/attempt_1/target/trace.json",
+    "/Users/linzheyuan/Documents/ChatGPT/craft-tf2pt-baselines/baselines/runs/fixed805-20261208-v3/source_replay/tfpt-c162001541840acb/outputs.json",
+    "/Users/linzheyuan/Documents/ChatGPT/craft-tf2pt-baselines/baselines/runs/fixed805-20261208-v3/source_replay/tfpt-c162001541840acb/trace.json",
+    "/Users/linzheyuan/Documents/ChatGPT/craft-tf2pt-baselines/baselines/runs/fixed805-20261208/dllens/fixtures/tfpt-c162001541840acb/frozen_case.json",
+    "/Users/linzheyuan/Documents/ChatGPT/craft-tf2pt-baselines/baselines/runs/fixed805-20261208/dllens/fixtures/tfpt-c162001541840acb/frozen_inputs.npz",
+    "/Users/linzheyuan/Documents/ChatGPT/craft-tf2pt-baselines/baselines/runs/fixed805-20261208/dllens/fixtures/tfpt-c162001541840acb/source.npz",
+    "/Users/linzheyuan/Documents/ChatGPT/craft-tf2pt-baselines/baselines/runs/fixed805-20261208/dllens/fixtures/tfpt-c162001541840acb/source.py",
+    "/Users/linzheyuan/Documents/ChatGPT/craft-tf2pt-baselines/baselines/work/fixed805/reviewer_B/lstsq_input_probe.json",
+    "/Users/linzheyuan/Documents/ChatGPT/craft-tf2pt-baselines/baselines/work/fixed805/reviewer_B/lstsq_numeric_probe.json",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/.venv-fixed700/lib/python3.10/site-packages/tensorflow/python/ops/linalg_ops.py",
+    "/Users/linzheyuan/Documents/ChatGPT/craft/baselines/.venv-fixed700/lib/python3.10/site-packages/torch/linalg/__init__.py"
+  ],
+  "counts_as_preserved": false
+}

@@ -1,0 +1,45 @@
+{
+  "case_id": "review-c7364053c217ae66a86607a3",
+  "source_case_id": "pttf-896f6493ecb41b29",
+  "versions": {
+    "numpy": "2.1.3",
+    "torch": "2.9.1+cpu",
+    "tensorflow": "2.20.0"
+  },
+  "semantic_verdict": "not-assigned",
+  "model_calls": 0,
+  "source": {
+    "exit_code": 0,
+    "executed": true,
+    "seconds": 1.6958801997825503,
+    "trace": {
+      "executed": true,
+      "framework": "torch",
+      "operations": [
+        "aten.lift_fresh.default",
+        "aten._to_copy.default",
+        "aten.lift_fresh.default",
+        "aten._to_copy.default",
+        "aten.lift_fresh.default",
+        "aten._to_copy.default",
+        "aten.logical_or.out"
+      ],
+      "output_structure": "Tensor"
+    }
+  },
+  "target": {
+    "exit_code": 0,
+    "executed": true,
+    "seconds": 3.1897526998072863,
+    "trace": {
+      "executed": true,
+      "framework": "tf",
+      "operations": [
+        "Cast",
+        "Cast",
+        "LogicalOr"
+      ],
+      "output_structure": "EagerTensor"
+    }
+  }
+}

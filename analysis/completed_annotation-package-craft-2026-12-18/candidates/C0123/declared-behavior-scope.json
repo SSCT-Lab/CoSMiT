@@ -1,0 +1,38 @@
+{
+  "source_check": {
+    "atol": 1e-06,
+    "rtol": 1e-06,
+    "require_dtype": false
+  },
+  "source_branch": {
+    "branch": "testDoubleBasic",
+    "input_expression": "y",
+    "oracle_expression": "self._inv",
+    "line": 309
+  },
+  "input_index": 0,
+  "additional_indices": [
+    1
+  ],
+  "binding": {
+    "x": {
+      "shape": [
+        2,
+        2,
+        2
+      ],
+      "dtype": "float64",
+      "declared_dtype": "float64"
+    }
+  },
+  "changes": [
+    "Bind both native programs to the original source arrays and declared source dtypes.",
+    "Keep each program's operation, flags and literal parameters."
+  ],
+  "adapter": "screen34.py",
+  "settings": {
+    "purpose": "positional numeric diagnosis",
+    "atol": 1e-05,
+    "rtol": 1e-05
+  }
+}

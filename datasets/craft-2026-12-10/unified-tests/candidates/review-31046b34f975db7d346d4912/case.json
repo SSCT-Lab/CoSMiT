@@ -1,0 +1,41 @@
+{
+  "candidate_id": "review-31046b34f975db7d346d4912",
+  "source_case_id": "pttf-46252466f8b0023b",
+  "source_api": "torch.empty_strided",
+  "direction": "pytorch-to-tensorflow",
+  "source_framework": "torch",
+  "target_framework": "tensorflow",
+  "generator": "dllens",
+  "program_stages": [
+    "final",
+    "first"
+  ],
+  "upstream_commit": "7f5c2d46a70d9ff96d1ce4cb2f49e18bd935662f",
+  "programs": {
+    "source": {
+      "path": "local-sources/review-31046b34f975db7d346d4912/source.py",
+      "sha256": "f0a35c43edff68364bc81e827e853586889a4a2d452dc1b94c15fd791c8c89ca"
+    },
+    "target": {
+      "path": "local-sources/review-31046b34f975db7d346d4912/target.py",
+      "sha256": "d179d1d6a4d7b3e33a623cd7d12bb1d3a2bb267ae64b854bfa9a5ab31109c76a"
+    }
+  },
+  "worker": "experiments.code.shared.reverse.worker",
+  "input_count": 1,
+  "source_checks": {
+    "assert_lines": [],
+    "possible_checker_calls": []
+  },
+  "target_checks": {
+    "assert_lines": [],
+    "possible_checker_calls": []
+  },
+  "intent_obligations": [],
+  "intent_status": "source-test-obligations-not-registered",
+  "reference_labels": {
+    "behavior": null,
+    "intent": null
+  },
+  "review_note": "未初始化值不构成数值预期，应核查布局与 stride"
+}

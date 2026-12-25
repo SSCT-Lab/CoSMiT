@@ -1,0 +1,12 @@
+旧包 D0013 意图复核原文节选。原文中的路径相对于旧包。
+
+、测试意图是否保持
+
+- 意图标签：**不保持（输入覆盖收窄）**。
+- 主要依据：两端均选择 float，使用相同检查器和容差。两端均经过 1.1 线性缩放；源从 dtype 边界出发，目标从 [-20,20] 出发，边界约 [-18.18,18.18]，遗漏源允许的 100.5 等较大数值。该目标边界仍覆盖登记区间 [-8,8]。
+- D0013-I01（输出检查）：两端调用 H/function_testing.py:784 的 test_frontend_function，经 :1163 调用 value_test，H/assertions.py:106 检查 shape、dtype 并比较数值。
+- D0013-I02（精度配置）：两端均沿用默认容差；float32/float64 的 rtol=1e-5、atol=1e-6。相同容差不单独证明检查目标相同。
+- D0013-I03（生成范围与类型）：依据两端摘录、H/hypothesis_helpers/array_helpers.py:291、general_helpers.py:53、dtype_helpers.py:106，结论见主要依据。
+- D0013-I04（shape 生成配置）：保持，两端均默认 0～5 维、各维长度 1～10。
+- out 或 out=None 不作为本组独立输出容器复用义务。
+

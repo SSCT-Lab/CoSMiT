@@ -1,0 +1,107 @@
+{
+  "case_id": "pttf-565031c4d355d5b0",
+  "source_api": "torch.addbmm",
+  "case_index": 2,
+  "document_id": "61b97c21f3e4313e34852f28",
+  "seed": 1468357312,
+  "argument_values": {
+    "batch1": {
+      "dtype": "torch.int8",
+      "shape": [
+        10,
+        3,
+        4
+      ]
+    },
+    "batch2": {
+      "dtype": "torch.int8",
+      "shape": [
+        10,
+        4,
+        5
+      ]
+    },
+    "input": {
+      "dtype": "torch.int8",
+      "shape": [
+        3,
+        5
+      ]
+    }
+  },
+  "module": false,
+  "call_args": [],
+  "call_kwargs": {
+    "batch1": {
+      "tensor": "v0",
+      "shape": [
+        10,
+        3,
+        4
+      ],
+      "dtype": "int8",
+      "role": "batch1",
+      "requires_grad": false
+    },
+    "batch2": {
+      "tensor": "v1",
+      "shape": [
+        10,
+        4,
+        5
+      ],
+      "dtype": "int8",
+      "role": "batch2",
+      "requires_grad": false
+    },
+    "input": {
+      "tensor": "v2",
+      "shape": [
+        3,
+        5
+      ],
+      "dtype": "int8",
+      "role": "input",
+      "requires_grad": false
+    }
+  },
+  "tensors": {
+    "v0": {
+      "tensor": "v0",
+      "shape": [
+        10,
+        3,
+        4
+      ],
+      "dtype": "int8",
+      "role": "batch1",
+      "requires_grad": false
+    },
+    "v1": {
+      "tensor": "v1",
+      "shape": [
+        10,
+        4,
+        5
+      ],
+      "dtype": "int8",
+      "role": "batch2",
+      "requires_grad": false
+    },
+    "v2": {
+      "tensor": "v2",
+      "shape": [
+        3,
+        5
+      ],
+      "dtype": "int8",
+      "role": "input",
+      "requires_grad": false
+    }
+  },
+  "module_state": {},
+  "forward_input": null,
+  "forward_input_inferred": false,
+  "source_sha256": "bc76d987e7b0804df81cb9b49f8f576523ea8c7cdde025a5efa58a29724d855b",
+  "inputs_sha256": "3405da32978909952565bf12473797261dce8f4f7e4e3d2b64c96c14c1a49b14"
+}

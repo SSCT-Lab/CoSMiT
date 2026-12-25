@@ -1,0 +1,32 @@
+{
+  "candidate_id": "paired-tfpt-9c36c81aa292b62c",
+  "source_case_id": "tfpt-9c36c81aa292b62c",
+  "source_api": "tf.math.sinh",
+  "target_api": "torch.sinh",
+  "direction": "tensorflow-to-pytorch",
+  "source_executed": true,
+  "target_executed": true,
+  "numeric_diagnostic": {
+    "agrees": true,
+    "atol": 1e-05,
+    "rtol": 1e-05,
+    "used_for_S_or_P": false,
+    "leaves": [
+      {
+        "key": "output_0",
+        "source_shape": [
+          1
+        ],
+        "target_shape": [
+          1
+        ],
+        "source_storage_dtype": "float64",
+        "target_storage_dtype": "float64",
+        "agrees": true,
+        "comparison": "absolute_relative_positionwise_nonfinite",
+        "max_finite_absolute_difference": 0.0
+      }
+    ]
+  },
+  "output_leaf_locations_match": true
+}

@@ -1,0 +1,43 @@
+{
+  "source_check": {
+    "atol": 0,
+    "rtol": 0,
+    "require_dtype": false
+  },
+  "public_test_line": 951,
+  "dtype": "float64",
+  "input_index": 0,
+  "additional_indices": [
+    1,
+    2,
+    3
+  ],
+  "binding": {
+    "x": {
+      "shape": [
+        2,
+        2
+      ],
+      "dtype": "float64",
+      "declared_dtype": "float64"
+    },
+    "y": {
+      "shape": [
+        2,
+        2
+      ],
+      "dtype": "float64",
+      "declared_dtype": "float64"
+    }
+  },
+  "changes": [
+    "Bind both native programs to the original source arrays and declared source dtypes.",
+    "Keep each program's operation, flags and literal parameters."
+  ],
+  "adapter": "comparison_ablation.py",
+  "settings": {
+    "purpose": "positional numeric diagnosis",
+    "atol": 1e-05,
+    "rtol": 1e-05
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "source_check": {
+    "atol": null,
+    "rtol": null,
+    "require_dtype": false
+  },
+  "controls": {
+    "axis": 1
+  },
+  "dtype": "float32",
+  "input_index": 0,
+  "additional_indices": [
+    1,
+    2
+  ],
+  "binding": {
+    "values": [
+      {
+        "shape": [
+          4,
+          4
+        ],
+        "dtype": "float32",
+        "declared_dtype": "float32"
+      },
+      {
+        "shape": [
+          4,
+          4
+        ],
+        "dtype": "float32",
+        "declared_dtype": "float32"
+      }
+    ],
+    "axis": 1
+  },
+  "changes": [
+    "Bind both native programs to the original source arrays and declared source dtypes.",
+    "Keep each program's operation, flags and literal parameters."
+  ],
+  "adapter": "tf_array.py",
+  "settings": {
+    "purpose": "positional numeric diagnosis",
+    "atol": 1e-05,
+    "rtol": 1e-05
+  }
+}

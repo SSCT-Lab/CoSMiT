@@ -1,0 +1,36 @@
+[
+  {
+    "input_index": 0,
+    "arguments": {
+      "frozen_arrays": {
+        "path": "local-sources/tfpt-2fa3a8aaa0a548f0/source.npz",
+        "sha256": "606954a093f9d4cd3f906c3beba2e93b02d36fdad062d741f36e3983e548f5a6"
+      },
+      "frozen_invocation": {
+        "path": "local-sources/tfpt-2fa3a8aaa0a548f0/frozen_case.json",
+        "sha256": "cbaa101d2d81389e90b20fb6af3d258762d2816a61456bbdd7d0a6520dd5691a"
+      },
+      "dtypes": [
+        "float16"
+      ],
+      "control_values": [],
+      "slots": {
+        "source": [
+          "input_0"
+        ],
+        "target": [
+          "v0"
+        ]
+      }
+    },
+    "changes": [
+      "Bind both native programs to the original source arrays and declared source dtypes.",
+      "Keep each program's operation, flags and literal parameters."
+    ],
+    "oracle_settings": {
+      "purpose": "positional numeric diagnosis",
+      "atol": 1e-05,
+      "rtol": 1e-05
+    }
+  }
+]

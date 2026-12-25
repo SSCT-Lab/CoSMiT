@@ -1,0 +1,102 @@
+{
+  "case_id": "pttf-04f85bddc4a9999c",
+  "source_api": "torch.nn.BatchNorm2d",
+  "case_index": 1,
+  "document_id": "61b97c1ff3e4313e34852de8",
+  "seed": 103646425,
+  "argument_values": {
+    "affine": false,
+    "eps": 0.001,
+    "momentum": 0.1,
+    "num_features": 256
+  },
+  "module": true,
+  "call_args": [],
+  "call_kwargs": {
+    "affine": false,
+    "eps": 0.001,
+    "momentum": 0.1,
+    "num_features": 256
+  },
+  "tensors": {
+    "v0": {
+      "tensor": "v0",
+      "shape": [
+        256
+      ],
+      "dtype": "float32",
+      "role": "state.running_mean",
+      "requires_grad": false
+    },
+    "v1": {
+      "tensor": "v1",
+      "shape": [
+        256
+      ],
+      "dtype": "float32",
+      "role": "state.running_var",
+      "requires_grad": false
+    },
+    "v2": {
+      "tensor": "v2",
+      "shape": [],
+      "dtype": "int64",
+      "role": "state.num_batches_tracked",
+      "requires_grad": false
+    },
+    "v3": {
+      "tensor": "v3",
+      "shape": [
+        2,
+        256,
+        8,
+        8
+      ],
+      "dtype": "float32",
+      "role": "forward.input",
+      "requires_grad": false
+    }
+  },
+  "module_state": {
+    "running_mean": {
+      "tensor": "v0",
+      "shape": [
+        256
+      ],
+      "dtype": "float32",
+      "role": "state.running_mean",
+      "requires_grad": false
+    },
+    "running_var": {
+      "tensor": "v1",
+      "shape": [
+        256
+      ],
+      "dtype": "float32",
+      "role": "state.running_var",
+      "requires_grad": false
+    },
+    "num_batches_tracked": {
+      "tensor": "v2",
+      "shape": [],
+      "dtype": "int64",
+      "role": "state.num_batches_tracked",
+      "requires_grad": false
+    }
+  },
+  "forward_input": {
+    "tensor": "v3",
+    "shape": [
+      2,
+      256,
+      8,
+      8
+    ],
+    "dtype": "float32",
+    "role": "forward.input",
+    "requires_grad": false
+  },
+  "forward_input_inferred": true,
+  "source_sha256": "e5264606e19b7a9210535c6df20e0b9ffa899bd4833284e62677fba33595d7dd",
+  "inputs_sha256": "af0ba38a3ba94caecfb194c8a074da3bc1b92cec43fc3a44b7302cd4f254790a"
+}

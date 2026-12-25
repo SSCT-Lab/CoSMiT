@@ -1,0 +1,38 @@
+{
+  "candidate_id": "paired-tfpt-18fd6ecad48675b1",
+  "source_case_id": "tfpt-18fd6ecad48675b1",
+  "source_api": "tf.linalg.slogdet",
+  "target_api": "torch.slogdet",
+  "direction": "tensorflow-to-pytorch",
+  "source_executed": true,
+  "target_executed": true,
+  "numeric_diagnostic": {
+    "agrees": true,
+    "atol": 1e-05,
+    "rtol": 1e-05,
+    "used_for_S_or_P": false,
+    "leaves": [
+      {
+        "key": "output_0",
+        "source_shape": [],
+        "target_shape": [],
+        "source_storage_dtype": "float64",
+        "target_storage_dtype": "float64",
+        "agrees": true,
+        "comparison": "absolute_relative_positionwise_nonfinite",
+        "max_finite_absolute_difference": 0.0
+      },
+      {
+        "key": "output_1",
+        "source_shape": [],
+        "target_shape": [],
+        "source_storage_dtype": "float64",
+        "target_storage_dtype": "float64",
+        "agrees": true,
+        "comparison": "absolute_relative_positionwise_nonfinite",
+        "max_finite_absolute_difference": 0.0
+      }
+    ]
+  },
+  "output_leaf_locations_match": true
+}

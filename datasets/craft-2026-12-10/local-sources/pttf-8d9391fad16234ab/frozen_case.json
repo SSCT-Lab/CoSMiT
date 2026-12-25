@@ -1,0 +1,111 @@
+{
+  "case_id": "pttf-8d9391fad16234ab",
+  "source_api": "torch.nn.functional.triplet_margin_loss",
+  "case_index": 0,
+  "document_id": "61b97c1ff3e4313e34852e10",
+  "seed": 2395519734,
+  "argument_values": {
+    "anchor": {
+      "dtype": "torch.float32",
+      "shape": [
+        100,
+        128
+      ]
+    },
+    "eps": 1e-06,
+    "margin": 1.0,
+    "negative": {
+      "dtype": "torch.float32",
+      "shape": [
+        100,
+        128
+      ]
+    },
+    "p": 2,
+    "positive": {
+      "dtype": "torch.float32",
+      "shape": [
+        100,
+        128
+      ]
+    },
+    "reduction": "mean",
+    "swap": false
+  },
+  "module": false,
+  "call_args": [],
+  "call_kwargs": {
+    "anchor": {
+      "tensor": "v0",
+      "shape": [
+        100,
+        128
+      ],
+      "dtype": "float32",
+      "role": "anchor",
+      "requires_grad": false
+    },
+    "eps": 1e-06,
+    "margin": 1.0,
+    "negative": {
+      "tensor": "v1",
+      "shape": [
+        100,
+        128
+      ],
+      "dtype": "float32",
+      "role": "negative",
+      "requires_grad": false
+    },
+    "p": 2,
+    "positive": {
+      "tensor": "v2",
+      "shape": [
+        100,
+        128
+      ],
+      "dtype": "float32",
+      "role": "positive",
+      "requires_grad": false
+    },
+    "reduction": "mean",
+    "swap": false
+  },
+  "tensors": {
+    "v0": {
+      "tensor": "v0",
+      "shape": [
+        100,
+        128
+      ],
+      "dtype": "float32",
+      "role": "anchor",
+      "requires_grad": false
+    },
+    "v1": {
+      "tensor": "v1",
+      "shape": [
+        100,
+        128
+      ],
+      "dtype": "float32",
+      "role": "negative",
+      "requires_grad": false
+    },
+    "v2": {
+      "tensor": "v2",
+      "shape": [
+        100,
+        128
+      ],
+      "dtype": "float32",
+      "role": "positive",
+      "requires_grad": false
+    }
+  },
+  "module_state": {},
+  "forward_input": null,
+  "forward_input_inferred": false,
+  "source_sha256": "6b6f47377d57408da8d372a72a43be9240cf9b18745d3d77dacd8968635e8ba5",
+  "inputs_sha256": "f8f376ad02be18271c4ff570e4e724571081e0351fc2e2b3cf2a4676913aed2d"
+}

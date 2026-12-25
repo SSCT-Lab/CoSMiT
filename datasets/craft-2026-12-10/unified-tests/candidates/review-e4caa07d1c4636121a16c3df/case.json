@@ -1,0 +1,40 @@
+{
+  "candidate_id": "review-e4caa07d1c4636121a16c3df",
+  "source_case_id": "tfpt-c162001541840acb",
+  "source_api": "tf.linalg.lstsq",
+  "direction": "tensorflow-to-pytorch",
+  "source_framework": "tensorflow",
+  "target_framework": "torch",
+  "generator": "dllens",
+  "program_stages": [
+    "final"
+  ],
+  "upstream_commit": "7f5c2d46a70d9ff96d1ce4cb2f49e18bd935662f",
+  "programs": {
+    "source": {
+      "path": "local-sources/review-e4caa07d1c4636121a16c3df/source.py",
+      "sha256": "74025290be37080b2f28c85f9fb50b6751b1960ebe10d434e6b5aba78689c3ea"
+    },
+    "target": {
+      "path": "local-sources/review-e4caa07d1c4636121a16c3df/target.py",
+      "sha256": "f2d5662957c2b75bef57028fff41f496b5706a38c58afee104862da2f091e18b"
+    }
+  },
+  "worker": "baselines.fixed805_worker",
+  "input_count": 1,
+  "source_checks": {
+    "assert_lines": [],
+    "possible_checker_calls": []
+  },
+  "target_checks": {
+    "assert_lines": [],
+    "possible_checker_calls": []
+  },
+  "intent_obligations": [],
+  "intent_status": "source-test-obligations-not-registered",
+  "reference_labels": {
+    "behavior": null,
+    "intent": null
+  },
+  "review_note": "核查 fast、正则化、求解方法和输入条件"
+}

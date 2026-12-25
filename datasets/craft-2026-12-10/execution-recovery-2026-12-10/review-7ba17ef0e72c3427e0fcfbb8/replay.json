@@ -1,0 +1,46 @@
+{
+  "case_id": "review-7ba17ef0e72c3427e0fcfbb8",
+  "source_case_id": "pttf-3af2b02513609083",
+  "versions": {
+    "numpy": "2.1.3",
+    "torch": "2.9.1+cpu",
+    "tensorflow": "2.20.0"
+  },
+  "semantic_verdict": "not-assigned",
+  "model_calls": 0,
+  "source": {
+    "exit_code": 0,
+    "executed": true,
+    "seconds": 1.736856299918145,
+    "trace": {
+      "executed": true,
+      "framework": "torch",
+      "operations": [
+        "aten.lift_fresh.default",
+        "aten._to_copy.default",
+        "aten._linalg_slogdet.default",
+        "aten.eq.Scalar",
+        "aten.scalar_tensor.default",
+        "aten.where.self"
+      ],
+      "output_structure": "Tensor"
+    }
+  },
+  "target": {
+    "exit_code": 0,
+    "executed": true,
+    "seconds": 3.222749900072813,
+    "trace": {
+      "executed": true,
+      "framework": "tf",
+      "operations": [
+        "Cholesky",
+        "MatrixDiagPartV3",
+        "Log",
+        "Sum",
+        "Mul"
+      ],
+      "output_structure": "EagerTensor"
+    }
+  }
+}

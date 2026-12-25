@@ -1,0 +1,35 @@
+{
+  "source_check": {
+    "atol": null,
+    "rtol": null,
+    "require_dtype": false
+  },
+  "controls": {
+    "alpha": 0.2
+  },
+  "input_index": 0,
+  "additional_indices": [
+    1,
+    2
+  ],
+  "binding": {
+    "x": {
+      "shape": [
+        4
+      ],
+      "dtype": "float32",
+      "declared_dtype": "float32"
+    },
+    "alpha": 0.2
+  },
+  "changes": [
+    "Bind both native programs to the original source arrays and declared source dtypes.",
+    "Keep each program's operation, flags and literal parameters."
+  ],
+  "adapter": "tf_matrix_activation.py",
+  "settings": {
+    "purpose": "positional numeric diagnosis",
+    "atol": 1e-05,
+    "rtol": 1e-05
+  }
+}
